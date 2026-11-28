@@ -719,6 +719,14 @@ input:focus,textarea:focus{border-color:var(--accent);outline:none}
 }
 
 @media (max-width: 679px) {
+  html, body {
+    touch-action: manipulation;
+    -webkit-text-size-adjust: 100%;
+  }
+  button, a, .tab, .m-nav-btn, .thinking-link, .profile-circle-btn, .note, .cal-ev, .cal-day-pill, .profile-choice-btn, .signout-subtle {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
   .wrap {
     padding: 24px 12px 92px;
   }
@@ -2258,6 +2266,18 @@ function viewCalendario() {
     </div>`;
 }
 
+  const resetMobileScrollTop = () => {
+    if (!window.matchMedia("(max-width: 679px)").matches) return;
+    requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+      if (root) root.scrollTop = 0;
+      const tabsEl = $(".tabs");
+      if (tabsEl) tabsEl.scrollLeft = 0;
+    });
+  };
+
   const inner = state.tab === "hoy" ? viewHoy()
               : state.tab === "diario" ? viewDiario()
               : state.tab === "semanal" ? viewSemanal()
@@ -2277,6 +2297,7 @@ function viewCalendario() {
     state.editing = false;
     state.editingWeekly = false;
     render();
+    resetMobileScrollTop();
   });
   $("#profileCircleBtn")?.addEventListener("click", () => {
     if (state.tab === "perfil") {
@@ -2288,6 +2309,7 @@ function viewCalendario() {
     state.editing = false;
     state.editingWeekly = false;
     render();
+    resetMobileScrollTop();
   });
   root.querySelectorAll("[data-set-lang]").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -2332,6 +2354,7 @@ function viewCalendario() {
       state.calStripScrollLeft = null;
     }
     render();
+    resetMobileScrollTop();
   }));
   $("#editBtn")?.addEventListener("click", () => { state.editing = true; render(); });
   $("#editWeeklyBtn")?.addEventListener("click", () => { state.editingWeekly = true; render(); });
