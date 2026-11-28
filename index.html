@@ -2022,11 +2022,7 @@ function viewNosotras(){
         </picture>
       </div>
     </div>
-    <div class="card" style="margin-bottom:16px">
-      <h3 style="font-size:1.25rem;margin-bottom:4px">${esc(t("howWeAre"))}</h3>
-      <p class="hint" style="margin:0 0 8px">${esc(t("moodSub", { n: dates.length }))}</p>
-      ${dates.length ? `${historyHTML}<div class="legend" style="margin-top:10px;"><span><i style="background:var(--mica)"></i>${esc(nameOf("mica"))}</span><span><i style="background:var(--tati)"></i>${esc(nameOf("tati"))}</span></div>` : `<p class="empty">${esc(t("moodEmpty"))}</p>`}
-    </div>`;
+`;
 }
 
 function noteKind(n) {
@@ -2070,7 +2066,7 @@ function viewPerfil() {
 
       <div class="profile-footer-actions">
         <button type="button" class="signout-subtle" id="logout">
-          <img class="signout-icon" src="IMAGES/Sign-Out-Icon-Andi-Wiyanto-Light-Theme.png" alt="" data-srcs="images/Sign-Out-Icon-Andi-Wiyanto-Light-Theme.png,Sign-Out-Icon-Andi-Wiyanto-Light-Theme.png" onerror="const list=(this.dataset.srcs||'').split(',').filter(Boolean);if(list.length){this.src=list.shift();this.dataset.srcs=list.join(',');}else{this.style.display='none';}">
+          <!-- Credit: Sign-Out-Icon-Andi-Wiyanto-Light-Theme.png by Andi Wiyanto --><img class="signout-icon" src="IMAGES/Sign-Out-Icon-Andi-Wiyanto-Light-Theme.png" alt="" data-srcs="images/Sign-Out-Icon-Andi-Wiyanto-Light-Theme.png,Sign-Out-Icon-Andi-Wiyanto-Light-Theme.png" onerror="const list=(this.dataset.srcs||'').split(',').filter(Boolean);if(list.length){this.src=list.shift();this.dataset.srcs=list.join(',');}else{this.style.display='none';}">
           <span>${esc(t("signOut"))}</span>
         </button>
       </div>
@@ -2950,5 +2946,10 @@ async function start(){
   }, 45000);
 })();
 </script>
+
+<!-- ==========================================================================
+     CREDITS & ATTRIBUTION
+     - Sign-out icon: "Sign-Out-Icon-Andi-Wiyanto-Light-Theme.png" by Andi Wiyanto
+     ========================================================================== -->
 </body>
 </html>
