@@ -917,7 +917,10 @@ input:focus,textarea:focus{border-color:var(--accent);outline:none}
   padding: 4px 2px;
   font-size: 0.82rem;
   color: var(--ink-soft);
-  opacity: 0.72;
+  opacity: 0.78;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   text-decoration: underline;
   text-underline-offset: 3px;
   transition: opacity .15s ease, color .15s ease;
@@ -925,6 +928,16 @@ input:focus,textarea:focus{border-color:var(--accent);outline:none}
 .signout-subtle:hover {
   opacity: 1;
   color: var(--ink);
+}
+.signout-icon {
+  width: 0.95rem;
+  height: 0.95rem;
+  object-fit: contain;
+  display: block;
+  flex: none;
+}
+:root[data-theme="dark"] .signout-icon {
+  filter: brightness(0) saturate(100%) invert(94%) sepia(14%) saturate(420%) hue-rotate(335deg) brightness(102%);
 }
 </style>
 </head>
@@ -1914,7 +1927,10 @@ function viewPerfil() {
       </div>
 
       <div class="profile-footer-actions">
-        <button type="button" class="signout-subtle" id="logout">${esc(t("signOut"))}</button>
+        <button type="button" class="signout-subtle" id="logout">
+          <img class="signout-icon" src="IMAGES/Sign-Out-Icon-Andi-Wiyanto-Light-Theme.png" alt="" data-srcs="images/Sign-Out-Icon-Andi-Wiyanto-Light-Theme.png,Sign-Out-Icon-Andi-Wiyanto-Light-Theme.png" onerror="const list=(this.dataset.srcs||'').split(',').filter(Boolean);if(list.length){this.src=list.shift();this.dataset.srcs=list.join(',');}else{this.style.display='none';}">
+          <span>${esc(t("signOut"))}</span>
+        </button>
       </div>
     </div>`;
 }
@@ -2028,11 +2044,39 @@ function whoLabelFor(who) {
   return t("calWhoBoth");
 }
 
+function resolveEventAuthor(ev) {
+  if (ev?.author && CONFIG.people[ev.author]) return ev.author;
+  if (ev?.who === "mica" || ev?.who === "tati") return ev.who;
+  return state.me || "mica";
+}
+
+function getEventUtcMs(ev) {
+  if (!ev || !ev.date) return null;
+  if (typeof ev.utc_ms === "number" && !Number.isNaN(ev.utc_ms)) return ev.utc_ms;
+  const [y, m, d] = String(ev.date).split("-").map(Number);
+  if (Number.isNaN(y) || Number.isNaN(m) || Number.isNaN(d)) return null;
+  const authorKey = resolveEventAuthor(ev);
+  const authorTz = CONFIG.people[authorKey]?.tz ?? -3;
+  if (!ev.time) {
+    // All-day event stays active until end of author's local day (23:59:59)
+    return Date.UTC(y, m - 1, d, 23 - authorTz, 59, 59);
+  }
+  const [hh, mm] = String(ev.time).split(":").map(Number);
+  if (Number.isNaN(hh) || Number.isNaN(mm)) return null;
+  return Date.UTC(y, m - 1, d, hh - authorTz, mm);
+}
+
+function isEventUpcoming(ev, nowMs = Date.now()) {
+  const targetMs = getEventUtcMs(ev);
+  if (targetMs === null) return false;
+  return targetMs > nowMs;
+}
+
 function formatDualEventTime(ev) {
   if (!ev || !ev.time) return t("calAllDay");
   const [hh, mm] = String(ev.time).split(":").map(Number);
   if (Number.isNaN(hh) || Number.isNaN(mm)) return ev.time;
-  const authorKey = (ev.author && CONFIG.people[ev.author]) ? ev.author : "mica";
+  const authorKey = resolveEventAuthor(ev);
   const authorTz = CONFIG.people[authorKey]?.tz ?? -3;
   const myKey = state.me || "mica";
   const herKey = other(myKey);
@@ -2040,7 +2084,9 @@ function formatDualEventTime(ev) {
   const herTz = CONFIG.people[herKey]?.tz ?? 8;
 
   const [y, m, d] = String(ev.date || todayKey()).split("-").map(Number);
-  const utcMs = Date.UTC(y, m - 1, d, hh - authorTz, mm);
+  const utcMs = (typeof ev.utc_ms === "number" && !Number.isNaN(ev.utc_ms))
+    ? ev.utc_ms
+    : Date.UTC(y, m - 1, d, hh - authorTz, mm);
 
   const fmtInTz = (tz) => {
     const dt = new Date(utcMs + tz * 3600000);
@@ -2063,7 +2109,36 @@ function daysBetweenKeys(fromKey, toKey) {
   return Math.round((Date.UTC(ty, tm - 1, td) - Date.UTC(fy, fm - 1, fd)) / 86400000);
 }
 
+function formatLiveCountdownLabel(ev, myTodayKey, nowMs) {
+  const targetMs = getEventUtcMs(ev);
+  if (ev.time && targetMs !== null && targetMs > nowMs) {
+    const diffMs = targetMs - nowMs;
+    const totalMins = Math.max(1, Math.ceil(diffMs / 60000));
+    const days = Math.floor(totalMins / 1440);
+    const hours = Math.floor((totalMins % 1440) / 60);
+    const mins = totalMins % 60;
+    if (days >= 1) {
+      if (state.lang === "es") return hours > 0 ? `En ${days}d ${hours}h` : (days === 1 ? "En 1 día" : `En ${days} días`);
+      if (state.lang === "ru") return hours > 0 ? `Через ${days}д ${hours}ч` : (days === 1 ? "Через 1 день" : `Через ${days} дн.`);
+      return hours > 0 ? `In ${days}d ${hours}h` : (days === 1 ? "In 1 day" : `In ${days} days`);
+    }
+    if (hours >= 1) {
+      if (state.lang === "es") return mins > 0 ? `En ${hours}h ${mins}m` : `En ${hours}h`;
+      if (state.lang === "ru") return mins > 0 ? `Через ${hours}ч ${mins}м` : `Через ${hours}ч`;
+      return mins > 0 ? `In ${hours}h ${mins}m` : `In ${hours}h`;
+    }
+    if (state.lang === "es") return `En ${mins}m`;
+    if (state.lang === "ru") return `Через ${mins}м`;
+    return `In ${mins}m`;
+  }
+  const diff = daysBetweenKeys(myTodayKey, ev.date);
+  if (diff === 0) return t("calTodayBadge");
+  if (diff === 1) return state.lang === "es" ? "En 1 día" : state.lang === "ru" ? "Через 1 день" : "In 1 day";
+  return state.lang === "es" ? `En ${diff} días` : state.lang === "ru" ? `Через ${diff} дн.` : `In ${diff} days`;
+}
+
 function viewCalendario() {
+  const nowMs = Date.now();
   const myTodayKey = todayKey();
   const herKey = other(state.me);
   const herTodayKey = dateKeyForWho(herKey);
@@ -2082,8 +2157,8 @@ function viewCalendario() {
 
   const countdownEligibleTags = new Set(["date", "movie", "play", "milestone", "call"]);
   const upcomingEvents = [...state.calEvents]
-    .filter(ev => ev.date >= myTodayKey && ev.tag !== "personal" && countdownEligibleTags.has(ev.tag || "date"))
-    .sort((a, b) => a.date.localeCompare(b.date) || String(a.time || "99:99").localeCompare(String(b.time || "99:99")));
+    .filter(ev => isEventUpcoming(ev, nowMs) && ev.tag !== "personal" && countdownEligibleTags.has(ev.tag || "date"))
+    .sort((a, b) => (getEventUtcMs(a) ?? 0) - (getEventUtcMs(b) ?? 0));
 
   const showSecondCd = Boolean(state.calShowSecondCd || upcomingEvents.length >= 2 || state.calCountSlotEditing === 2);
 
@@ -2096,12 +2171,7 @@ function viewCalendario() {
         <div class="cal-cd-num sad">${esc(t("calNoComing"))}</div>
         <div class="cal-cd-date">${esc(slotLabel)}</div>`;
     } else {
-      const diff = daysBetweenKeys(myTodayKey, ev.date);
-      const countText = diff === 0
-        ? t("calTodayBadge")
-        : diff === 1
-        ? (state.lang === "es" ? "En 1 día" : state.lang === "ru" ? "Через 1 день" : "In 1 day")
-        : (state.lang === "es" ? `En ${diff} días` : state.lang === "ru" ? `Через ${diff} дн.` : `In ${diff} days`);
+      const countText = formatLiveCountdownLabel(ev, myTodayKey, nowMs);
       bodyHTML = `
         <div class="cal-cd-num">${esc(countText)}</div>
         <div class="cal-cd-title">${esc(ev.title)}</div>
@@ -2152,7 +2222,7 @@ function viewCalendario() {
 
   const selectedDayEvents = state.calEvents
     .filter(e => e.date === state.calSelectedDate)
-    .sort((a, b) => String(a.time || "99:99").localeCompare(String(b.time || "99:99")));
+    .sort((a, b) => (getEventUtcMs(a) ?? 0) - (getEventUtcMs(b) ?? 0));
 
   const showEmptyDayMsg = state.calDayTapped && selectedDayEvents.length === 0;
   const streamSource = selectedDayEvents.length
@@ -2192,11 +2262,6 @@ function viewCalendario() {
   };
 
   return `
-    <div class="cal-countdowns ${showSecondCd ? "has-two" : ""}">
-      ${renderCountdownSlot(1, t("calCountSlot1"))}
-      ${showSecondCd ? renderCountdownSlot(2, t("calCountSlot2")) : ""}
-    </div>
-
     <div class="card cal-section">
       <div class="cal-month-nav">
         <button type="button" class="btn btn-ghost btn-sm" id="calPrevMonth" aria-label="Previous month">‹</button>
@@ -2231,6 +2296,11 @@ function viewCalendario() {
             ? streamSource.map(renderEventCard).join("")
             : `<p class="empty">${esc(t("calNoEvents"))}</p>`}
         </div>` : ""}
+    </div>
+
+    <div class="cal-countdowns ${showSecondCd ? "has-two" : ""}">
+      ${renderCountdownSlot(1, t("calCountSlot1"))}
+      ${showSecondCd ? renderCountdownSlot(2, t("calCountSlot2")) : ""}
     </div>
 
     <div class="card cal-section">
@@ -2543,10 +2613,20 @@ function viewCalendario() {
       const timeVal = ($("#calEvTime")?.value || "").trim();
       const noteVal = ($("#calEvNote")?.value || "").trim();
       if (!title) { toast(t("writeSomething")); return; }
+      const authorTz = CONFIG.people[state.me]?.tz ?? -3;
+      const [evY, evM, evD] = dateVal.split("-").map(Number);
+      let exactUtcMs = Date.UTC(evY, evM - 1, evD, 23 - authorTz, 59, 59);
+      if (timeVal) {
+        const [evH, evMin] = timeVal.split(":").map(Number);
+        if (!Number.isNaN(evH) && !Number.isNaN(evMin)) {
+          exactUtcMs = Date.UTC(evY, evM - 1, evD, evH - authorTz, evMin);
+        }
+      }
       const item = withAuthor({
         id: uid(),
         date: dateVal,
         time: timeVal,
+        utc_ms: exactUtcMs,
         title,
         note: noteVal,
         who: state.calWho || "both",
@@ -2714,7 +2794,18 @@ async function start(){
     catch { state.store = allowLocalFallback ? local : remote; state.degraded = true; }
   }
   if (CONFIG.useAuth && state.store.mode === "remote"){ try { const user = await remote.getSession(); if (user){ const who = Object.keys(CONFIG.people).find(k => CONFIG.people[k].email === user.email); if (who){ state.me = who; state.userId = user.uid; applyUserSessionPrefs(who); await start(); return; } } } catch {} renderLanding(); } else { const saved = ls.get("ci_me"); if (saved && CONFIG.people[saved]){ state.me = saved; applyUserSessionPrefs(saved); await start(); } else { renderLanding(); } }
-  setInterval(async () => { if (state.store.mode !== "remote" || !state.me || state.editing || state.editingWeekly || state.calCountSlotEditing) return; const before = state.entries.length + state.weekly.length + state.comments.length + state.notes.length + state.calEvents.length; await refresh(); if (state.entries.length + state.weekly.length + state.comments.length + state.notes.length + state.calEvents.length !== before) render(); }, 45000);
+  setInterval(async () => {
+    if (!state.me || state.editing || state.editingWeekly || state.calCountSlotEditing) return;
+    if (state.store.mode === "remote") {
+      const before = state.entries.length + state.weekly.length + state.comments.length + state.notes.length + state.calEvents.length;
+      await refresh();
+      if (state.entries.length + state.weekly.length + state.comments.length + state.notes.length + state.calEvents.length !== before || state.tab === "calendario") {
+        render();
+      }
+    } else if (state.tab === "calendario") {
+      render();
+    }
+  }, 45000);
 })();
 </script>
 </body>
