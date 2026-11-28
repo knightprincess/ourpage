@@ -78,7 +78,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
   min-width:0;
   min-height:100dvh;
   margin:0 auto;
-  padding:24px 22px 96px;
+  padding:36px 22px 96px;
   display:flex;
   flex-direction:column;
   overflow-x:clip;
@@ -355,7 +355,7 @@ input:focus,textarea:focus{border-color:var(--accent);outline:none}
 :root[data-theme="dark"] .btn-ghost:hover{border-color:var(--accent)}
 .btn-sm{padding:7px 13px;font-size:.86rem}
 
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:18px;flex-wrap:wrap;min-width:0}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:4px;padding-bottom:20px;flex-wrap:wrap;min-width:0}
 .brand{font-family:Newsreader,serif;font-style:italic;font-size:1.25rem}
 .me{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--ink-soft);flex-wrap:wrap}
 .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:28px; overflow-x: auto; white-space: nowrap; max-width: 100%;}
@@ -720,7 +720,7 @@ input:focus,textarea:focus{border-color:var(--accent);outline:none}
 
 @media (max-width: 679px) {
   .wrap {
-    padding: 14px 10px 92px;
+    padding: 24px 12px 92px;
   }
   .landing-page,
   .today-login-page {
@@ -883,26 +883,41 @@ input:focus,textarea:focus{border-color:var(--accent);outline:none}
 :root[data-theme="dark"] .profile-circle-btn { background: var(--surface-3); color: var(--ink); }
 .profile-circle-btn svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 1.7; }
 
-.profile-card { display: flex; flex-direction: column; gap: 20px; }
-.profile-head { display: flex; align-items: center; gap: 14px; padding-bottom: 14px; border-bottom: 1px dashed var(--line); }
-.profile-avatar-lg {
-  width: 54px; height: 54px; border-radius: 999px; flex: none;
-  background: var(--surface-3); border: 1.5px solid var(--line);
-  display: flex; align-items: center; justify-content: center;
-  font-family: Newsreader, serif; font-style: italic; font-size: 1.45rem; color: var(--ink);
-}
-.profile-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.profile-row-label { font-family: Newsreader, serif; font-size: 1.12rem; color: var(--ink); }
-.profile-choice-group { display: flex; gap: 8px; flex-wrap: wrap; }
+.profile-card { display: flex; flex-direction: column; gap: 22px; }
+.profile-head { display: flex; flex-direction: column; gap: 3px; padding-bottom: 14px; border-bottom: 1px dashed var(--line); }
+.profile-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: nowrap; }
+.profile-row-label { font-family: Newsreader, serif; font-size: 1.12rem; color: var(--ink); flex: 0 0 auto; }
+.profile-choice-group { display: flex; gap: 6px; flex-wrap: nowrap; justify-content: flex-end; margin-left: auto; }
 .profile-choice-btn {
   background: var(--surface-3); color: var(--ink); border: 1px solid var(--line);
-  border-radius: 999px; padding: 7px 14px; font-size: 0.86rem;
-  transition: all .15s ease;
+  border-radius: 999px; padding: 6px 12px; font-size: 0.82rem; letter-spacing: 0.02em;
+  transition: all .15s ease; white-space: nowrap;
 }
 :root:not([data-theme="dark"]) .profile-choice-btn { background: var(--paper); }
 .profile-choice-btn:hover { border-color: var(--accent); }
 .profile-choice-btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 500; }
-.profile-footer-actions { padding-top: 14px; border-top: 1px dashed var(--line); display: flex; justify-content: flex-start; }
+.profile-footer-actions {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--line);
+  display: flex;
+  justify-content: flex-end;
+}
+.signout-subtle {
+  background: transparent;
+  border: none;
+  padding: 4px 2px;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  opacity: 0.72;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: opacity .15s ease, color .15s ease;
+}
+.signout-subtle:hover {
+  opacity: 1;
+  color: var(--ink);
+}
 </style>
 </head>
 <body>
@@ -1061,7 +1076,7 @@ const UI = {
     tabToday: "Today", tabJournal: "Journal", tabWeekly: "Weekly", tabUs: "Us", tabPensando: "Thinking of you", thinkingShortcut: "Thinking of you", profileTitle: "About me", profileSub: "Your preferences stay saved for your account.",
     localBanner: "Test mode.", degradedBanner: "Offline.", todayTitle: "Your check-in today", howFeel: "How are you feeling?", writeHere: "...", bonusHere: "Today's extra question.", save: "Save", saveChanges: "Save changes", editHint: "Edit until your midnight.", yours: "Me", hersLabel: "{name}", editToday: "Edit today", nextIn: "Next opens in {t}.", notYet: "{name} hasn't checked in.", veil: "Write your check-in to read {name}'s.", emptyJournal: "Nothing written yet.",
     weeklyTitle: "Weekend Reflection", weeklySub: "Open for 48 hours on your local Saturday & Sunday.", weeklyLocked: "Weekly check-in opens on your weekend (Saturday 00:00).", weeklyOpensIn: "Your weekend window opens in {t}.", weeklyClosesIn: "Closes at your Sunday midnight ({t} left).", weeklyEmpty: "No weekly reports yet.", weeklyWaiting: "Waiting for {name}...",
-    commentHere: "Say something…", send: "Send", daysTogether: "days together", streak: "days in sync", savedAnswers: "letters exchanged", howWeAre: "How we're doing", moodSub: "Mood history.", moodEmpty: "No data.", thinking: "This made me think of you", notesSub: "Upload an image, paste a YouTube link, or write a thought. Tap a card to expand.", noteHere: "A song, a verse, a thought...", leave: "Save memory", noNotes: "No notes yet.", tagPhoto: "Photo", tagYoutube: "YouTube", tagLink: "Link", tagNote: "Note", today: "Today", yesterday: "Yesterday", edited: "edited", saved: "Saved", changed: "Changes saved", noteSent: "Sent", writeSomething: "Write something.", saveFailed: "Failed.", translate: "Translate", original: "Show original", translating: "Translating…", trFailed: "Error", trNote: "Machine translation", language: "Language", lightMode: "Light Mode", darkMode: "Dark Mode"
+    commentHere: "Say something…", send: "Send", daysTogether: "days together", streak: "days in sync", savedAnswers: "letters exchanged", howWeAre: "How we're doing", moodSub: "Mood history.", moodEmpty: "No data.", thinking: "This made me think of you", notesSub: "Upload an image, paste a YouTube link, or write a thought. Tap a card to expand.", noteHere: "A song, a verse, a thought...", leave: "Save memory", noNotes: "No notes yet.", tagPhoto: "Photo", tagYoutube: "YouTube", tagLink: "Link", tagNote: "Note", today: "Today", yesterday: "Yesterday", edited: "edited", saved: "Saved", changed: "Changes saved", noteSent: "Sent", writeSomething: "Write something.", saveFailed: "Failed.", translate: "Translate", original: "Show original", translating: "Translating…", trFailed: "Error", trNote: "Machine translation", language: "Language", themeLabel: "Theme", lightMode: "Light", darkMode: "Dark"
   },
   es: {
     brand: "Nuestro check-in", begin: "Comenzar", yourKey: "Tu clave", enter: "Entrar", wrongKey: "Clave incorrecta.", enteringAs: "Entrando como {name}.", signOut: "Salir", yourPassword: "Tu contraseña", signIn: "Entrar", wrongPassword: "Email o contraseña incorrectos.", authError: "Error de conexión.", signingIn: "Entrando…",
@@ -1082,7 +1097,7 @@ const UI = {
     tabToday: "Hoy", tabJournal: "Diario", tabWeekly: "Semanal", tabUs: "Nosotras", tabPensando: "Thinking of you", thinkingShortcut: "Thinking of you", profileTitle: "Sobre mí", profileSub: "Tus preferencias quedan guardadas para tu cuenta.",
     localBanner: "Modo prueba.", degradedBanner: "Sin conexión.", todayTitle: "Tu check-in de hoy", howFeel: "¿Cómo te sentís?", writeHere: "...", bonusHere: "Pregunta extra de hoy.", save: "Guardar", saveChanges: "Guardar cambios", editHint: "Se puede editar hasta tu medianoche.", yours: "Yo", hersLabel: "{name}", editToday: "Editar", nextIn: "Mañana se abre en {t}.", notYet: "{name} todavía no hizo el check-in.", veil: "Respondé para leer a {name}.", emptyJournal: "Sin registros.",
     weeklyTitle: "Reporte Semanal", weeklySub: "Disponible durante 48 horas tu sábado y domingo locales.", weeklyLocked: "El reporte semanal se abre tu fin de semana (sábado 00:00).", weeklyOpensIn: "Tu ventana de fin de semana abre en {t}.", weeklyClosesIn: "Cierra el domingo a tu medianoche (quedan {t}).", weeklyEmpty: "Todavía no hay reportes semanales.", weeklyWaiting: "Esperando a {name}...",
-    commentHere: "Comentar algo…", send: "Enviar", daysTogether: "días juntas", streak: "días en sintonía", savedAnswers: "cartas intercambiadas", howWeAre: "Cómo venimos", moodSub: "Ánimo histórico.", moodEmpty: "Sin datos.", thinking: "Esto me hizo acordar a vos", notesSub: "Subí una foto, pegá un link de YouTube, o dejá un pensamiento. Tocá una tarjeta para expandir.", noteHere: "Una canción, un verso, un pensamiento...", leave: "Guardar", noNotes: "Todavía no hay nada.", tagPhoto: "Foto", tagYoutube: "YouTube", tagLink: "Link", tagNote: "Nota", today: "Hoy", yesterday: "Ayer", edited: "editado", saved: "Guardado", changed: "Cambios guardados", noteSent: "Enviado", writeSomething: "Escribí algo.", saveFailed: "Error al guardar.", translate: "Traducir", original: "Original", translating: "Traduciendo…", trFailed: "Error", trNote: "Traducción automática", language: "Idioma", lightMode: "Modo claro", darkMode: "Modo oscuro"
+    commentHere: "Comentar algo…", send: "Enviar", daysTogether: "días juntas", streak: "días en sintonía", savedAnswers: "cartas intercambiadas", howWeAre: "Cómo venimos", moodSub: "Ánimo histórico.", moodEmpty: "Sin datos.", thinking: "Esto me hizo acordar a vos", notesSub: "Subí una foto, pegá un link de YouTube, o dejá un pensamiento. Tocá una tarjeta para expandir.", noteHere: "Una canción, un verso, un pensamiento...", leave: "Guardar", noNotes: "Todavía no hay nada.", tagPhoto: "Foto", tagYoutube: "YouTube", tagLink: "Link", tagNote: "Nota", today: "Hoy", yesterday: "Ayer", edited: "editado", saved: "Guardado", changed: "Cambios guardados", noteSent: "Enviado", writeSomething: "Escribí algo.", saveFailed: "Error al guardar.", translate: "Traducir", original: "Original", translating: "Traduciendo…", trFailed: "Error", trNote: "Traducción automática", language: "Idioma", themeLabel: "Tema", lightMode: "Claro", darkMode: "Oscuro"
   },
   ru: {
     brand: "Наш чек-ин", begin: "Начать", yourKey: "Твой код", enter: "Войти", wrongKey: "Неверный код.", enteringAs: "Вход как {name}.", signOut: "Выйти", yourPassword: "Твой пароль", signIn: "Войти", wrongPassword: "Неверный email/пароль.", authError: "Ошибка подключения.", signingIn: "Входим…",
@@ -1103,7 +1118,7 @@ const UI = {
     tabToday: "Сегодня", tabJournal: "Дневник", tabWeekly: "Неделя", tabUs: "Мы", tabPensando: "Thinking of you", thinkingShortcut: "Thinking of you", profileTitle: "О себе", profileSub: "Настройки сохраняются для твоего аккаунта.",
     localBanner: "Тестовый режим.", degradedBanner: "Офлайн.", todayTitle: "Твой чек-ин", howFeel: "Как ты себя чувствуешь?", writeHere: "...", bonusHere: "Дополнительный вопрос.", save: "Сохранить", saveChanges: "Изменить", editHint: "Можно редактировать до твоей полуночи.", yours: "Я", hersLabel: "{name}", editToday: "Изменить", nextIn: "Завтра откроется через {t}.", notYet: "{name} ещё не сделала чек-ин.", veil: "Напиши чтобы прочитать.", emptyJournal: "Пусто.",
     weeklyTitle: "Итоги недели", weeklySub: "Доступно 48 часов в твои субботу и воскресенье.", weeklyLocked: "Еженедельный отчёт откроется в твои выходные (суббота 00:00).", weeklyOpensIn: "Откроется через {t}.", weeklyClosesIn: "Закроется в полночь воскресенья (осталось {t}).", weeklyEmpty: "Пока нет недельных отчётов.", weeklyWaiting: "Ждём {name}...",
-    commentHere: "Написать…", send: "Отправить", daysTogether: "дней вместе", streak: "дней в унисон", savedAnswers: "писем друг другу", howWeAre: "Как у нас дела", moodSub: "История настроения.", moodEmpty: "Нет данных.", thinking: "Это напомнило мне о тебе", notesSub: "Загрузи фото, вставь ссылку на YouTube или напиши мысль. Нажми на карточку, чтобы развернуть.", noteHere: "Песня, стих, мысль...", leave: "Сохранить", noNotes: "Пока нет.", tagPhoto: "Фото", tagYoutube: "YouTube", tagLink: "Ссылка", tagNote: "Заметка", today: "Сегодня", yesterday: "Вчера", edited: "изменено", saved: "Сохранено", changed: "Изменено", noteSent: "Отправлено", writeSomething: "Напиши что-то.", saveFailed: "Ошибка.", translate: "Перевести", original: "Оригинал", translating: "Перевожу…", trFailed: "Ошибка", trNote: "Машинный перевод", language: "Язык", lightMode: "Светлая тема", darkMode: "Тёмная тема"
+    commentHere: "Написать…", send: "Отправить", daysTogether: "дней вместе", streak: "дней в унисон", savedAnswers: "писем друг другу", howWeAre: "Как у нас дела", moodSub: "История настроения.", moodEmpty: "Нет данных.", thinking: "Это напомнило мне о тебе", notesSub: "Загрузи фото, вставь ссылку на YouTube или напиши мысль. Нажми на карточку, чтобы развернуть.", noteHere: "Песня, стих, мысль...", leave: "Сохранить", noNotes: "Пока нет.", tagPhoto: "Фото", tagYoutube: "YouTube", tagLink: "Ссылка", tagNote: "Заметка", today: "Сегодня", yesterday: "Вчера", edited: "изменено", saved: "Сохранено", changed: "Изменено", noteSent: "Отправлено", writeSomething: "Напиши что-то.", saveFailed: "Ошибка.", translate: "Перевести", original: "Оригинал", translating: "Перевожу…", trFailed: "Ошибка", trNote: "Машинный перевод", language: "Язык", themeLabel: "Тема", lightMode: "Светлая", darkMode: "Тёмная"
   }
 };
 
@@ -1137,7 +1152,7 @@ const ls = { get(k){ try { return localStorage.getItem(k); } catch { return null
              del(k){ try { localStorage.removeItem(k); } catch {} } };
 
 const state = {
-  store: null, me: null, userId: null, lang: CONFIG.defaultLang, tab: "hoy",
+  store: null, me: null, userId: null, lang: CONFIG.defaultLang, tab: "hoy", prevTab: "hoy",
   entries: [], weekly: [], comments: [], notes: [],
   editing: false, editingWeekly: false, selectedMonth: undefined,
   usPhotoDesktopIdx: null, usPhotoMobileIdx: null,
@@ -1865,28 +1880,25 @@ function noteKind(n) {
 
 function viewPerfil() {
   const currentTheme = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
-  const initial = (realNameOf(state.me) || "?").charAt(0).toUpperCase();
+  const langCodes = { en: "EN", es: "ES", ru: "RU" };
   return `
     <div class="card profile-card">
       <div class="profile-head">
-        <div class="profile-avatar-lg">${esc(initial)}</div>
-        <div>
-          <h2 style="font-size:1.55rem;margin:0">${esc(t("profileTitle"))} · ${esc(realNameOf(state.me))}</h2>
-          <p class="hint" style="margin:2px 0 0">${esc(t("profileSub"))}</p>
-        </div>
+        <h2 style="font-size:1.65rem;margin:0">${esc(realNameOf(state.me))}</h2>
+        <p class="hint" style="margin:2px 0 0">${esc(t("profileSub"))}</p>
       </div>
 
       <div class="profile-row">
         <span class="profile-row-label">${esc(t("language"))}</span>
         <div class="profile-choice-group">
           ${Object.keys(LANGS).map(l => `
-            <button type="button" class="profile-choice-btn" data-set-lang="${l}" aria-pressed="${state.lang === l}">${esc(LANGS[l])}</button>
+            <button type="button" class="profile-choice-btn" data-set-lang="${l}" aria-pressed="${state.lang === l}" aria-label="${esc(LANGS[l])}">${esc(langCodes[l] || l.toUpperCase())}</button>
           `).join("")}
         </div>
       </div>
 
       <div class="profile-row">
-        <span class="profile-row-label">${esc(currentTheme === "dark" ? t("darkMode") : t("lightMode"))}</span>
+        <span class="profile-row-label">${esc(t("themeLabel"))}</span>
         <div class="profile-choice-group">
           <button type="button" class="profile-choice-btn" data-set-theme="light" aria-pressed="${currentTheme === "light"}">${esc(t("lightMode"))}</button>
           <button type="button" class="profile-choice-btn" data-set-theme="dark" aria-pressed="${currentTheme === "dark"}">${esc(t("darkMode"))}</button>
@@ -1894,7 +1906,7 @@ function viewPerfil() {
       </div>
 
       <div class="profile-footer-actions">
-        <button class="btn btn-ghost btn-sm" id="logout">${esc(t("signOut"))}</button>
+        <button type="button" class="signout-subtle" id="logout">${esc(t("signOut"))}</button>
       </div>
     </div>`;
 }
@@ -2256,13 +2268,23 @@ function viewCalendario() {
   root.innerHTML = shell(inner);
   wireUI(render);
   $("#thinkingShortcutBtn")?.addEventListener("click", () => {
-    state.tab = "pensando";
+    if (state.tab === "pensando") {
+      state.tab = (state.prevTab && state.prevTab !== "pensando") ? state.prevTab : "hoy";
+    } else {
+      state.prevTab = state.tab;
+      state.tab = "pensando";
+    }
     state.editing = false;
     state.editingWeekly = false;
     render();
   });
   $("#profileCircleBtn")?.addEventListener("click", () => {
-    state.tab = state.tab === "perfil" ? "hoy" : "perfil";
+    if (state.tab === "perfil") {
+      state.tab = (state.prevTab && state.prevTab !== "perfil") ? state.prevTab : "hoy";
+    } else {
+      state.prevTab = state.tab;
+      state.tab = "perfil";
+    }
     state.editing = false;
     state.editingWeekly = false;
     render();
