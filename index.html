@@ -748,23 +748,19 @@ input:focus,textarea:focus{border-color:var(--accent);outline:none}
     right: 10px;
     bottom: calc(10px + env(safe-area-inset-bottom, 0px));
     z-index: 40;
-    background: rgba(241, 200, 210, 0.92);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
-    border: 1.5px solid rgba(181, 66, 112, 0.34);
+    background: #F8E0E6;
+    border: 1.5px solid #E8B8C6;
     border-radius: 26px;
     padding: 6px;
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 3px;
-    box-shadow: 0 10px 26px -6px rgba(104, 19, 8, 0.22), 0 2px 8px rgba(181, 66, 112, 0.14);
+    box-shadow: none;
   }
   :root[data-theme="dark"] .m-bottom-nav {
-    background: rgba(69, 42, 27, 0.94);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
+    background: #452A1B;
     border: 1.5px solid rgba(241, 200, 210, 0.42);
-    box-shadow: 0 14px 30px -8px rgba(10, 6, 5, 0.85);
+    box-shadow: none;
   }
   .m-nav-btn {
     background: transparent;
@@ -1031,7 +1027,7 @@ input:focus,textarea:focus{border-color:var(--accent);outline:none}
   border:1.5px dashed #B54270;
   color:#B54270;
   font-weight:600;
-  box-shadow:0 2px 6px rgba(181, 66, 112, 0.12);
+  box-shadow:none;
 }
 :root:not([data-theme="dark"]) .profile-choice-btn[aria-pressed="true"]{
   background:#FBF5EC;
