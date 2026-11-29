@@ -39,7 +39,6 @@
 }
 
 :root[data-theme="dark"]{
-  /* Keep original background & delicate soft pink/cream/yellowish/plum accents */
   --ink:#F6ECE2;
   --ink-soft:#E6D9C8;
   --paper:#251D1D;
@@ -105,7 +104,7 @@ button{font:inherit;cursor:pointer}
 .lang-menu button:hover{background:var(--surface-3)}
 .lang-menu button[aria-current="true"]{color:var(--accent-ink);background:var(--accent);font-weight:500}
 
-/* Landing page: #5e3929 phrase + centered image below + flat #5e3929 button */
+/* Landing page */
 .landing-page{
   flex:1;
   min-height:calc(100dvh - 36px);
@@ -192,7 +191,7 @@ button{font:inherit;cursor:pointer}
   transform:scale(0.985);
 }
 
-/* Log in page: unified lower-centered hero + pill group + larger bottom image */
+/* Log in page */
 .today-login-page{
   flex:1;
   min-height:calc(100dvh - 36px);
@@ -248,7 +247,6 @@ button{font:inherit;cursor:pointer}
   align-items:center;
 }
 
-/* Fitted pill buttons matching the landing button */
 .stoic-pills{
   display:flex;
   flex-direction:row;
@@ -443,42 +441,378 @@ input:focus,textarea:focus{border-color:var(--accent);outline:none}
 .wk-who{font-family:Newsreader,serif;font-size:1.04rem;font-weight:500;display:block;margin-bottom:4px;color:var(--ink)}
 .wk-empty{font-style:italic;color:var(--ink-soft);font-size:.94rem}
 
-/* STATS & RESPONSIVE PHOTO */
-.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 26px; }
-.stat { padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper-2); display: flex; flex-direction: column; justify-content: center; min-width:0; }
+/* US STATS & RESPONSIVE PHOTO (Only Days Together + Photo) */
+.stats { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 22px; }
+.stat { padding: 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper-2); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; min-width:0; box-shadow: var(--shadow); }
 :root[data-theme="dark"] .stat:nth-child(1){border-top:3px solid var(--accent)}
-:root[data-theme="dark"] .stat:nth-child(2){border-top:3px solid var(--mica-name)}
-:root[data-theme="dark"] .stat:nth-child(3){border-top:3px solid var(--tati-name)}
-.stat .n{font-family:Newsreader,serif;font-size:2.1rem;line-height:1;display:block;color:var(--ink)}
-.stat .l{font-size:.82rem;color:var(--ink-soft);margin-top:6px;display:block}
-.stat-img { padding: 0; border: none; background: transparent; overflow: hidden; display: block; width: 100%; height: 100%; min-height: 120px; }
+.stat .n{font-family:Newsreader,serif;font-size:2.35rem;line-height:1;display:block;color:var(--ink)}
+.stat .l{font-size:.84rem;color:var(--ink-soft);margin-top:6px;display:block}
+.stat-img { padding: 0; border: none; background: transparent; overflow: hidden; display: block; width: 100%; height: 100%; min-height: 150px; }
 .stat-img picture { width: 100%; height: 100%; display: block; }
 .stat-img img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; border: 1px solid var(--line); display: block; }
 
 @media(min-width: 680px) {
   .qa .lbl { font-weight: 500; }
-  .stats { grid-template-columns: repeat(3, 1fr); }
-  .stat-img { grid-column: 1 / -1; height: 220px; } 
+  .stats { grid-template-columns: 1fr; }
+  .stat-img { height: 240px; } 
 }
 
-/* MOOD HISTORY */
-.mood-history-list { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-top: 12px; max-width:100%; }
-.mood-day { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 76px; padding: 10px 8px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-3); flex: 0 0 auto; }
-:root:not([data-theme="dark"]) .mood-day { background: var(--paper); }
-.mood-date { font-size: 0.72rem; color: var(--ink-soft); font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; }
-.mood-texts { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-.mood-txt.mica { background-color: var(--mica); }
+/* 24H ENVELOPE NOTE IN "US" TAB */
+.env-card {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px 20px 24px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  position: relative;
+}
+.env-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.env-title {
+  font-family: Newsreader, serif;
+  font-style: italic;
+  font-size: 1.38rem;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.env-sub {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  margin: 0;
+}
+.env-stage {
+  position: relative;
+  width: min(290px, 84vw);
+  height: 196px;
+  margin: 18px auto 6px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.env-pocket-back {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 154px;
+  border-radius: 16px;
+  background: var(--surface-3);
+  border: 1.5px solid var(--line);
+  box-shadow: var(--shadow);
+  z-index: 1;
+}
+:root:not([data-theme="dark"]) .env-pocket-back {
+  background: #F6DCE3;
+  border-color: #E8B8C6;
+}
+.env-letter-peek {
+  position: absolute;
+  left: 16px; right: 16px; bottom: 16px;
+  height: 132px;
+  border-radius: 12px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 5px;
+  z-index: 2;
+  transition: transform 0.52s cubic-bezier(.22,1,.36,1), box-shadow 0.4s ease;
+  overflow: hidden;
+}
+:root[data-theme="dark"] .env-letter-peek {
+  background: #33221D;
+}
+.env-stage.is-opening .env-letter-peek,
+.env-stage.is-opened .env-letter-peek {
+  transform: translateY(-48px);
+  box-shadow: 0 12px 26px -12px rgba(26,20,18,0.28);
+}
+.env-peek-from {
+  font-family: Newsreader, serif;
+  font-style: italic;
+  font-size: 0.88rem;
+  color: var(--accent);
+}
+.env-peek-snippet {
+  font-family: Newsreader, serif;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.env-pocket-front {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 154px;
+  border-radius: 16px;
+  pointer-events: none;
+  z-index: 3;
+  overflow: hidden;
+  border: 1.5px solid var(--line);
+}
+:root:not([data-theme="dark"]) .env-pocket-front {
+  border-color: #E8B8C6;
+}
+.env-pocket-front::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(155deg, rgba(251,245,236,0.96) 0%, rgba(248,224,230,0.98) 100%);
+  clip-path: polygon(0 18%, 50% 62%, 100% 18%, 100% 100%, 0 100%);
+}
+:root[data-theme="dark"] .env-pocket-front::before {
+  background: linear-gradient(155deg, #4F3223 0%, #3E261B 100%);
+}
+.env-flap {
+  position: absolute;
+  left: 0; right: 0; top: 42px;
+  height: 92px;
+  transform-origin: top center;
+  transition: transform 0.46s cubic-bezier(.22,1,.36,1), z-index 0.2s;
+  z-index: 4;
+  pointer-events: none;
+}
+.env-flap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #F4CED8;
+  border-top: 1.5px solid #E8B8C6;
+  border-radius: 14px 14px 0 0;
+  clip-path: polygon(0 0, 100% 0, 50% 92%);
+}
+:root[data-theme="dark"] .env-flap::before {
+  background: #5E3D2B;
+  border-top-color: var(--line);
+}
+.env-stage.is-opening .env-flap,
+.env-stage.is-opened .env-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+.env-wax-seal {
+  position: absolute;
+  left: 50%;
+  top: 112px;
+  transform: translate(-50%, -50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  z-index: 5;
+  box-shadow: 0 4px 12px rgba(181,66,112,0.28);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.env-stage.is-opening .env-wax-seal,
+.env-stage.is-opened .env-wax-seal {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.75);
+}
+.env-prompt {
+  font-family: Newsreader, serif;
+  font-style: italic;
+  font-size: 1.02rem;
+  color: var(--ink);
+  margin: 0;
+}
+.env-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
 
-.mood-dots-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
-.mood-dot-col { display: flex; flex-direction: column; gap: 5px; padding: 4px; border-radius: 10px; transition: background 0.2s; cursor: help; }
-.mood-dot-col:hover { background: var(--surface-3); }
-.mood-dot { width: 14px; height: 14px; border-radius: 999px; opacity: 0.95; box-shadow: 0 2px 4px rgba(0,0,0,0.25); border: 1px solid rgba(0,0,0,0.12); }
-.mood-dot.mica { background: var(--mica); }
-.mood-dot.tati { background: var(--tati); }
-.mood-dot.empty { background: transparent; border: 1px solid var(--line); opacity: 0.55; box-shadow: none; }
+/* Gift Modal Overlay for Reading / Composing 24h Note */
+.gift-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(26, 20, 18, 0.56);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: fadeInBackdrop .22s ease;
+}
+@keyframes fadeInBackdrop { from { opacity: 0; } to { opacity: 1; } }
+@keyframes giftRise {
+  from { opacity: 0; transform: translateY(26px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.gift-sheet {
+  width: 100%;
+  max-width: 440px;
+  max-height: 88dvh;
+  overflow-y: auto;
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  border-radius: 22px;
+  padding: 22px 20px;
+  box-shadow: 0 24px 60px -16px rgba(20, 12, 10, 0.45);
+  animation: giftRise .34s cubic-bezier(.22,1,.36,1);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+:root[data-theme="dark"] .gift-sheet {
+  background: #2C1E1B;
+}
+.gift-sheet-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--line);
+}
+.gift-sheet-from {
+  font-family: Newsreader, serif;
+  font-style: italic;
+  font-size: 1.24rem;
+  color: var(--ink);
+}
+.gift-close-btn {
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-soft);
+  font-size: 1rem;
+  line-height: 1;
+}
+.gift-letter-body {
+  font-family: Newsreader, serif;
+  font-size: 1.15rem;
+  line-height: 1.65;
+  color: var(--ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-align: left;
+  padding: 4px 2px;
+}
+.gift-drawing-img {
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: #FFFDF9;
+  display: block;
+}
+.gift-timer-pill {
+  align-self: flex-start;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  background: var(--surface-3);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 11px;
+}
+:root:not([data-theme="dark"]) .gift-timer-pill {
+  background: var(--paper-2);
+}
 
-.legend{font-size:.82rem;color:var(--ink-soft);display:flex;gap:14px;margin-top:10px;flex-wrap:wrap}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:999px;margin-right:5px}
+/* Write / Draw & Paint Studio inside 24h Note */
+.studio-tabs {
+  display: flex;
+  gap: 8px;
+}
+.studio-tab {
+  flex: 1;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+.studio-tab[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+:root:not([data-theme="dark"]) .studio-tab[aria-pressed="true"] {
+  background: #FBF5EC;
+  color: #B54270;
+  border: 1.5px dashed #B54270;
+}
+.draw-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.swatch-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.swatch-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  padding: 0;
+  transition: transform .12s ease;
+}
+.swatch-btn[aria-pressed="true"] {
+  transform: scale(1.16);
+  border-color: var(--ink);
+}
+.tool-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.tool-chip {
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.76rem;
+}
+.tool-chip[aria-pressed="true"] {
+  border-color: var(--accent);
+  font-weight: 600;
+}
+.draw-canvas-wrap {
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: #FFFDF9;
+  overflow: hidden;
+  touch-action: none;
+}
+.draw-canvas-wrap canvas {
+  display: block;
+  width: 100%;
+  height: 230px;
+  cursor: crosshair;
+}
 
 /* THINKING OF YOU: COMPOSER + CARDS + GENTLE WIGGLE */
 .note-composer { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; margin-bottom: 18px; width: 100%; min-width: 0; }
@@ -550,7 +884,7 @@ input:focus,textarea:focus{border-color:var(--accent);outline:none}
 .empty{color:var(--ink-soft);font-family:Newsreader,serif;font-style:italic}
 .banner{border:1px dashed var(--line);border-radius:14px;padding:12px 14px;font-size:.85rem;color:var(--ink-soft);margin-bottom:20px;min-width:0;max-width:100%;background:var(--paper-2)}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(78px + env(safe-area-inset-bottom,0px));
-  background:var(--accent);color:var(--accent-ink);padding:10px 18px;border-radius:999px;font-size:.88rem;font-weight:500;z-index:50;box-shadow:var(--shadow)}
+  background:var(--accent);color:var(--accent-ink);padding:10px 18px;border-radius:999px;font-size:.88rem;font-weight:500;z-index:80;box-shadow:var(--shadow)}
 :root:not([data-theme="dark"]) .toast{background:var(--ink);color:var(--paper)}
 @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
 
@@ -718,7 +1052,7 @@ input:focus,textarea:focus{border-color:var(--accent);outline:none}
 .cal-seg:hover { border-color: var(--accent); }
 .cal-seg[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
 
-/* Cozy + User-Friendly Mobile Navigation Dock (warm + cute middle ground) */
+/* Mobile Navigation Dock */
 .m-bottom-nav {
   display: none;
 }
@@ -796,9 +1130,9 @@ input:focus,textarea:focus{border-color:var(--accent);outline:none}
     color: var(--accent-ink);
     font-weight: 600;
   }
-  }
+}
 
-/* Short mobile viewports (such as iPhone SE 2022) */
+/* Short mobile viewports */
 @media (max-width: 679px) and (max-height: 720px) {
   .landing-phrase-wrap {
     gap: 18px;
@@ -841,7 +1175,7 @@ input:focus,textarea:focus{border-color:var(--accent);outline:none}
   }
 }
 
-/* Taller mobile viewports (such as iPhone 13, Samsung, Moto) */
+/* Taller mobile viewports */
 @media (max-width: 679px) and (min-height: 780px) {
   .landing-phrase-wrap {
     gap: 28px;
@@ -946,7 +1280,8 @@ input:focus,textarea:focus{border-color:var(--accent);outline:none}
 :root[data-theme="dark"] .signout-icon {
   filter: brightness(0) saturate(100%) invert(94%) sepia(14%) saturate(420%) hue-rotate(335deg) brightness(102%);
 }
-/* Delicate selection: text turns dark plum (#B54270) + dashed dark-plum pill border instead of solid fill */
+
+/* Delicate selection styling */
 :root:not([data-theme="dark"]) .btn{
   background:#FBF5EC;
   color:#B54270;
@@ -1045,25 +1380,6 @@ input:focus,textarea:focus{border-color:var(--accent);outline:none}
   border:1.5px dashed #B54270;
   font-weight:600;
 }
-/* Mood history pills: soft cream/yellowish (#EECE9F) for me, soft pink (#F5AFAF) for her, dark plum text for contrast */
-.mood-txt{
-  font-size:0.75rem;
-  font-weight:600;
-  font-family:"DM Sans",sans-serif;
-  text-align:center;
-  padding:3px 9px;
-  border-radius:12px;
-  color:#4A172C;
-  letter-spacing:0.3px;
-}
-.mood-txt.mica{
-  background-color:#EECE9F;
-  border:1px solid rgba(181, 66, 112, 0.28);
-}
-.mood-txt.tati{
-  background-color:#F5AFAF;
-  border:1px solid rgba(181, 66, 112, 0.28);
-}
 
 :root[data-theme="dark"] .mood[aria-pressed="true"],
 :root[data-theme="dark"] .month-pill[aria-pressed="true"],
@@ -1077,10 +1393,6 @@ input:focus,textarea:focus{border-color:var(--accent);outline:none}
   font-weight:600;
   box-shadow:none;
 }
-:root[data-theme="dark"] .mood-txt{
-  color:#251D1D;
-}
-
 </style>
 </head>
 <body>
@@ -1102,8 +1414,8 @@ const CONFIG = {
   translateApi: true,
   translateEmail: "",
   people: {
-    mica: { name: "Aile", email: "azorzoni@gmail.com", tz: -3 }, // Buenos Aires (-3)
-    tati: { name: "Tati", email: "boldohonova01@mail.ru", tz: 8 }  // Ulan-Ude, Siberia (+8)
+    mica: { name: "Aile", email: "azorzoni@gmail.com", tz: -3 },
+    tati: { name: "Tati", email: "boldohonova01@mail.ru", tz: 8 }
   },
   reactions: ["❤️", "🥹", "🫂", "😭", "😂", "🌙"],
   usPhotos: {
@@ -1239,7 +1551,9 @@ const UI = {
     tabToday: "Today", tabJournal: "Journal", tabWeekly: "Weekly", tabUs: "Us", tabPensando: "Thinking of you", thinkingShortcut: "Thinking of you", profileTitle: "About me", profileSub: "Your preferences stay saved for your account.",
     localBanner: "Test mode.", degradedBanner: "Offline.", todayTitle: "Your check-in today", howFeel: "How are you feeling?", writeHere: "...", bonusHere: "Today's extra question.", save: "Save", saveChanges: "Save changes", editHint: "Edit until your midnight.", yours: "Me", hersLabel: "{name}", editToday: "Edit today", nextIn: "Next opens in {t}.", notYet: "{name} hasn't checked in.", veil: "Write your check-in to read {name}'s.", emptyJournal: "Nothing written yet.",
     weeklyTitle: "Weekend Reflection", weeklySub: "Open for 48 hours on your local Saturday & Sunday.", weeklyLocked: "Weekly check-in opens on your weekend (Saturday 00:00).", weeklyOpensIn: "Your weekend window opens in {t}.", weeklyClosesIn: "Closes at your Sunday midnight ({t} left).", weeklyEmpty: "No weekly reports yet.", weeklyWaiting: "Waiting for {name}...",
-    commentHere: "Say something…", send: "Send", daysTogether: "days together", streak: "days in sync", savedAnswers: "letters exchanged", howWeAre: "How we're doing", moodSub: "Mood history.", moodEmpty: "No data.", thinking: "This made me think of you", notesSub: "Upload an image, paste a YouTube link, or write a thought. Tap a card to expand.", noteHere: "A song, a verse, a thought...", leave: "Save memory", noNotes: "No notes yet.", tagPhoto: "Photo", tagYoutube: "YouTube", tagLink: "Link", tagNote: "Note", today: "Today", yesterday: "Yesterday", edited: "edited", saved: "Saved", changed: "Changes saved", noteSent: "Sent", writeSomething: "Write something.", saveFailed: "Failed.", translate: "Translate", original: "Show original", translating: "Translating…", trFailed: "Error", trNote: "Machine translation", language: "Language", themeLabel: "Theme", lightMode: "Light", darkMode: "Dark"
+    commentHere: "Say something…", send: "Send", daysTogether: "days together",
+    envTitle: "A 24h note", envSub: "Fades gently 24h after it's opened", envTapOpen: "Tap the envelope to open", envTapEmpty: "Leave a little note or drawing for {name}", envSealedForHer: "Sealed for {name} · waiting to be opened", envWriteNew: "Leave a note", envWriteMode: "Write", envDrawMode: "Draw & paint", envPen: "Pen", envPaint: "Paint", envUndo: "Undo", envClear: "Clear", envPlaceholder: "Write something warm for {name}...", envSealSend: "Seal & send for 24h", envFadesIn: "Fades in {t}", envNotOpenedYet: "Not opened by {name} yet", envFrom: "From {name}", envSentToast: "Sealed in the envelope",
+    thinking: "This made me think of you", notesSub: "Upload an image, paste a YouTube link, or write a thought. Tap a card to expand.", noteHere: "A song, a verse, a thought...", leave: "Save memory", noNotes: "No notes yet.", tagPhoto: "Photo", tagYoutube: "YouTube", tagLink: "Link", tagNote: "Note", today: "Today", yesterday: "Yesterday", edited: "edited", saved: "Saved", changed: "Changes saved", noteSent: "Sent", writeSomething: "Write something.", saveFailed: "Failed.", translate: "Translate", original: "Show original", translating: "Translating…", trFailed: "Error", trNote: "Machine translation", language: "Language", themeLabel: "Theme", lightMode: "Light", darkMode: "Dark"
   },
   es: {
     brand: "Nuestro check-in", begin: "Comenzar", yourKey: "Tu clave", enter: "Entrar", wrongKey: "Clave incorrecta.", enteringAs: "Entrando como {name}.", signOut: "Salir", yourPassword: "Tu contraseña", signIn: "Entrar", wrongPassword: "Email o contraseña incorrectos.", authError: "Error de conexión.", signingIn: "Entrando…",
@@ -1260,7 +1574,9 @@ const UI = {
     tabToday: "Hoy", tabJournal: "Diario", tabWeekly: "Semanal", tabUs: "Nosotras", tabPensando: "Thinking of you", thinkingShortcut: "Thinking of you", profileTitle: "Sobre mí", profileSub: "Tus preferencias quedan guardadas para tu cuenta.",
     localBanner: "Modo prueba.", degradedBanner: "Sin conexión.", todayTitle: "Tu check-in de hoy", howFeel: "¿Cómo te sentís?", writeHere: "...", bonusHere: "Pregunta extra de hoy.", save: "Guardar", saveChanges: "Guardar cambios", editHint: "Se puede editar hasta tu medianoche.", yours: "Yo", hersLabel: "{name}", editToday: "Editar", nextIn: "Mañana se abre en {t}.", notYet: "{name} todavía no hizo el check-in.", veil: "Respondé para leer a {name}.", emptyJournal: "Sin registros.",
     weeklyTitle: "Reporte Semanal", weeklySub: "Disponible durante 48 horas tu sábado y domingo locales.", weeklyLocked: "El reporte semanal se abre tu fin de semana (sábado 00:00).", weeklyOpensIn: "Tu ventana de fin de semana abre en {t}.", weeklyClosesIn: "Cierra el domingo a tu medianoche (quedan {t}).", weeklyEmpty: "Todavía no hay reportes semanales.", weeklyWaiting: "Esperando a {name}...",
-    commentHere: "Comentar algo…", send: "Enviar", daysTogether: "días juntas", streak: "días en sintonía", savedAnswers: "cartas intercambiadas", howWeAre: "Cómo venimos", moodSub: "Ánimo histórico.", moodEmpty: "Sin datos.", thinking: "Esto me hizo acordar a vos", notesSub: "Subí una foto, pegá un link de YouTube, o dejá un pensamiento. Tocá una tarjeta para expandir.", noteHere: "Una canción, un verso, un pensamiento...", leave: "Guardar", noNotes: "Todavía no hay nada.", tagPhoto: "Foto", tagYoutube: "YouTube", tagLink: "Link", tagNote: "Nota", today: "Hoy", yesterday: "Ayer", edited: "editado", saved: "Guardado", changed: "Cambios guardados", noteSent: "Enviado", writeSomething: "Escribí algo.", saveFailed: "Error al guardar.", translate: "Traducir", original: "Original", translating: "Traduciendo…", trFailed: "Error", trNote: "Traducción automática", language: "Idioma", themeLabel: "Tema", lightMode: "Claro", darkMode: "Oscuro"
+    commentHere: "Comentar algo…", send: "Enviar", daysTogether: "días juntas",
+    envTitle: "Una nota de 24h", envSub: "Se desvanece suavemente 24h después de abrirse", envTapOpen: "Tocá el sobre para abrir", envTapEmpty: "Dejá una notita o un dibujo para {name}", envSealedForHer: "Sellada para {name} · esperando a ser abierta", envWriteNew: "Dejar una nota", envWriteMode: "Escribir", envDrawMode: "Dibujar y pintar", envPen: "Lápiz", envPaint: "Pintura", envUndo: "Deshacer", envClear: "Borrar", envPlaceholder: "Escribí algo lindo para {name}...", envSealSend: "Sellar y enviar por 24h", envFadesIn: "Se desvanece en {t}", envNotOpenedYet: "{name} todavía no la abrió", envFrom: "De {name}", envSentToast: "Guardada en el sobre",
+    thinking: "Esto me hizo acordar a vos", notesSub: "Subí una foto, pegá un link de YouTube, o dejá un pensamiento. Tocá una tarjeta para expandir.", noteHere: "Una canción, un verso, un pensamiento...", leave: "Guardar", noNotes: "Todavía no hay nada.", tagPhoto: "Foto", tagYoutube: "YouTube", tagLink: "Link", tagNote: "Nota", today: "Hoy", yesterday: "Ayer", edited: "editado", saved: "Guardado", changed: "Cambios guardados", noteSent: "Enviado", writeSomething: "Escribí algo.", saveFailed: "Error al guardar.", translate: "Traducir", original: "Original", translating: "Traduciendo…", trFailed: "Error", trNote: "Traducción automática", language: "Idioma", themeLabel: "Tema", lightMode: "Claro", darkMode: "Oscuro"
   },
   ru: {
     brand: "Наш чек-ин", begin: "Начать", yourKey: "Твой код", enter: "Войти", wrongKey: "Неверный код.", enteringAs: "Вход как {name}.", signOut: "Выйти", yourPassword: "Твой пароль", signIn: "Войти", wrongPassword: "Неверный email/пароль.", authError: "Ошибка подключения.", signingIn: "Входим…",
@@ -1281,7 +1597,9 @@ const UI = {
     tabToday: "Сегодня", tabJournal: "Дневник", tabWeekly: "Неделя", tabUs: "Мы", tabPensando: "Thinking of you", thinkingShortcut: "Thinking of you", profileTitle: "О себе", profileSub: "Настройки сохраняются для твоего аккаунта.",
     localBanner: "Тестовый режим.", degradedBanner: "Офлайн.", todayTitle: "Твой чек-ин", howFeel: "Как ты себя чувствуешь?", writeHere: "...", bonusHere: "Дополнительный вопрос.", save: "Сохранить", saveChanges: "Изменить", editHint: "Можно редактировать до твоей полуночи.", yours: "Я", hersLabel: "{name}", editToday: "Изменить", nextIn: "Завтра откроется через {t}.", notYet: "{name} ещё не сделала чек-ин.", veil: "Напиши чтобы прочитать.", emptyJournal: "Пусто.",
     weeklyTitle: "Итоги недели", weeklySub: "Доступно 48 часов в твои субботу и воскресенье.", weeklyLocked: "Еженедельный отчёт откроется в твои выходные (суббота 00:00).", weeklyOpensIn: "Откроется через {t}.", weeklyClosesIn: "Закроется в полночь воскресенья (осталось {t}).", weeklyEmpty: "Пока нет недельных отчётов.", weeklyWaiting: "Ждём {name}...",
-    commentHere: "Написать…", send: "Отправить", daysTogether: "дней вместе", streak: "дней в унисон", savedAnswers: "писем друг другу", howWeAre: "Как у нас дела", moodSub: "История настроения.", moodEmpty: "Нет данных.", thinking: "Это напомнило мне о тебе", notesSub: "Загрузи фото, вставь ссылку на YouTube или напиши мысль. Нажми на карточку, чтобы развернуть.", noteHere: "Песня, стих, мысль...", leave: "Сохранить", noNotes: "Пока нет.", tagPhoto: "Фото", tagYoutube: "YouTube", tagLink: "Ссылка", tagNote: "Заметка", today: "Сегодня", yesterday: "Вчера", edited: "изменено", saved: "Сохранено", changed: "Изменено", noteSent: "Отправлено", writeSomething: "Напиши что-то.", saveFailed: "Ошибка.", translate: "Перевести", original: "Оригинал", translating: "Перевожу…", trFailed: "Ошибка", trNote: "Машинный перевод", language: "Язык", themeLabel: "Тема", lightMode: "Светлая", darkMode: "Тёмная"
+    commentHere: "Написать…", send: "Отправить", daysTogether: "дней вместе",
+    envTitle: "Записка на 24ч", envSub: "Нежно исчезает через 24ч после открытия", envTapOpen: "Нажми на конверт, чтобы открыть", envTapEmpty: "Оставь записку или рисунок для {name}", envSealedForHer: "Запечатано для {name} · ждёт открытия", envWriteNew: "Оставить записку", envWriteMode: "Написать", envDrawMode: "Рисовать", envPen: "Ручка", envPaint: "Краски", envUndo: "Назад", envClear: "Очистить", envPlaceholder: "Напиши что-нибудь тёплое для {name}...", envSealSend: "Запечатать на 24ч", envFadesIn: "Исчезнет через {t}", envNotOpenedYet: "{name} ещё не открыла", envFrom: "От {name}", envSentToast: "Запечатано в конверт",
+    thinking: "Это напомнило мне о тебе", notesSub: "Загрузи фото, вставь ссылку на YouTube или напиши мысль. Нажми на карточку, чтобы развернуть.", noteHere: "Песня, стих, мысль...", leave: "Сохранить", noNotes: "Пока нет.", tagPhoto: "Фото", tagYoutube: "YouTube", tagLink: "Ссылка", tagNote: "Заметка", today: "Сегодня", yesterday: "Вчера", edited: "изменено", saved: "Сохранено", changed: "Изменено", noteSent: "Отправлено", writeSomething: "Напиши что-то.", saveFailed: "Ошибка.", translate: "Перевести", original: "Оригинал", translating: "Перевожу…", trFailed: "Ошибка", trNote: "Машинный перевод", language: "Язык", themeLabel: "Тема", lightMode: "Светлая", darkMode: "Тёмная"
   }
 };
 
@@ -1320,7 +1638,13 @@ const state = {
   editing: false, editingWeekly: false, selectedMonth: undefined,
   usPhotoDesktopIdx: null, usPhotoMobileIdx: null,
   degraded: false, tx: {}, txOn: {}, langOpen: false, openNotes: new Set(), calEvents: [], calSelectedDate: null, calDayTapped: false, calMonthOffset: 0, calStripScrollLeft: null, calExpandedIds: new Set(), calWho: "both", calTag: "date", calDraftTitle: "", calDraftNote: "", calDraftTime: "", calCountSlotEditing: null, calShowSecondCd: false,
-  landingPassed: false
+  landingPassed: false,
+  ephemeralNotes: [],
+  envModalMode: null, // null | 'read' | 'compose'
+  envComposeTab: "write", // 'write' | 'draw'
+  envDraftText: "",
+  envBrushColor: "#681308",
+  envBrushTool: "pen" // 'pen' | 'paint' | 'eraser'
 };
 let pendingImage = null; 
 
@@ -1356,7 +1680,6 @@ function applyUserSessionPrefs(who) {
   ls.set("ci_lang", nextLang);
 }
 
-
 const t = (k, vars) => { let s = (UI[state.lang] || UI.en)[k] || k; if (vars) for (const v in vars) s = s.replace(`{${v}}`, vars[v]); return s; };
 const questions = () => QUESTIONS[state.lang] || QUESTIONS.en;
 const weeklyQuestions = () => WEEKLY_QUESTIONS[state.lang] || WEEKLY_QUESTIONS.en;
@@ -1373,7 +1696,6 @@ function countdown(){
   return `${Math.floor(ms/3600000)}h ${Math.floor(ms%3600000/60000)}m`;
 }
 
-// WEEKEND & WEEKLY REPORT HELPERS (48H LOCAL SATURDAY & SUNDAY)
 function getWeekendStatus() {
   const now = localNow();
   const forceWeekly = new URLSearchParams(location.search).get("weeklyTest") === "1" || ls.get("ci_weekly_test") === "1";
@@ -1496,12 +1818,15 @@ const local = {
   async comments(){ return this.read("ci_comments"); },
   async addComment(c){ const all = this.read("ci_comments"); all.push(c); this.write("ci_comments", all); },
   async notes(){ return this.read("ci_notes"); },
-  async addNote(n){ const all = this.read("ci_notes"); all.push(n); this.write("ci_notes", all); } ,
+  async addNote(n){ const all = this.read("ci_notes"); all.push(n); this.write("ci_notes", all); },
   async calEvents(){ return this.read("ci_cal_events"); },
   async saveCalEvent(ev){ const all = this.read("ci_cal_events").filter(x => x.id !== ev.id); all.push(ev); this.write("ci_cal_events", all); },
   async deleteCalEvent(id){ const all = this.read("ci_cal_events").filter(x => x.id !== id); this.write("ci_cal_events", all); },
   async calIdeas(){ return this.read("ci_cal_ideas"); },
-  async addCalIdea(idea){ const all = this.read("ci_cal_ideas"); all.push(idea); this.write("ci_cal_ideas", all); }
+  async addCalIdea(idea){ const all = this.read("ci_cal_ideas"); all.push(idea); this.write("ci_cal_ideas", all); },
+  async ephemeralNotes(){ return this.read("ci_ephemeral_notes"); },
+  async saveEphemeralNote(n){ const all = this.read("ci_ephemeral_notes").filter(x => x.id !== n.id); all.push(n); this.write("ci_ephemeral_notes", all); },
+  async deleteEphemeralNote(id){ const all = this.read("ci_ephemeral_notes").filter(x => x.id !== id); this.write("ci_ephemeral_notes", all); }
 };
 
 function loadScript(src){ return new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = () => rej(new Error("script")); document.head.appendChild(s); }); }
@@ -1522,17 +1847,69 @@ const remote = {
   async comments(){ const s = await this.db.collection("comments").get(); return s.docs.map(d => d.data()); },
   async addComment(c){ await this.db.collection("comments").doc(c.id).set(c); },
   async notes(){ const s = await this.db.collection("notes").get(); return s.docs.map(d => d.data()); },
-  async addNote(n){ await this.db.collection("notes").doc(n.id).set(n); } ,
+  async addNote(n){ await this.db.collection("notes").doc(n.id).set(n); },
   async calEvents(){ const s = await this.db.collection("calendar_events").get(); return s.docs.map(d => d.data()); },
   async saveCalEvent(ev){ await this.db.collection("calendar_events").doc(ev.id).set(ev, { merge: true }); },
   async deleteCalEvent(id){ await this.db.collection("calendar_events").doc(id).delete(); },
   async calIdeas(){ const s = await this.db.collection("calendar_ideas").get(); return s.docs.map(d => d.data()); },
-  async addCalIdea(idea){ await this.db.collection("calendar_ideas").doc(idea.id).set(idea); }
+  async addCalIdea(idea){ await this.db.collection("calendar_ideas").doc(idea.id).set(idea); },
+  async ephemeralNotes(){ const s = await this.db.collection("ephemeral_notes").get(); return s.docs.map(d => d.data()); },
+  async saveEphemeralNote(n){ await this.db.collection("ephemeral_notes").doc(n.id).set(n, { merge: true }); },
+  async deleteEphemeralNote(id){ await this.db.collection("ephemeral_notes").doc(id).delete(); }
 };
 
+const DAY_24H_MS = 24 * 60 * 60 * 1000;
+
+function getEphemeralExpiryMs(note) {
+  if (!note) return null;
+  const recipient = note.to || other(note.author);
+  const openedAt = note.opened_at && note.opened_at[recipient] ? Number(note.opened_at[recipient]) : null;
+  if (!openedAt || Number.isNaN(openedAt)) return null;
+  return openedAt + DAY_24H_MS;
+}
+
+function isEphemeralExpired(note, nowMs = Date.now()) {
+  const exp = getEphemeralExpiryMs(note);
+  return exp !== null && nowMs >= exp;
+}
+
+function formatRemaining24h(ms) {
+  const clamped = Math.max(0, ms);
+  const hrs = Math.floor(clamped / 3600000);
+  const mins = Math.floor((clamped % 3600000) / 60000);
+  return `${hrs}h ${mins}m`;
+}
+
+async function pruneExpiredEphemeralNotes(list) {
+  const nowMs = Date.now();
+  const active = [];
+  for (const n of list || []) {
+    if (isEphemeralExpired(n, nowMs)) {
+      if (state.store?.deleteEphemeralNote) {
+        try { await state.store.deleteEphemeralNote(n.id); } catch {}
+      }
+    } else {
+      active.push(n);
+    }
+  }
+  return active;
+}
+
 async function refresh(){
-  const [e, w, c, n, ce] = await Promise.all([state.store.entries(), state.store.weekly(), state.store.comments(), state.store.notes(), state.store.calEvents ? state.store.calEvents() : []]);
-  state.entries = e; state.weekly = w; state.comments = c; state.notes = n; state.calEvents = ce || [];
+  const [e, w, c, n, ce, en] = await Promise.all([
+    state.store.entries(),
+    state.store.weekly(),
+    state.store.comments(),
+    state.store.notes(),
+    state.store.calEvents ? state.store.calEvents() : [],
+    state.store.ephemeralNotes ? state.store.ephemeralNotes() : []
+  ]);
+  state.entries = e;
+  state.weekly = w;
+  state.comments = c;
+  state.notes = n;
+  state.calEvents = ce || [];
+  state.ephemeralNotes = await pruneExpiredEphemeralNotes(en || []);
 }
 const entryOf = (date, who) => state.entries.find(x => x.date === date && x.author === who);
 const weeklyOf = (weekId) => state.weekly.find(x => x.id === weekId);
@@ -1958,63 +2335,123 @@ function pickSessionUsPhotos() {
   state.usPhotoMobileIdx = pick(CONFIG.usPhotos?.mobile, "ci_last_us_mob");
 }
 
+function getActiveEnvelopeNote() {
+  const nowMs = Date.now();
+  const valid = (state.ephemeralNotes || [])
+    .filter(n => !isEphemeralExpired(n, nowMs))
+    .sort((a, b) => String(b.created_at || "").localeCompare(String(a.created_at || "")));
+  // Prioritize an active note addressed to me (sent by partner), otherwise show my outgoing sealed note
+  const incoming = valid.find(n => (n.to || other(n.author)) === state.me);
+  if (incoming) return incoming;
+  return valid[0] || null;
+}
+
 function viewNosotras(){
   const since = new Date(CONFIG.since + "T00:00:00Z"); 
   const together = Math.max(0, Math.floor((Date.now() + getOffset() * 3600000 - since.getTime()) / 86400000));
-  const dates = [...new Set(state.entries.map(e => e.date))].sort();
-  
-  let inSync = 0;
-  dates.forEach(k => {
-    const a = entryOf(k, "mica"), b = entryOf(k, "tati");
-    if (a && b && typeof a.mood === "number" && typeof b.mood === "number" && a.mood === b.mood) {
-      inSync++;
+  const herKey = other(state.me);
+  const herLabel = nameOf(herKey);
+  const activeNote = getActiveEnvelopeNote();
+  const isIncoming = activeNote && (activeNote.to || other(activeNote.author)) === state.me;
+  const isOpenedByRecipient = activeNote && activeNote.opened_at && activeNote.opened_at[activeNote.to || other(activeNote.author)];
+  const expMs = activeNote ? getEphemeralExpiryMs(activeNote) : null;
+  const remText = expMs ? formatRemaining24h(expMs - Date.now()) : "";
+
+  let stageClass = "env-stage";
+  if (isOpenedByRecipient) stageClass += " is-opened";
+
+  let peekSnippet = "";
+  if (activeNote) {
+    if (activeNote.text && activeNote.text.trim()) {
+      peekSnippet = activeNote.text.trim();
+    } else if (activeNote.drawing) {
+      peekSnippet = "🎨";
     }
-  });
-  
-  let historyHTML = "";
-  if (dates.length > 0) {
-    if (dates.length <= 14) {
-      const historyList = dates.map(k => { 
-        const a = entryOf(k, "mica"), b = entryOf(k, "tati"); 
-        const dateObj = new Date(k + "T00:00:00Z");
-        const shortDate = dateObj.toLocaleDateString(LOCALE[state.lang], { day:"numeric", month:"short", timeZone:"UTC" });
-        const aMood = a && typeof a.mood === "number" ? `<span class="mood-txt mica">${esc(moods()[a.mood])}</span>` : "";
-        const bMood = b && typeof b.mood === "number" ? `<span class="mood-txt tati">${esc(moods()[b.mood])}</span>` : "";
-        return `<div class="mood-day"><span class="mood-date">${esc(shortDate)}</span><div class="mood-texts">${aMood}${bMood}</div></div>`;
-      }).join("");
-      historyHTML = `<div class="mood-history-list">${historyList}</div>`;
+  }
+
+  let promptText = t("envTapEmpty", { name: herLabel });
+  if (activeNote) {
+    if (isIncoming) {
+      promptText = t("envTapOpen");
     } else {
-      const getSnippet = (entry) => {
-        if (!entry || !entry.answers) return "";
-        const ans = entry.answers.find(ans => ans && ans.trim() !== "");
-        return ans ? esc(ans.substring(0, 50)) + (ans.length > 50 ? "..." : "") : "";
-      };
-      const dots = dates.map(k => {
-        const a = entryOf(k, "mica"), b = entryOf(k, "tati");
-        const shortDate = new Date(k + "T00:00:00Z").toLocaleDateString(LOCALE[state.lang], { day:"numeric", month:"short", timeZone:"UTC" });
-        const aMood = a && typeof a.mood === "number" ? moods()[a.mood] : "—";
-        const bMood = b && typeof b.mood === "number" ? moods()[b.mood] : "—";
-        const aSnip = getSnippet(a); const bSnip = getSnippet(b);
-        const titleA = a ? `${nameOf("mica")} | ${shortDate} | ${aMood}
-
-"${aSnip}"` : `${nameOf("mica")} | ${shortDate}`;
-        const titleB = b ? `${nameOf("tati")} | ${shortDate} | ${bMood}
-
-"${bSnip}"` : `${nameOf("tati")} | ${shortDate}`;
-        return `<div class="mood-dot-col">
-                  <div class="mood-dot mica ${!a?'empty':''}" title="${titleA}"></div>
-                  <div class="mood-dot tati ${!b?'empty':''}" title="${titleB}"></div>
-                </div>`;
-      }).join("");
-      historyHTML = `<div class="mood-dots-grid">${dots}</div>`;
+      promptText = isOpenedByRecipient
+        ? t("envFadesIn", { t: remText })
+        : t("envSealedForHer", { name: herLabel });
     }
+  }
+
+  let modalHTML = "";
+  if (state.envModalMode === "read" && activeNote) {
+    const senderLabel = nameOf(activeNote.author);
+    const activeExp = getEphemeralExpiryMs(activeNote);
+    const timerLabel = activeExp
+      ? t("envFadesIn", { t: formatRemaining24h(activeExp - Date.now()) })
+      : t("envNotOpenedYet", { name: herLabel });
+    const hasValidDrawing = activeNote.drawing && /^data:image\/(png|jpeg|webp);base64,[a-z0-9+/=]+$/i.test(String(activeNote.drawing));
+
+    modalHTML = `
+      <div class="gift-backdrop" id="giftBackdrop">
+        <div class="gift-sheet" role="dialog" aria-modal="true" aria-label="${esc(t("envTitle"))}">
+          <div class="gift-sheet-top">
+            <span class="gift-sheet-from">${esc(t("envFrom", { name: senderLabel }))}</span>
+            <button type="button" class="gift-close-btn" id="giftCloseBtn" aria-label="Close">×</button>
+          </div>
+          ${hasValidDrawing ? `<img src="${activeNote.drawing}" alt="Hand-drawn note" class="gift-drawing-img">` : ""}
+          ${activeNote.text ? `<div class="gift-letter-body">${esc(activeNote.text)}</div>` : ""}
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:4px">
+            <span class="gift-timer-pill">${esc(timerLabel)}</span>
+            <button type="button" class="btn btn-ghost btn-sm" id="envReplyComposeBtn">${esc(t("envWriteNew"))}</button>
+          </div>
+        </div>
+      </div>`;
+  } else if (state.envModalMode === "compose") {
+    const swatches = ["#681308", "#B54270", "#C87D4B", "#6B8E6E", "#4A6FA5", "#2B211E"];
+    modalHTML = `
+      <div class="gift-backdrop" id="giftBackdrop">
+        <div class="gift-sheet" role="dialog" aria-modal="true" aria-label="${esc(t("envWriteNew"))}">
+          <div class="gift-sheet-top">
+            <span class="gift-sheet-from">${esc(t("envTitle"))}</span>
+            <button type="button" class="gift-close-btn" id="giftCloseBtn" aria-label="Close">×</button>
+          </div>
+
+          <div class="studio-tabs" role="group">
+            <button type="button" class="studio-tab" data-studio-tab="write" aria-pressed="${state.envComposeTab === "write"}">${esc(t("envWriteMode"))}</button>
+            <button type="button" class="studio-tab" data-studio-tab="draw" aria-pressed="${state.envComposeTab === "draw"}">${esc(t("envDrawMode"))}</button>
+          </div>
+
+          <div id="studioWritePane" class="${state.envComposeTab === "write" ? "" : "hidden"}">
+            <textarea id="envComposeTextarea" rows="4" maxlength="500" placeholder="${esc(t("envPlaceholder", { name: herLabel }))}">${esc(state.envDraftText)}</textarea>
+          </div>
+
+          <div id="studioDrawPane" class="${state.envComposeTab === "draw" ? "" : "hidden"}" style="display:flex;flex-direction:column;gap:10px;">
+            <div class="draw-toolbar">
+              <div class="swatch-row">
+                ${swatches.map(hex => `
+                  <button type="button" class="swatch-btn" data-swatch="${hex}" aria-pressed="${state.envBrushTool !== "eraser" && state.envBrushColor === hex}" style="background:${hex};" aria-label="${hex}"></button>
+                `).join("")}
+              </div>
+              <div class="tool-row">
+                <button type="button" class="tool-chip" data-brush-tool="pen" aria-pressed="${state.envBrushTool === "pen"}">${esc(t("envPen"))}</button>
+                <button type="button" class="tool-chip" data-brush-tool="paint" aria-pressed="${state.envBrushTool === "paint"}">${esc(t("envPaint"))}</button>
+                <button type="button" class="tool-chip" data-brush-tool="eraser" aria-pressed="${state.envBrushTool === "eraser"}">${esc(t("envClear"))}</button>
+                <button type="button" class="tool-chip" id="envCanvasUndo">${esc(t("envUndo"))}</button>
+              </div>
+            </div>
+            <div class="draw-canvas-wrap">
+              <canvas id="envDrawCanvas" width="680" height="460"></canvas>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px;">
+            <button type="button" class="btn" id="envSendBtn">${esc(t("envSealSend"))}</button>
+          </div>
+        </div>
+      </div>`;
   }
 
   return `
     <div class="stats">
       <div class="stat"><span class="n">${together}</span><span class="l">${esc(t("daysTogether"))}</span></div>
-      <div class="stat"><span class="n">${inSync}</span><span class="l">${esc(t("streak"))}</span></div>
-      <div class="stat"><span class="n">${state.entries.length}</span><span class="l">${esc(t("savedAnswers"))}</span></div>
       <div class="stat-img">
         <picture>
           <source media="(min-width: 680px)" srcset="${esc((CONFIG.usPhotos?.desktop || [])[state.usPhotoDesktopIdx ?? 0] || "https://i.ibb.co/Z6c0Gjt8/foto-pc.png")}">
@@ -2022,7 +2459,36 @@ function viewNosotras(){
         </picture>
       </div>
     </div>
-`;
+
+    <div class="env-card">
+      <div class="env-head">
+        <h3 class="env-title">${esc(t("envTitle"))}</h3>
+        <p class="env-sub">${esc(t("envSub"))}</p>
+      </div>
+
+      <div class="${stageClass}" id="envStage" role="button" tabindex="0" aria-label="${esc(t("envTitle"))}">
+        <div class="env-pocket-back"></div>
+        <div class="env-letter-peek">
+          ${activeNote ? `
+            <span class="env-peek-from">${esc(t("envFrom", { name: nameOf(activeNote.author) }))}</span>
+            <span class="env-peek-snippet">${esc(peekSnippet)}</span>
+          ` : `
+            <span class="env-peek-from">♡</span>
+          `}
+        </div>
+        <div class="env-pocket-front"></div>
+        <div class="env-flap"></div>
+        <div class="env-wax-seal" aria-hidden="true">♡</div>
+      </div>
+
+      <p class="env-prompt">${esc(promptText)}</p>
+
+      <div class="env-actions">
+        <button type="button" class="btn btn-sm" id="envOpenComposeBtn">${esc(t("envWriteNew"))}</button>
+      </div>
+    </div>
+    ${modalHTML}
+  `;
 }
 
 function noteKind(n) {
@@ -2196,7 +2662,6 @@ function getEventUtcMs(ev) {
   const authorKey = resolveEventAuthor(ev);
   const authorTz = CONFIG.people[authorKey]?.tz ?? -3;
   if (!ev.time) {
-    // All-day event stays active until end of author's local day (23:59:59)
     return Date.UTC(y, m - 1, d, 23 - authorTz, 59, 59);
   }
   const [hh, mm] = String(ev.time).split(":").map(Number);
@@ -2495,6 +2960,219 @@ function viewCalendario() {
               : viewPensando();
   root.innerHTML = shell(inner);
   wireUI(render);
+
+  // Wire 24h Envelope Note interactions in "Us" tab
+  const handleOpenEnvelope = async () => {
+    const activeNote = getActiveEnvelopeNote();
+    if (!activeNote) {
+      state.envModalMode = "compose";
+      state.envComposeTab = "write";
+      render();
+      return;
+    }
+    const stage = $("#envStage");
+    if (stage && !stage.classList.contains("is-opening")) {
+      stage.classList.add("is-opening");
+    }
+    const recipient = activeNote.to || other(activeNote.author);
+    if (recipient === state.me && (!activeNote.opened_at || !activeNote.opened_at[state.me])) {
+      const updated = {
+        ...activeNote,
+        opened_at: { ...(activeNote.opened_at || {}), [state.me]: Date.now() }
+      };
+      if (state.store?.saveEphemeralNote) {
+        try { await state.store.saveEphemeralNote(updated); } catch {}
+      }
+      state.ephemeralNotes = state.ephemeralNotes.map(n => n.id === updated.id ? updated : n);
+    }
+    setTimeout(() => {
+      state.envModalMode = "read";
+      render();
+    }, 340);
+  };
+
+  $("#envStage")?.addEventListener("click", handleOpenEnvelope);
+  $("#envStage")?.addEventListener("keydown", (ev) => {
+    if (ev.key === "Enter" || ev.key === " ") {
+      ev.preventDefault();
+      handleOpenEnvelope();
+    }
+  });
+
+  $("#envOpenComposeBtn")?.addEventListener("click", () => {
+    state.envModalMode = "compose";
+    state.envComposeTab = "write";
+    render();
+  });
+
+  $("#envReplyComposeBtn")?.addEventListener("click", () => {
+    state.envModalMode = "compose";
+    state.envComposeTab = "write";
+    render();
+  });
+
+  $("#giftCloseBtn")?.addEventListener("click", () => {
+    state.envModalMode = null;
+    render();
+  });
+  $("#giftBackdrop")?.addEventListener("click", (ev) => {
+    if (ev.target.id === "giftBackdrop") {
+      state.envModalMode = null;
+      render();
+    }
+  });
+
+  // Drawing & Painting studio state inside modal
+  let canvasHistory = [];
+  let hasDrawnStrokes = false;
+  const setupDrawCanvas = () => {
+    const canvas = $("#envDrawCanvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#FFFDF9";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    canvasHistory = [canvas.toDataURL("image/png")];
+
+    let drawing = false;
+    const getCoords = (ev) => {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = ev.touches ? ev.touches[0].clientX : ev.clientX;
+      const clientY = ev.touches ? ev.touches[0].clientY : ev.clientY;
+      return {
+        x: ((clientX - rect.left) / rect.width) * canvas.width,
+        y: ((clientY - rect.top) / rect.height) * canvas.height
+      };
+    };
+
+    const startStroke = (ev) => {
+      ev.preventDefault();
+      drawing = true;
+      hasDrawnStrokes = true;
+      const { x, y } = getCoords(ev);
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      if (state.envBrushTool === "eraser") {
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = "#FFFDF9";
+        ctx.lineWidth = 26;
+      } else if (state.envBrushTool === "paint") {
+        ctx.globalAlpha = 0.28;
+        ctx.strokeStyle = state.envBrushColor;
+        ctx.lineWidth = 22;
+      } else {
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = state.envBrushColor;
+        ctx.lineWidth = 5;
+      }
+      ctx.lineTo(x + 0.1, y + 0.1);
+      ctx.stroke();
+    };
+
+    const moveStroke = (ev) => {
+      if (!drawing) return;
+      ev.preventDefault();
+      const { x, y } = getCoords(ev);
+      ctx.lineTo(x, y);
+      ctx.stroke();
+    };
+
+    const endStroke = () => {
+      if (!drawing) return;
+      drawing = false;
+      ctx.closePath();
+      ctx.globalAlpha = 1;
+      canvasHistory.push(canvas.toDataURL("image/png"));
+      if (canvasHistory.length > 20) canvasHistory.shift();
+    };
+
+    canvas.addEventListener("pointerdown", startStroke);
+    canvas.addEventListener("pointermove", moveStroke);
+    window.addEventListener("pointerup", endStroke);
+
+    $("#envCanvasUndo")?.addEventListener("click", () => {
+      if (canvasHistory.length <= 1) return;
+      canvasHistory.pop();
+      const prevUrl = canvasHistory[canvasHistory.length - 1];
+      const img = new Image();
+      img.onload = () => {
+        ctx.globalAlpha = 1;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0);
+      };
+      img.src = prevUrl;
+      if (canvasHistory.length === 1) hasDrawnStrokes = false;
+    });
+  };
+
+  if (state.envModalMode === "compose") {
+    setupDrawCanvas();
+  }
+
+  root.querySelectorAll("[data-studio-tab]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const ta = $("#envComposeTextarea");
+      if (ta) state.envDraftText = ta.value;
+      const nextTab = btn.dataset.studioTab;
+      state.envComposeTab = nextTab;
+      root.querySelectorAll("[data-studio-tab]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+      $("#studioWritePane")?.classList.toggle("hidden", nextTab !== "write");
+      $("#studioDrawPane")?.classList.toggle("hidden", nextTab !== "draw");
+    });
+  });
+
+  root.querySelectorAll("[data-swatch]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.envBrushColor = btn.dataset.swatch;
+      if (state.envBrushTool === "eraser") state.envBrushTool = "pen";
+      root.querySelectorAll("[data-swatch]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+      root.querySelectorAll("[data-brush-tool]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.brushTool === state.envBrushTool)));
+    });
+  });
+
+  root.querySelectorAll("[data-brush-tool]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.envBrushTool = btn.dataset.brushTool;
+      root.querySelectorAll("[data-brush-tool]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+      root.querySelectorAll("[data-swatch]").forEach(b => b.setAttribute("aria-pressed", String(state.envBrushTool !== "eraser" && b.dataset.swatch === state.envBrushColor)));
+    });
+  });
+
+  $("#envSendBtn")?.addEventListener("click", async () => {
+    const textVal = ($("#envComposeTextarea")?.value ?? state.envDraftText ?? "").trim();
+    const canvas = $("#envDrawCanvas");
+    let drawingData = null;
+    if (canvas && hasDrawnStrokes) {
+      drawingData = canvas.toDataURL("image/png");
+    }
+    if (!textVal && !drawingData) {
+      toast(t("writeSomething"));
+      return;
+    }
+    const newNote = withAuthor({
+      id: uid(),
+      author: state.me,
+      to: other(state.me),
+      text: textVal,
+      drawing: drawingData,
+      created_at: new Date().toISOString(),
+      opened_at: {}
+    });
+    try {
+      if (state.store?.saveEphemeralNote) {
+        await state.store.saveEphemeralNote(newNote);
+      }
+      state.envDraftText = "";
+      state.envModalMode = null;
+      await refresh();
+      render();
+      toast(t("envSentToast"));
+    } catch {
+      toast(t("saveFailed"));
+    }
+  });
+
   $("#thinkingShortcutBtn")?.addEventListener("click", () => {
     if (state.tab === "pensando") {
       state.tab = (state.prevTab && state.prevTab !== "pensando") ? state.prevTab : "hoy";
@@ -2933,14 +3611,15 @@ async function start(){
   }
   if (CONFIG.useAuth && state.store.mode === "remote"){ try { const user = await remote.getSession(); if (user){ const who = Object.keys(CONFIG.people).find(k => CONFIG.people[k].email === user.email); if (who){ state.me = who; state.userId = user.uid; applyUserSessionPrefs(who); await start(); return; } } } catch {} renderLanding(); } else { const saved = ls.get("ci_me"); if (saved && CONFIG.people[saved]){ state.me = saved; applyUserSessionPrefs(saved); await start(); } else { renderLanding(); } }
   setInterval(async () => {
-    if (!state.me || state.editing || state.editingWeekly || state.calCountSlotEditing) return;
+    if (!state.me || state.editing || state.editingWeekly || state.calCountSlotEditing || state.envModalMode) return;
     if (state.store.mode === "remote") {
-      const before = state.entries.length + state.weekly.length + state.comments.length + state.notes.length + state.calEvents.length;
+      const before = state.entries.length + state.weekly.length + state.comments.length + state.notes.length + state.calEvents.length + state.ephemeralNotes.length;
       await refresh();
-      if (state.entries.length + state.weekly.length + state.comments.length + state.notes.length + state.calEvents.length !== before || state.tab === "calendario") {
+      if (state.entries.length + state.weekly.length + state.comments.length + state.notes.length + state.calEvents.length + state.ephemeralNotes.length !== before || state.tab === "calendario" || state.tab === "nosotras") {
         render();
       }
-    } else if (state.tab === "calendario") {
+    } else if (state.tab === "calendario" || state.tab === "nosotras") {
+      state.ephemeralNotes = await pruneExpiredEphemeralNotes(state.ephemeralNotes);
       render();
     }
   }, 45000);
@@ -2949,7 +3628,7 @@ async function start(){
 
 <!-- ==========================================================================
      CREDITS & ATTRIBUTION
-     - Sign-out icon: "Sign-Out-Icon-Andi-Wiyanto-Light-Theme.png" by Andi Wiyanto
+- Sign-out icon: "Sign-Out-Icon-Andi-Wiyanto-Light-Theme.png" by Andi Wiyanto
      ========================================================================== -->
 </body>
 </html>
