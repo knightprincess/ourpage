@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://i.ibb.co https://*.googleusercontent.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://api.mymemory.translated.net; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self';">
 <title>Our check-in</title>
 
 <!-- Favicon -->
@@ -77,7 +76,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
              radial-gradient(50% 45% at 50% 100%, rgba(69, 42, 27, 0.38), transparent 75%);
 }
 
-/* Full-screen Stoic canvas across viewports */
+/* Full-screen canvas across viewports */
 .wrap{
   position:relative;
   z-index:1;
@@ -356,6 +355,7 @@ input:focus,textarea:focus{border-color:var(--accent);outline:none}
   transition:opacity .15s ease, transform .15s ease, background .15s ease;white-space:nowrap}
 .btn:hover{opacity:.9}
 .btn:active{transform:scale(.985)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
 .btn-ghost{background:transparent;color:var(--ink-soft);border:1px solid var(--line)}
 :root[data-theme="dark"] .btn-ghost{background:var(--surface-3);color:var(--ink)}
 :root[data-theme="dark"] .btn-ghost:hover{border-color:var(--accent)}
@@ -1663,7 +1663,8 @@ const state = {
   envBrushColor: "#F02C8B",
   envBrushTool: "pen"
 };
-let pendingImage = null; 
+let pendingImage = null;
+let activeCanvasPointerUp = null;
 
 const savedTheme = ls.get("ci_theme") || "light";
 document.documentElement.setAttribute("data-theme", savedTheme);
@@ -2368,8 +2369,9 @@ function getActiveEnvelopeNote() {
   const valid = (state.ephemeralNotes || [])
     .filter(n => !isExpiredForUser(n, state.me, nowMs) && !areBothUsersExpired(n, nowMs))
     .filter(n => {
+      if (n.author === state.me) return false;
       if (n.to) return n.to === state.me;
-      return n.author !== state.me;
+      return true;
     })
     .sort((a, b) => String(b.created_at || "").localeCompare(String(a.created_at || "")));
   return valid[0] || null;
@@ -2716,321 +2718,325 @@ function wireUI(rerender){
 }
 
 function render(){
-
-function dateKeyForWho(who) {
-  const tz = (who && CONFIG.people[who]?.tz !== undefined) ? CONFIG.people[who].tz : getOffset();
-  const d = new Date(Date.now() + tz * 3600000);
-  return `${d.getUTCFullYear()}-${pad(d.getUTCMonth()+1)}-${pad(d.getUTCDate())}`;
-}
-
-function tagLabelFor(tag) {
-  const map = {
-    "date": t("calTagDate"),
-    "movie": t("calTagMovie"),
-    "play": t("calTagPlay"),
-    "call": t("calTagCall"),
-    "milestone": t("calTagMilestone"),
-    "personal": t("calTagPersonal")
-  };
-  return map[tag] || t("calTagDate");
-}
-
-function whoLabelFor(who) {
-  if (who === "mica") return nameOf("mica");
-  if (who === "tati") return nameOf("tati");
-  return t("calWhoBoth");
-}
-
-function resolveEventAuthor(ev) {
-  if (ev?.author && CONFIG.people[ev.author]) return ev.author;
-  if (ev?.who === "mica" || ev?.who === "tati") return ev.who;
-  return state.me || "mica";
-}
-
-function getEventUtcMs(ev) {
-  if (!ev || !ev.date) return null;
-  if (typeof ev.utc_ms === "number" && !Number.isNaN(ev.utc_ms)) return ev.utc_ms;
-  const [y, m, d] = String(ev.date).split("-").map(Number);
-  if (Number.isNaN(y) || Number.isNaN(m) || Number.isNaN(d)) return null;
-  const authorKey = resolveEventAuthor(ev);
-  const authorTz = CONFIG.people[authorKey]?.tz ?? -3;
-  if (!ev.time) {
-    return Date.UTC(y, m - 1, d, 23 - authorTz, 59, 59);
+  if (activeCanvasPointerUp) {
+    window.removeEventListener("pointerup", activeCanvasPointerUp);
+    activeCanvasPointerUp = null;
   }
-  const [hh, mm] = String(ev.time).split(":").map(Number);
-  if (Number.isNaN(hh) || Number.isNaN(mm)) return null;
-  return Date.UTC(y, m - 1, d, hh - authorTz, mm);
-}
 
-function isEventUpcoming(ev, nowMs = Date.now()) {
-  const targetMs = getEventUtcMs(ev);
-  if (targetMs === null) return false;
-  return targetMs > nowMs;
-}
+  function dateKeyForWho(who) {
+    const tz = (who && CONFIG.people[who]?.tz !== undefined) ? CONFIG.people[who].tz : getOffset();
+    const d = new Date(Date.now() + tz * 3600000);
+    return `${d.getUTCFullYear()}-${pad(d.getUTCMonth()+1)}-${pad(d.getUTCDate())}`;
+  }
 
-function formatDualEventTime(ev) {
-  if (!ev || !ev.time) return t("calAllDay");
-  const [hh, mm] = String(ev.time).split(":").map(Number);
-  if (Number.isNaN(hh) || Number.isNaN(mm)) return ev.time;
-  const authorKey = resolveEventAuthor(ev);
-  const authorTz = CONFIG.people[authorKey]?.tz ?? -3;
-  const myKey = state.me || "mica";
-  const herKey = other(myKey);
-  const myTz = CONFIG.people[myKey]?.tz ?? -3;
-  const herTz = CONFIG.people[herKey]?.tz ?? 8;
+  function tagLabelFor(tag) {
+    const map = {
+      "date": t("calTagDate"),
+      "movie": t("calTagMovie"),
+      "play": t("calTagPlay"),
+      "call": t("calTagCall"),
+      "milestone": t("calTagMilestone"),
+      "personal": t("calTagPersonal")
+    };
+    return map[tag] || t("calTagDate");
+  }
 
-  const [y, m, d] = String(ev.date || todayKey()).split("-").map(Number);
-  const utcMs = (typeof ev.utc_ms === "number" && !Number.isNaN(ev.utc_ms))
-    ? ev.utc_ms
-    : Date.UTC(y, m - 1, d, hh - authorTz, mm);
+  function whoLabelFor(who) {
+    if (who === "mica") return nameOf("mica");
+    if (who === "tati") return nameOf("tati");
+    return t("calWhoBoth");
+  }
 
-  const fmtInTz = (tz) => {
-    const dt = new Date(utcMs + tz * 3600000);
-    const tStr = `${pad(dt.getUTCHours())}:${pad(dt.getUTCMinutes())}`;
-    const kStr = `${dt.getUTCFullYear()}-${pad(dt.getUTCMonth() + 1)}-${pad(dt.getUTCDate())}`;
-    let dayShift = "";
-    if (kStr > ev.date) dayShift = " (+1d)";
-    else if (kStr < ev.date) dayShift = " (-1d)";
-    return `${tStr}${dayShift}`;
-  };
+  function resolveEventAuthor(ev) {
+    if (ev?.author && CONFIG.people[ev.author]) return ev.author;
+    if (ev?.who === "mica" || ev?.who === "tati") return ev.who;
+    return state.me || "mica";
+  }
 
-  const myTime = fmtInTz(myTz);
-  const herTime = fmtInTz(herTz);
-  return `${t("me")} ${myTime} · ${nameOf(herKey)} ${herTime}`;
-}
-
-function daysBetweenKeys(fromKey, toKey) {
-  const [fy, fm, fd] = fromKey.split("-").map(Number);
-  const [ty, tm, td] = toKey.split("-").map(Number);
-  return Math.round((Date.UTC(ty, tm - 1, td) - Date.UTC(fy, fm - 1, fd)) / 86400000);
-}
-
-function formatLiveCountdownLabel(ev, myTodayKey, nowMs) {
-  const targetMs = getEventUtcMs(ev);
-  if (ev.time && targetMs !== null && targetMs > nowMs) {
-    const diffMs = targetMs - nowMs;
-    const totalMins = Math.max(1, Math.ceil(diffMs / 60000));
-    const days = Math.floor(totalMins / 1440);
-    const hours = Math.floor((totalMins % 1440) / 60);
-    const mins = totalMins % 60;
-    if (days >= 1) {
-      if (state.lang === "es") return hours > 0 ? `En ${days}d ${hours}h` : (days === 1 ? "En 1 día" : `En ${days} días`);
-      if (state.lang === "ru") return hours > 0 ? `Через ${days}д ${hours}ч` : (days === 1 ? "Через 1 день" : `Через ${days} дн.`);
-      return hours > 0 ? `In ${days}d ${hours}h` : (days === 1 ? "In 1 day" : `In ${days} days`);
+  function getEventUtcMs(ev) {
+    if (!ev || !ev.date) return null;
+    if (typeof ev.utc_ms === "number" && !Number.isNaN(ev.utc_ms)) return ev.utc_ms;
+    const [y, m, d] = String(ev.date).split("-").map(Number);
+    if (Number.isNaN(y) || Number.isNaN(m) || Number.isNaN(d)) return null;
+    const authorKey = resolveEventAuthor(ev);
+    const authorTz = CONFIG.people[authorKey]?.tz ?? -3;
+    if (!ev.time) {
+      return Date.UTC(y, m - 1, d, 23 - authorTz, 59, 59);
     }
-    if (hours >= 1) {
-      if (state.lang === "es") return mins > 0 ? `En ${hours}h ${mins}m` : `En ${hours}h`;
-      if (state.lang === "ru") return mins > 0 ? `Через ${hours}ч ${mins}м` : `Через ${hours}ч`;
-      return mins > 0 ? `In ${hours}h ${mins}m` : `In ${hours}h`;
+    const [hh, mm] = String(ev.time).split(":").map(Number);
+    if (Number.isNaN(hh) || Number.isNaN(mm)) return null;
+    return Date.UTC(y, m - 1, d, hh - authorTz, mm);
+  }
+
+  function isEventUpcoming(ev, nowMs = Date.now()) {
+    const targetMs = getEventUtcMs(ev);
+    if (targetMs === null) return false;
+    return targetMs > nowMs;
+  }
+
+  function formatDualEventTime(ev) {
+    if (!ev || !ev.time) return t("calAllDay");
+    const [hh, mm] = String(ev.time).split(":").map(Number);
+    if (Number.isNaN(hh) || Number.isNaN(mm)) return ev.time;
+    const authorKey = resolveEventAuthor(ev);
+    const authorTz = CONFIG.people[authorKey]?.tz ?? -3;
+    const myKey = state.me || "mica";
+    const herKey = other(myKey);
+    const myTz = CONFIG.people[myKey]?.tz ?? -3;
+    const herTz = CONFIG.people[herKey]?.tz ?? 8;
+
+    const [y, m, d] = String(ev.date || todayKey()).split("-").map(Number);
+    const utcMs = (typeof ev.utc_ms === "number" && !Number.isNaN(ev.utc_ms))
+      ? ev.utc_ms
+      : Date.UTC(y, m - 1, d, hh - authorTz, mm);
+
+    const fmtInTz = (tz) => {
+      const dt = new Date(utcMs + tz * 3600000);
+      const tStr = `${pad(dt.getUTCHours())}:${pad(dt.getUTCMinutes())}`;
+      const kStr = `${dt.getUTCFullYear()}-${pad(dt.getUTCMonth() + 1)}-${pad(dt.getUTCDate())}`;
+      let dayShift = "";
+      if (kStr > ev.date) dayShift = " (+1d)";
+      else if (kStr < ev.date) dayShift = " (-1d)";
+      return `${tStr}${dayShift}`;
+    };
+
+    const myTime = fmtInTz(myTz);
+    const herTime = fmtInTz(herTz);
+    return `${t("me")} ${myTime} · ${nameOf(herKey)} ${herTime}`;
+  }
+
+  function daysBetweenKeys(fromKey, toKey) {
+    const [fy, fm, fd] = fromKey.split("-").map(Number);
+    const [ty, tm, td] = toKey.split("-").map(Number);
+    return Math.round((Date.UTC(ty, tm - 1, td) - Date.UTC(fy, fm - 1, fd)) / 86400000);
+  }
+
+  function formatLiveCountdownLabel(ev, myTodayKey, nowMs) {
+    const targetMs = getEventUtcMs(ev);
+    if (ev.time && targetMs !== null && targetMs > nowMs) {
+      const diffMs = targetMs - nowMs;
+      const totalMins = Math.max(1, Math.ceil(diffMs / 60000));
+      const days = Math.floor(totalMins / 1440);
+      const hours = Math.floor((totalMins % 1440) / 60);
+      const mins = totalMins % 60;
+      if (days >= 1) {
+        if (state.lang === "es") return hours > 0 ? `En ${days}d ${hours}h` : (days === 1 ? "En 1 día" : `En ${days} días`);
+        if (state.lang === "ru") return hours > 0 ? `Через ${days}д ${hours}ч` : (days === 1 ? "Через 1 день" : `Через ${days} дн.`);
+        return hours > 0 ? `In ${days}d ${hours}h` : (days === 1 ? "In 1 day" : `In ${days} days`);
+      }
+      if (hours >= 1) {
+        if (state.lang === "es") return mins > 0 ? `En ${hours}h ${mins}m` : `En ${hours}h`;
+        if (state.lang === "ru") return mins > 0 ? `Через ${hours}ч ${mins}м` : `Через ${hours}ч`;
+        return mins > 0 ? `In ${hours}h ${mins}m` : `In ${hours}h`;
+      }
+      if (state.lang === "es") return `En ${mins}m`;
+      if (state.lang === "ru") return `Через ${mins}м`;
+      return `In ${mins}m`;
     }
-    if (state.lang === "es") return `En ${mins}m`;
-    if (state.lang === "ru") return `Через ${mins}м`;
-    return `In ${mins}m`;
-  }
-  const diff = daysBetweenKeys(myTodayKey, ev.date);
-  if (diff === 0) return t("calTodayBadge");
-  if (diff === 1) return state.lang === "es" ? "En 1 día" : state.lang === "ru" ? "Через 1 день" : "In 1 day";
-  return state.lang === "es" ? `En ${diff} días` : state.lang === "ru" ? `Через ${diff} дн.` : `In ${diff} days`;
-}
-
-function viewCalendario() {
-  const nowMs = Date.now();
-  const myTodayKey = todayKey();
-  const herKey = other(state.me);
-  const herTodayKey = dateKeyForWho(herKey);
-
-  if (!state.calSelectedDate) {
-    state.calSelectedDate = myTodayKey;
-  }
-
-  const now = localNow();
-  const viewMonthDate = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + (state.calMonthOffset || 0), 1));
-  const vy = viewMonthDate.getUTCFullYear();
-  const vm = viewMonthDate.getUTCMonth();
-  const daysInMonth = new Date(Date.UTC(vy, vm + 1, 0)).getUTCDate();
-  const monthHeading = viewMonthDate.toLocaleDateString(LOCALE[state.lang], { month: "long", year: "numeric", timeZone: "UTC" });
-  const capMonthHeading = monthHeading.charAt(0).toUpperCase() + monthHeading.slice(1);
-
-  const countdownEligibleTags = new Set(["date", "movie", "play", "milestone", "call"]);
-  const upcomingEvents = [...state.calEvents]
-    .filter(ev => isEventUpcoming(ev, nowMs) && ev.tag !== "personal" && countdownEligibleTags.has(ev.tag || "date"))
-    .sort((a, b) => (getEventUtcMs(a) ?? 0) - (getEventUtcMs(b) ?? 0));
-
-  const showSecondCd = Boolean(state.calShowSecondCd || upcomingEvents.length >= 2 || state.calCountSlotEditing === 2);
-
-  const renderCountdownSlot = (slotNum, slotLabel) => {
-    const ev = upcomingEvents[slotNum - 1] || null;
-    const isEditingSlot = state.calCountSlotEditing === slotNum;
-    let bodyHTML = "";
-    if (!ev) {
-      bodyHTML = `
-        <div class="cal-cd-num sad">${esc(t("calNoComing"))}</div>
-        <div class="cal-cd-date">${esc(slotLabel)}</div>`;
-    } else {
-      const countText = formatLiveCountdownLabel(ev, myTodayKey, nowMs);
-      bodyHTML = `
-        <div class="cal-cd-num">${esc(countText)}</div>
-        <div class="cal-cd-title">${esc(ev.title)}</div>
-        <div class="cal-cd-date">${esc(prettyDate(ev.date))}${ev.time ? " · " + esc(formatDualEventTime(ev)) : ""}</div>`;
-    }
-
-    const pickerHTML = isEditingSlot ? `
-      <div style="margin-top:8px;display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-        <input type="date" id="cdDateInput_${slotNum}" class="cal-input" style="flex:1;min-width:130px;padding:6px 10px;font-size:0.82rem" value="${ev ? esc(ev.date) : esc(myTodayKey)}" min="${esc(myTodayKey)}">
-        <input type="text" id="cdTitleInput_${slotNum}" class="cal-input" style="flex:1.4;min-width:140px;padding:6px 10px;font-size:0.82rem" placeholder="${esc(t("calTitlePh"))}" value="${ev ? esc(ev.title) : ""}">
-        <button type="button" class="btn btn-sm" data-save-cd="${slotNum}">${esc(t("save"))}</button>
-      </div>` : "";
-
-    const addSecondBtn = (slotNum === 1 && !showSecondCd)
-      ? `<button type="button" class="cal-cd-add-pill" id="calAddSecondCdBtn">${esc(t("calAddSecondCd"))}</button>`
-      : "";
-
-    return `
-      <div class="cal-cd-card">
-        <div class="cal-cd-top">
-          <span class="cal-cd-slot">${esc(slotLabel)}</span>
-          <div class="cal-cd-actions">
-            ${addSecondBtn}
-            <button type="button" class="cal-cd-edit" data-edit-cd="${slotNum}">${esc(t("calPickCount"))}</button>
-          </div>
-        </div>
-        ${bodyHTML}
-        ${pickerHTML}
-      </div>`;
-  };
-
-  const dayPills = [];
-  for (let d = 1; d <= daysInMonth; d++) {
-    const k = `${vy}-${pad(vm + 1)}-${pad(d)}`;
-    const dt = new Date(Date.UTC(vy, vm, d));
-    const wkd = dt.toLocaleDateString(LOCALE[state.lang], { weekday: "short", timeZone: "UTC" }).replace(/\.$/, "");
-    const dayEvs = state.calEvents.filter(e => e.date === k);
-    const dots = dayEvs.slice(0, 3).map(e => `<span class="dot-mini ${e.who === "mica" ? "mica" : e.who === "tati" ? "tati" : ""}"></span>`).join("");
-    const pressed = state.calSelectedDate === k;
-    const isMyToday = k === myTodayKey;
-    dayPills.push(`
-      <button type="button" class="cal-day-pill ${isMyToday ? "is-my-today" : ""}" data-cal-day="${k}" aria-pressed="${pressed}">
-        <span class="wkd">${esc(wkd)}</span>
-        <span class="num">${d}</span>
-        <span class="dots">${dots}</span>
-      </button>`);
-  }
-
-  const selectedDayEvents = state.calEvents
-    .filter(e => e.date === state.calSelectedDate)
-    .sort((a, b) => (getEventUtcMs(a) ?? 0) - (getEventUtcMs(b) ?? 0));
-
-  const showEmptyDayMsg = state.calDayTapped && selectedDayEvents.length === 0;
-  const streamSource = selectedDayEvents.length
-    ? selectedDayEvents
-    : (state.calDayTapped ? [] : upcomingEvents.slice(0, 4));
-
-  const streamTitle = state.calDayTapped
-    ? (state.calSelectedDate === myTodayKey ? `${t("calTitle")} · ${t("today")}` : prettyDate(state.calSelectedDate))
-    : `${t("calTitle")} · ${t("today")}`;
-
-  const renderEventCard = (ev) => {
-    const expanded = state.calExpandedIds.has(ev.id);
     const diff = daysBetweenKeys(myTodayKey, ev.date);
-    const relBadge = diff === 0 ? t("calTodayBadge") : diff > 0 ? `+${diff}d` : "";
-    return `
-      <div class="cal-ev ${expanded ? "expanded" : ""}" data-cal-ev="${esc(ev.id)}">
-        <div class="cal-ev-main">
-          <div>
-            <div class="cal-ev-title">${esc(ev.title)}</div>
-            <div class="cal-ev-meta">
-              <span>${esc(prettyDate(ev.date))}</span>
-              ${relBadge ? `<span class="cal-chip">${esc(relBadge)}</span>` : ""}
-              <span>· ${esc(formatDualEventTime(ev))}</span>
-              <span class="cal-chip who-${esc(ev.who || "both")}">${esc(whoLabelFor(ev.who || "both"))}</span>
-              <span class="cal-chip soft-tag">${esc(tagLabelFor(ev.tag || "date"))}</span>
+    if (diff === 0) return t("calTodayBadge");
+    if (diff === 1) return state.lang === "es" ? "En 1 día" : state.lang === "ru" ? "Через 1 день" : "In 1 day";
+    return state.lang === "es" ? `En ${diff} días` : state.lang === "ru" ? `Через ${diff} дн.` : `In ${diff} days`;
+  }
+
+  function viewCalendario() {
+    const nowMs = Date.now();
+    const myTodayKey = todayKey();
+    const herKey = other(state.me);
+    const herTodayKey = dateKeyForWho(herKey);
+
+    if (!state.calSelectedDate) {
+      state.calSelectedDate = myTodayKey;
+    }
+
+    const now = localNow();
+    const viewMonthDate = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + (state.calMonthOffset || 0), 1));
+    const vy = viewMonthDate.getUTCFullYear();
+    const vm = viewMonthDate.getUTCMonth();
+    const daysInMonth = new Date(Date.UTC(vy, vm + 1, 0)).getUTCDate();
+    const monthHeading = viewMonthDate.toLocaleDateString(LOCALE[state.lang], { month: "long", year: "numeric", timeZone: "UTC" });
+    const capMonthHeading = monthHeading.charAt(0).toUpperCase() + monthHeading.slice(1);
+
+    const countdownEligibleTags = new Set(["date", "movie", "play", "milestone", "call"]);
+    const upcomingEvents = [...state.calEvents]
+      .filter(ev => isEventUpcoming(ev, nowMs) && ev.tag !== "personal" && countdownEligibleTags.has(ev.tag || "date"))
+      .sort((a, b) => (getEventUtcMs(a) ?? 0) - (getEventUtcMs(b) ?? 0));
+
+    const showSecondCd = Boolean(state.calShowSecondCd || upcomingEvents.length >= 2 || state.calCountSlotEditing === 2);
+
+    const renderCountdownSlot = (slotNum, slotLabel) => {
+      const ev = upcomingEvents[slotNum - 1] || null;
+      const isEditingSlot = state.calCountSlotEditing === slotNum;
+      let bodyHTML = "";
+      if (!ev) {
+        bodyHTML = `
+          <div class="cal-cd-num sad">${esc(t("calNoComing"))}</div>
+          <div class="cal-cd-date">${esc(slotLabel)}</div>`;
+      } else {
+        const countText = formatLiveCountdownLabel(ev, myTodayKey, nowMs);
+        bodyHTML = `
+          <div class="cal-cd-num">${esc(countText)}</div>
+          <div class="cal-cd-title">${esc(ev.title)}</div>
+          <div class="cal-cd-date">${esc(prettyDate(ev.date))}${ev.time ? " · " + esc(formatDualEventTime(ev)) : ""}</div>`;
+      }
+
+      const pickerHTML = isEditingSlot ? `
+        <div style="margin-top:8px;display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+          <input type="date" id="cdDateInput_${slotNum}" class="cal-input" style="flex:1;min-width:130px;padding:6px 10px;font-size:0.82rem" value="${ev ? esc(ev.date) : esc(myTodayKey)}" min="${esc(myTodayKey)}">
+          <input type="text" id="cdTitleInput_${slotNum}" class="cal-input" style="flex:1.4;min-width:140px;padding:6px 10px;font-size:0.82rem" placeholder="${esc(t("calTitlePh"))}" value="${ev ? esc(ev.title) : ""}">
+          <button type="button" class="btn btn-sm" data-save-cd="${slotNum}">${esc(t("save"))}</button>
+        </div>` : "";
+
+      const addSecondBtn = (slotNum === 1 && !showSecondCd)
+        ? `<button type="button" class="cal-cd-add-pill" id="calAddSecondCdBtn">${esc(t("calAddSecondCd"))}</button>`
+        : "";
+
+      return `
+        <div class="cal-cd-card">
+          <div class="cal-cd-top">
+            <span class="cal-cd-slot">${esc(slotLabel)}</span>
+            <div class="cal-cd-actions">
+              ${addSecondBtn}
+              <button type="button" class="cal-cd-edit" data-edit-cd="${slotNum}">${esc(t("calPickCount"))}</button>
             </div>
           </div>
-          <span class="icon">${expanded ? "−" : "+"}</span>
-        </div>
-        <div class="cal-ev-detail">
-          ${ev.note ? `<p style="margin-bottom:6px;font-family:Newsreader,serif;font-size:1.02rem">${esc(ev.note)}</p>` : ""}
-          <div class="cal-ev-actions">
-            <button type="button" class="btn btn-ghost btn-sm" data-del-ev="${esc(ev.id)}">${esc(t("calDelete"))}</button>
+          ${bodyHTML}
+          ${pickerHTML}
+        </div>`;
+    };
+
+    const dayPills = [];
+    for (let d = 1; d <= daysInMonth; d++) {
+      const k = `${vy}-${pad(vm + 1)}-${pad(d)}`;
+      const dt = new Date(Date.UTC(vy, vm, d));
+      const wkd = dt.toLocaleDateString(LOCALE[state.lang], { weekday: "short", timeZone: "UTC" }).replace(/\.$/, "");
+      const dayEvs = state.calEvents.filter(e => e.date === k);
+      const dots = dayEvs.slice(0, 3).map(e => `<span class="dot-mini ${e.who === "mica" ? "mica" : e.who === "tati" ? "tati" : ""}"></span>`).join("");
+      const pressed = state.calSelectedDate === k;
+      const isMyToday = k === myTodayKey;
+      dayPills.push(`
+        <button type="button" class="cal-day-pill ${isMyToday ? "is-my-today" : ""}" data-cal-day="${k}" aria-pressed="${pressed}">
+          <span class="wkd">${esc(wkd)}</span>
+          <span class="num">${d}</span>
+          <span class="dots">${dots}</span>
+        </button>`);
+    }
+
+    const selectedDayEvents = state.calEvents
+      .filter(e => e.date === state.calSelectedDate)
+      .sort((a, b) => (getEventUtcMs(a) ?? 0) - (getEventUtcMs(b) ?? 0));
+
+    const showEmptyDayMsg = state.calDayTapped && selectedDayEvents.length === 0;
+    const streamSource = selectedDayEvents.length
+      ? selectedDayEvents
+      : (state.calDayTapped ? [] : upcomingEvents.slice(0, 4));
+
+    const streamTitle = state.calDayTapped
+      ? (state.calSelectedDate === myTodayKey ? `${t("calTitle")} · ${t("today")}` : prettyDate(state.calSelectedDate))
+      : `${t("calTitle")} · ${t("today")}`;
+
+    const renderEventCard = (ev) => {
+      const expanded = state.calExpandedIds.has(ev.id);
+      const diff = daysBetweenKeys(myTodayKey, ev.date);
+      const relBadge = diff === 0 ? t("calTodayBadge") : diff > 0 ? `+${diff}d` : "";
+      return `
+        <div class="cal-ev ${expanded ? "expanded" : ""}" data-cal-ev="${esc(ev.id)}">
+          <div class="cal-ev-main">
+            <div>
+              <div class="cal-ev-title">${esc(ev.title)}</div>
+              <div class="cal-ev-meta">
+                <span>${esc(prettyDate(ev.date))}</span>
+                ${relBadge ? `<span class="cal-chip">${esc(relBadge)}</span>` : ""}
+                <span>· ${esc(formatDualEventTime(ev))}</span>
+                <span class="cal-chip who-${esc(ev.who || "both")}">${esc(whoLabelFor(ev.who || "both"))}</span>
+                <span class="cal-chip soft-tag">${esc(tagLabelFor(ev.tag || "date"))}</span>
+              </div>
+            </div>
+            <span class="icon">${expanded ? "−" : "+"}</span>
+          </div>
+          <div class="cal-ev-detail">
+            ${ev.note ? `<p style="margin-bottom:6px;font-family:Newsreader,serif;font-size:1.02rem">${esc(ev.note)}</p>` : ""}
+            <div class="cal-ev-actions">
+              <button type="button" class="btn btn-ghost btn-sm" data-del-ev="${esc(ev.id)}">${esc(t("calDelete"))}</button>
+            </div>
+          </div>
+        </div>`;
+    };
+
+    return `
+      <div class="card cal-section">
+        <div class="cal-month-nav">
+          <button type="button" class="btn btn-ghost btn-sm" id="calPrevMonth" aria-label="Previous month">‹</button>
+          <span class="cal-month-label">${esc(capMonthHeading)}</span>
+          <div style="display:flex;gap:6px">
+            <button type="button" class="btn btn-ghost btn-sm" id="calJumpToday">${esc(t("today"))}</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="calNextMonth" aria-label="Next month">›</button>
           </div>
         </div>
+
+        <div class="cal-today-legend">
+          <span><button type="button" class="cal-today-pill-btn" data-jump-date="${myTodayKey}">${esc(t("calMyToday"))} (${Number(myTodayKey.slice(8, 10))})</button></span>
+          ${herTodayKey !== myTodayKey ? `<span>· <button type="button" class="cal-today-pill-btn" data-jump-date="${herTodayKey}">${esc(t("calHerToday", { name: nameOf(herKey) }))} (${Number(herTodayKey.slice(8, 10))})</button></span>` : ""}
+        </div>
+
+        <div class="cal-strip-wrap">
+          <button type="button" class="cal-scroll-btn" id="calStripLeft" aria-label="Scroll days left">‹</button>
+          <div class="cal-strip" id="calStrip" role="group" aria-label="Month days">
+            ${dayPills.join("")}
+          </div>
+          <button type="button" class="cal-scroll-btn" id="calStripRight" aria-label="Scroll days right">›</button>
+        </div>
+
+        <div class="cal-sec-head" style="margin-top:6px">
+          <span class="cal-sec-title">${esc(streamTitle)}</span>
+          <span class="cal-sec-sub">${esc(t("calSub"))}</span>
+        </div>
+
+        ${(streamSource.length || showEmptyDayMsg) ? `
+          <div class="cal-stream">
+            ${streamSource.length
+              ? streamSource.map(renderEventCard).join("")
+              : `<p class="empty">${esc(t("calNoEvents"))}</p>`}
+          </div>` : ""}
+      </div>
+
+      <div class="cal-countdowns ${showSecondCd ? "has-two" : ""}">
+        ${renderCountdownSlot(1, t("calCountSlot1"))}
+        ${showSecondCd ? renderCountdownSlot(2, t("calCountSlot2")) : ""}
+      </div>
+
+      <div class="card cal-section">
+        <h3 style="font-size:1.22rem;margin-bottom:10px">${esc(t("calAddTitle"))}</h3>
+        <form id="calEventForm" class="cal-form-grid">
+          <input type="text" id="calEvTitle" class="cal-input" placeholder="${esc(t("calTitlePh"))}" value="${esc(state.calDraftTitle)}" maxlength="120">
+          <div class="cal-form-2">
+            <div class="cal-field-box">
+              <label class="cal-field-lbl" for="calEvDate">${esc(t("calDateLbl"))}</label>
+              <input type="date" id="calEvDate" class="cal-input" value="${esc(state.calSelectedDate)}">
+            </div>
+            <div class="cal-field-box">
+              <label class="cal-field-lbl" for="calEvTime">${esc(t("calTimeLbl"))}</label>
+              <input type="time" id="calEvTime" class="cal-input ${state.calDraftTime ? "" : "is-empty"}" data-placeholder="${esc(t("calTimePh"))}" value="${esc(state.calDraftTime)}">
+            </div>
+          </div>
+          <div class="cal-seg-row" role="group" aria-label="Who">
+            ${["both", "mica", "tati"].map(w => `
+              <button type="button" class="cal-seg" data-cal-who="${w}" aria-pressed="${state.calWho === w}">${esc(whoLabelFor(w))}</button>
+            `).join("")}
+          </div>
+          <div class="cal-seg-row" role="group" aria-label="Category">
+            ${["date", "movie", "play", "call", "milestone", "personal"].map(tg => `
+              <button type="button" class="cal-seg" data-cal-tag="${tg}" aria-pressed="${state.calTag === tg}">${esc(tagLabelFor(tg))}</button>
+            `).join("")}
+          </div>
+          <input type="text" id="calEvNote" class="cal-input" placeholder="${esc(t("calNotePh"))}" value="${esc(state.calDraftNote)}" maxlength="280">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+            <span class="hint" style="margin:0">${esc(t("calTzNote"))}</span>
+            <button type="submit" class="btn btn-sm">${esc(t("calSaveEvent"))}</button>
+          </div>
+        </form>
       </div>`;
-  };
-
-  return `
-    <div class="card cal-section">
-      <div class="cal-month-nav">
-        <button type="button" class="btn btn-ghost btn-sm" id="calPrevMonth" aria-label="Previous month">‹</button>
-        <span class="cal-month-label">${esc(capMonthHeading)}</span>
-        <div style="display:flex;gap:6px">
-          <button type="button" class="btn btn-ghost btn-sm" id="calJumpToday">${esc(t("today"))}</button>
-          <button type="button" class="btn btn-ghost btn-sm" id="calNextMonth" aria-label="Next month">›</button>
-        </div>
-      </div>
-
-      <div class="cal-today-legend">
-        <span><button type="button" class="cal-today-pill-btn" data-jump-date="${myTodayKey}">${esc(t("calMyToday"))} (${Number(myTodayKey.slice(8, 10))})</button></span>
-        ${herTodayKey !== myTodayKey ? `<span>· <button type="button" class="cal-today-pill-btn" data-jump-date="${herTodayKey}">${esc(t("calHerToday", { name: nameOf(herKey) }))} (${Number(herTodayKey.slice(8, 10))})</button></span>` : ""}
-      </div>
-
-      <div class="cal-strip-wrap">
-        <button type="button" class="cal-scroll-btn" id="calStripLeft" aria-label="Scroll days left">‹</button>
-        <div class="cal-strip" id="calStrip" role="group" aria-label="Month days">
-          ${dayPills.join("")}
-        </div>
-        <button type="button" class="cal-scroll-btn" id="calStripRight" aria-label="Scroll days right">›</button>
-      </div>
-
-      <div class="cal-sec-head" style="margin-top:6px">
-        <span class="cal-sec-title">${esc(streamTitle)}</span>
-        <span class="cal-sec-sub">${esc(t("calSub"))}</span>
-      </div>
-
-      ${(streamSource.length || showEmptyDayMsg) ? `
-        <div class="cal-stream">
-          ${streamSource.length
-            ? streamSource.map(renderEventCard).join("")
-            : `<p class="empty">${esc(t("calNoEvents"))}</p>`}
-        </div>` : ""}
-    </div>
-
-    <div class="cal-countdowns ${showSecondCd ? "has-two" : ""}">
-      ${renderCountdownSlot(1, t("calCountSlot1"))}
-      ${showSecondCd ? renderCountdownSlot(2, t("calCountSlot2")) : ""}
-    </div>
-
-    <div class="card cal-section">
-      <h3 style="font-size:1.22rem;margin-bottom:10px">${esc(t("calAddTitle"))}</h3>
-      <form id="calEventForm" class="cal-form-grid">
-        <input type="text" id="calEvTitle" class="cal-input" placeholder="${esc(t("calTitlePh"))}" value="${esc(state.calDraftTitle)}" maxlength="120">
-        <div class="cal-form-2">
-          <div class="cal-field-box">
-            <label class="cal-field-lbl" for="calEvDate">${esc(t("calDateLbl"))}</label>
-            <input type="date" id="calEvDate" class="cal-input" value="${esc(state.calSelectedDate)}">
-          </div>
-          <div class="cal-field-box">
-            <label class="cal-field-lbl" for="calEvTime">${esc(t("calTimeLbl"))}</label>
-            <input type="time" id="calEvTime" class="cal-input ${state.calDraftTime ? "" : "is-empty"}" data-placeholder="${esc(t("calTimePh"))}" value="${esc(state.calDraftTime)}">
-          </div>
-        </div>
-        <div class="cal-seg-row" role="group" aria-label="Who">
-          ${["both", "mica", "tati"].map(w => `
-            <button type="button" class="cal-seg" data-cal-who="${w}" aria-pressed="${state.calWho === w}">${esc(whoLabelFor(w))}</button>
-          `).join("")}
-        </div>
-        <div class="cal-seg-row" role="group" aria-label="Category">
-          ${["date", "movie", "play", "call", "milestone", "personal"].map(tg => `
-            <button type="button" class="cal-seg" data-cal-tag="${tg}" aria-pressed="${state.calTag === tg}">${esc(tagLabelFor(tg))}</button>
-          `).join("")}
-        </div>
-        <input type="text" id="calEvNote" class="cal-input" placeholder="${esc(t("calNotePh"))}" value="${esc(state.calDraftNote)}" maxlength="280">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
-          <span class="hint" style="margin:0">${esc(t("calTzNote"))}</span>
-          <button type="submit" class="btn btn-sm">${esc(t("calSaveEvent"))}</button>
-        </div>
-      </form>
-    </div>`;
-}
+  }
 
   const resetMobileScrollTop = () => {
     if (!window.matchMedia("(max-width: 679px)").matches) return;
@@ -3118,6 +3124,10 @@ function viewCalendario() {
   let canvasHistory = [];
   let hasDrawnStrokes = false;
   const setupDrawCanvas = () => {
+    if (activeCanvasPointerUp) {
+      window.removeEventListener("pointerup", activeCanvasPointerUp);
+      activeCanvasPointerUp = null;
+    }
     const canvas = $("#envDrawCanvas");
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
@@ -3188,9 +3198,10 @@ function viewCalendario() {
       pushHistory();
     };
 
+    activeCanvasPointerUp = endStroke;
     canvas.addEventListener("pointerdown", startStroke);
     canvas.addEventListener("pointermove", moveStroke);
-    window.addEventListener("pointerup", endStroke);
+    window.addEventListener("pointerup", activeCanvasPointerUp);
 
     $("#envCanvasUndo")?.addEventListener("click", () => {
       if (canvasHistory.length <= 1) return;
@@ -3679,7 +3690,34 @@ function viewCalendario() {
     await refresh(); render(); toast(t("noteSent")); 
   });
   
-  root.querySelectorAll(".thread-form[data-entry]").forEach(f => f.addEventListener("submit", async ev => { ev.preventDefault(); const input = f.querySelector("input"), text = input.value.trim(); if (!text) return; try { await state.store.addComment(withAuthor({ id: uid(), entry_id: f.dataset.entry, author: state.me, text, lang: state.lang, created_at: new Date().toISOString() })); } catch { toast(t("saveFailed")); return; } delete state.tx[f.dataset.entry]; await refresh(); render(); }));
+  root.querySelectorAll(".thread-form[data-entry]").forEach(f => f.addEventListener("submit", async ev => {
+    ev.preventDefault();
+    if (f.dataset.sending === "1") return;
+    const input = f.querySelector("input");
+    const btn = f.querySelector('button[type="submit"]');
+    const text = (input?.value || "").trim();
+    if (!text) return;
+    f.dataset.sending = "1";
+    if (btn) btn.disabled = true;
+    try {
+      await state.store.addComment(withAuthor({
+        id: uid(),
+        entry_id: f.dataset.entry,
+        author: state.me,
+        text,
+        lang: state.lang,
+        created_at: new Date().toISOString()
+      }));
+      delete state.tx[f.dataset.entry];
+      await refresh();
+      render();
+    } catch {
+      toast(t("saveFailed"));
+    } finally {
+      f.dataset.sending = "0";
+      if (btn) btn.disabled = false;
+    }
+  }));
   root.querySelectorAll("[data-tr]").forEach(b => b.addEventListener("click", async () => { const id = b.dataset.tr; if (state.txOn[id]){ state.txOn[id] = false; render(); return; } const e = state.entries.find(x => x.id === id); if (!e) return; b.textContent = t("translating"); try { await translateEntry(e); state.txOn[id] = true; render(); } catch { b.textContent = t("trFailed"); } }));
   root.querySelectorAll("[data-trwk]").forEach(b => b.addEventListener("click", async () => {
     const weekId = b.dataset.trwk, who = b.dataset.who;
