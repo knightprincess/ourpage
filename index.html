@@ -2363,12 +2363,15 @@ function pickSessionUsPhotos() {
 }
 
 function getActiveEnvelopeNote() {
+  if (!state.me) return null;
   const nowMs = Date.now();
   const valid = (state.ephemeralNotes || [])
     .filter(n => !isExpiredForUser(n, state.me, nowMs) && !areBothUsersExpired(n, nowMs))
+    .filter(n => {
+      if (n.to) return n.to === state.me;
+      return n.author !== state.me;
+    })
     .sort((a, b) => String(b.created_at || "").localeCompare(String(a.created_at || "")));
-  const incoming = valid.find(n => n.author !== state.me);
-  if (incoming) return incoming;
   return valid[0] || null;
 }
 
@@ -2456,7 +2459,7 @@ function viewNosotras(){
   const herKey = other(state.me);
   const herLabel = nameOf(herKey);
   const activeNote = getActiveEnvelopeNote();
-  const isIncoming = activeNote && activeNote.author !== state.me;
+  const isIncoming = Boolean(activeNote && activeNote.author !== state.me);
   const myExpMs = activeNote ? getUserExpiryMs(activeNote, state.me) : null;
   const remText = myExpMs ? formatRemaining24h(myExpMs - Date.now()) : "";
 
@@ -2471,8 +2474,6 @@ function viewNosotras(){
       promptText = t("envFadesIn", { t: remText });
     } else if (isIncoming) {
       promptText = t("envTapOpen");
-    } else {
-      promptText = t("envSealedForHer", { name: herLabel });
     }
   }
 
