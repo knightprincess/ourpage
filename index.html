@@ -9,7 +9,7 @@
 
 <!-- Favicon -->
 <link rel="icon" href="https://i.ibb.co/vCZ1wvCF/favicon.png" type="image/png">
-  
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,300;1,6..72,400;1,6..72,500;1,6..72,600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
@@ -61,7 +61,7 @@
   --env-pink-line:#F472B6;
   --shadow:0 1px 0 rgba(0,0,0,.32), 0 16px 36px -20px rgba(20, 12, 10, .82);
 }
-  
+
 *,*::before,*::after{box-sizing:inherit}
 html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px);overflow-x:clip}
 body{margin:0;min-height:100dvh;background:var(--paper);color:var(--ink);
@@ -96,6 +96,47 @@ p{margin:0 0 .85em}
 button{font:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:12px}
 .hidden{display:none !important}
+
+/* Crisp white circle count badge for desktop & mobile navigation */
+.nav-circle-badge{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:17px;
+  height:17px;
+  padding:0 4px;
+  border-radius:999px;
+  background:#FFFFFF;
+  color:#B54270;
+  font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:0.68rem;
+  font-weight:700;
+  line-height:1;
+  letter-spacing:0;
+  box-shadow:0 1px 4px rgba(26, 20, 18, 0.18), 0 0 0 1px rgba(181, 66, 112, 0.22);
+  flex:none;
+}
+:root[data-theme="dark"] .nav-circle-badge{
+  background:#FFFFFF;
+  color:#251D1D;
+  box-shadow:0 1px 5px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(37, 29, 29, 0.28);
+}
+.tab .nav-circle-badge{
+  margin-left:6px;
+  vertical-align:middle;
+}
+.m-nav-btn{
+  position:relative;
+}
+.m-nav-btn .nav-circle-badge{
+  position:absolute;
+  top:3px;
+  right:6px;
+  min-width:15px;
+  height:15px;
+  padding:0 3.5px;
+  font-size:0.62rem;
+}
 
 .lang{position:relative; display:inline-flex; align-items:center; gap:8px; flex-wrap:wrap;}
 .lang-btn, .theme-btn{background:transparent;border:1px solid var(--line);border-radius:999px;color:var(--ink-soft);
@@ -339,7 +380,7 @@ button{font:inherit;cursor:pointer}
 }
 
 .dot{width:10px;height:10px;border-radius:999px;flex:none;}
-.dot.mica{background:var(--mica)} 
+.dot.mica{background:var(--mica)}
 .dot.tati{background:var(--tati)}
 
 input[type="password"],input[type="text"],textarea{width:100%;max-width:100%;min-width:0;background:var(--surface-3);color:var(--ink);
@@ -366,7 +407,7 @@ input:focus,textarea:focus{border-color:var(--accent);outline:none}
 .me{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--ink-soft);flex-wrap:wrap}
 .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:28px; overflow-x: auto; white-space: nowrap; max-width: 100%;}
 .tabs::-webkit-scrollbar { display: none; }
-.tab{background:none;border:none;padding:10px 4px;margin-right:18px;color:var(--ink-soft);position:relative; font-size: 0.94rem; flex: 0 0 auto; transition: color .15s ease;}
+.tab{background:none;border:none;padding:10px 4px;margin-right:18px;color:var(--ink-soft);position:relative; font-size: 0.94rem; flex: 0 0 auto; transition: color .15s ease;display:inline-flex;align-items:center;}
 .tab:hover{color:var(--ink)}
 .tab[aria-selected="true"]{color:var(--ink); font-weight: 500;}
 :root[data-theme="dark"] .tab[aria-selected="true"]{color:var(--accent)}
@@ -462,7 +503,7 @@ input:focus,textarea:focus{border-color:var(--accent);outline:none}
   .stats { grid-template-columns: 1fr 1fr; gap: 12px; }
   .stat { padding: 13px 12px; }
   .stat .n { font-size: 1.88rem; }
-  .stat-img { height: 116px; } 
+  .stat-img { height: 116px; }
 }
 
 /* 24H ENVELOPE NOTE IN "US" TAB (Pink shade) */
@@ -932,10 +973,10 @@ input:focus,textarea:focus{border-color:var(--accent);outline:none}
 
 /* JOURNAL TIMELINE */
 .timeline { position: relative; padding-left: 26px; margin: 10px 0 30px; min-width:0;max-width:100% }
-.timeline::before { 
-  content: ""; position: absolute; top: 8px; bottom: 0; left: 6px; width: 2px; 
-  background-image: linear-gradient(to bottom, var(--line) 50%, rgba(255,255,255,0) 0%); 
-  background-position: left; background-size: 2px 10px; background-repeat: repeat-y; opacity: 0.7; 
+.timeline::before {
+  content: ""; position: absolute; top: 8px; bottom: 0; left: 6px; width: 2px;
+  background-image: linear-gradient(to bottom, var(--line) 50%, rgba(255,255,255,0) 0%);
+  background-position: left; background-size: 2px 10px; background-repeat: repeat-y; opacity: 0.7;
 }
 .tl-day { position: relative; margin-bottom: 26px; min-width:0; }
 .tl-dot { position: absolute; left: -27px; top: 3px; width: 18px; height: 18px; border-radius: 999px; z-index: 2; box-shadow: 0 0 0 4px var(--paper); background-color: var(--paper); background-size: contain; background-position: center; background-repeat: no-repeat; }
@@ -958,7 +999,7 @@ input:focus,textarea:focus{border-color:var(--accent);outline:none}
 
 .tl-details { background: var(--paper-2); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); transition: all 0.2s ease; overflow: hidden; min-width:0; max-width:100%; }
 .tl-summary { padding: 13px 16px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; font-family: Newsreader, serif; font-size: 1.05rem; color: var(--ink); }
-.tl-summary::-webkit-details-marker { display: none; } 
+.tl-summary::-webkit-details-marker { display: none; }
 .tl-summary .who-lbl { font-weight: 500; color: var(--ink); }
 
 .tl-details[open] .tl-summary { border-bottom: 1px dashed var(--line); background: var(--surface-3); }
@@ -1627,9 +1668,9 @@ const pad = n => String(n).padStart(2, "0");
 const getOffset = () => (state.me && CONFIG.people[state.me]?.tz !== undefined) ? CONFIG.people[state.me].tz : -3;
 const localNow = () => new Date(Date.now() + getOffset() * 3600000);
 
-const todayKey = () => { 
-  const d = localNow(); 
-  return `${d.getUTCFullYear()}-${pad(d.getUTCMonth()+1)}-${pad(d.getUTCDate())}`; 
+const todayKey = () => {
+  const d = localNow();
+  return `${d.getUTCFullYear()}-${pad(d.getUTCMonth()+1)}-${pad(d.getUTCDate())}`;
 };
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1719,7 +1760,7 @@ function getWeekendStatus() {
   const forceWeekly = new URLSearchParams(location.search).get("weeklyTest") === "1" || ls.get("ci_weekly_test") === "1";
   const day = now.getUTCDay();
   const isWeekend = forceWeekly || (day === 0 || day === 6);
-  
+
   const diffToMon = (day === 0 ? -6 : 1 - day);
   const mon = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + diffToMon));
   const sun = new Date(Date.UTC(mon.getUTCFullYear(), mon.getUTCMonth(), mon.getUTCDate() + 6));
@@ -1748,7 +1789,7 @@ function formatWeekMeta(weekId) {
   const [y, m, d] = weekId.split("-").map(Number);
   const mon = new Date(Date.UTC(y, m - 1, d));
   const sun = new Date(Date.UTC(y, m - 1, d + 6));
-  
+
   const refDate = sun;
   const weekNum = Math.ceil(refDate.getUTCDate() / 7);
   const monthName = refDate.toLocaleDateString(LOCALE[state.lang], { month: "long", timeZone: "UTC" });
@@ -1872,21 +1913,59 @@ const remote = {
   async calIdeas(){ const s = await this.db.collection("calendar_ideas").get(); return s.docs.map(d => d.data()); },
   async addCalIdea(idea){ await this.db.collection("calendar_ideas").doc(idea.id).set(idea); },
   async ephemeralNotes(){ const s = await this.db.collection("ephemeral_notes").get(); return s.docs.map(d => d.data()); },
-  async saveEphemeralNote(n){ await this.db.collection("ephemeral_notes").doc(n.id).set(n, { merge: true }); },
+  async saveEphemeralNote(n){
+    // Write full document so expired/updated opened_at timestamps are stored deterministically without stale merge retention
+    await this.db.collection("ephemeral_notes").doc(n.id).set(n);
+  },
   async deleteEphemeralNote(id){ await this.db.collection("ephemeral_notes").doc(id).delete(); }
 };
 
+/* ============================================================================
+   24-HOUR EPHEMERAL NOTE & DRAWING EXPIRATION HELPERS
+   ============================================================================ */
 const DAY_24H_MS = 24 * 60 * 60 * 1000;
 
+function parseIsoTimestampMs(isoLike) {
+  if (!isoLike) return null;
+  if (typeof isoLike === "number" && !Number.isNaN(isoLike)) return isoLike;
+  if (typeof isoLike === "object" && typeof isoLike.toMillis === "function") {
+    const ms = isoLike.toMillis();
+    return Number.isNaN(ms) ? null : ms;
+  }
+  const parsed = Date.parse(String(isoLike));
+  return Number.isNaN(parsed) ? null : parsed;
+}
+
+/**
+ * Returns a reliable numeric timestamp (ms) when `who` opened this note.
+ * Falls back to `created_at` only if opened_at[who] was stored in a legacy boolean/truthy format.
+ */
 function getUserOpenedMs(note, who) {
   if (!note || !who) return null;
-  const val = note.opened_at && note.opened_at[who] ? Number(note.opened_at[who]) : null;
-  return (val && !Number.isNaN(val)) ? val : null;
+  const openedMap = note.opened_at;
+  if (!openedMap || typeof openedMap !== "object") return null;
+
+  const raw = openedMap[who];
+  if (raw === undefined || raw === null || raw === false) return null;
+
+  if (typeof raw === "number" && !Number.isNaN(raw) && raw > 0) {
+    return raw;
+  }
+  if (typeof raw === "string" && raw.trim() !== "") {
+    const num = Number(raw);
+    if (!Number.isNaN(num) && num > 0) return num;
+    const parsed = Date.parse(raw);
+    if (!Number.isNaN(parsed) && parsed > 0) return parsed;
+  }
+  if (raw === true) {
+    return parseIsoTimestampMs(note.created_at) || Date.now();
+  }
+  return null;
 }
 
 function getUserExpiryMs(note, who) {
   const openedMs = getUserOpenedMs(note, who);
-  return openedMs ? openedMs + DAY_24H_MS : null;
+  return openedMs !== null ? openedMs + DAY_24H_MS : null;
 }
 
 function isExpiredForUser(note, who, nowMs = Date.now()) {
@@ -1895,9 +1974,10 @@ function isExpiredForUser(note, who, nowMs = Date.now()) {
 }
 
 function areBothUsersExpired(note, nowMs = Date.now()) {
-  const mExp = getUserExpiryMs(note, "mica");
-  const tExp = getUserExpiryMs(note, "tati");
-  return mExp !== null && tExp !== null && nowMs >= mExp && nowMs >= tExp;
+  const mOpened = getUserOpenedMs(note, "mica");
+  const tOpened = getUserOpenedMs(note, "tati");
+  if (mOpened === null || tOpened === null) return false;
+  return nowMs >= mOpened + DAY_24H_MS && nowMs >= tOpened + DAY_24H_MS;
 }
 
 function formatRemaining24h(ms) {
@@ -1907,20 +1987,117 @@ function formatRemaining24h(ms) {
   return `${hrs}h ${mins}m`;
 }
 
+/**
+ * Prunes notes whose 24h recipient window has expired, deleting from Firestore
+ * when expired for the current user or both users, and removing from local state immediately.
+ */
 async function pruneExpiredEphemeralNotes(list) {
   const nowMs = Date.now();
   const activeForCurrent = [];
+
   for (const n of list || []) {
-    if (areBothUsersExpired(n, nowMs) && state.store?.deleteEphemeralNote) {
-      try { await state.store.deleteEphemeralNote(n.id); } catch {}
+    if (!n || !n.id) continue;
+    const expiredForMe = Boolean(state.me && isExpiredForUser(n, state.me, nowMs));
+    const expiredForBoth = areBothUsersExpired(n, nowMs);
+
+    if ((expiredForMe || expiredForBoth) && state.store?.deleteEphemeralNote) {
+      try {
+        await state.store.deleteEphemeralNote(n.id);
+      } catch {}
+      if (expiredForMe) {
+        continue;
+      }
+    }
+
+    if (expiredForMe) {
       continue;
     }
-    if (state.me && isExpiredForUser(n, state.me, nowMs)) {
-      continue;
-    }
+
     activeForCurrent.push(n);
   }
+
   return activeForCurrent;
+}
+
+/**
+ * Returns the latest non-expired incoming note for `state.me`.
+ * Supports older notes missing a `to` field when `n.author !== state.me`,
+ * and matches `n.to === state.me` when `n.to` is present.
+ */
+function getActiveEnvelopeNote() {
+  if (!state.me) return null;
+  const nowMs = Date.now();
+  const valid = (state.ephemeralNotes || [])
+    .filter(n => n && n.author && n.author !== state.me)
+    .filter(n => !isExpiredForUser(n, state.me, nowMs) && !areBothUsersExpired(n, nowMs))
+    .filter(n => {
+      if (n.to) return n.to === state.me;
+      return true;
+    })
+    .sort((a, b) => {
+      const aMs = parseIsoTimestampMs(a.created_at) ?? 0;
+      const bMs = parseIsoTimestampMs(b.created_at) ?? 0;
+      if (bMs !== aMs) return bMs - aMs;
+      return String(b.created_at || "").localeCompare(String(a.created_at || ""));
+    });
+  return valid[0] || null;
+}
+
+/* ============================================================================
+   UNREAD BADGE HELPERS (CALENDAR & US TABS — DESKTOP & MOBILE)
+   ============================================================================ */
+function calLastSeenKey(who) {
+  return `ci_cal_last_seen_${who || "guest"}`;
+}
+
+function getCalLastSeenMs(who) {
+  if (!who) return 0;
+  const raw = ls.get(calLastSeenKey(who));
+  const num = raw ? Number(raw) : 0;
+  return Number.isNaN(num) ? 0 : num;
+}
+
+function markCalendarSeen(who) {
+  if (!who) return;
+  const nowMs = Date.now();
+  let maxEvMs = nowMs;
+  for (const ev of state.calEvents || []) {
+    const cMs = parseIsoTimestampMs(ev.created_at);
+    if (cMs && cMs > maxEvMs) maxEvMs = cMs;
+  }
+  ls.set(calLastSeenKey(who), String(maxEvMs));
+}
+
+function getUnseenCalendarCount() {
+  if (!state.me || state.tab === "calendario") return 0;
+  const lastSeen = getCalLastSeenMs(state.me);
+  if (!lastSeen) return 0;
+  return (state.calEvents || []).filter(ev => {
+    if (!ev) return false;
+    const isFromOther = ev.author
+      ? ev.author !== state.me
+      : (ev.who === state.me);
+    if (!isFromOther) return false;
+    const createdMs = parseIsoTimestampMs(ev.created_at);
+    return createdMs !== null && createdMs > lastSeen;
+  }).length;
+}
+
+function getUnreadEnvelopeCount() {
+  if (!state.me) return 0;
+  const nowMs = Date.now();
+  return (state.ephemeralNotes || []).filter(n => {
+    if (!n || !n.author || n.author === state.me) return false;
+    if (n.to && n.to !== state.me) return false;
+    if (isExpiredForUser(n, state.me, nowMs) || areBothUsersExpired(n, nowMs)) return false;
+    return getUserOpenedMs(n, state.me) === null;
+  }).length;
+}
+
+function badgeHTML(count) {
+  if (!count || count <= 0) return "";
+  const label = count > 99 ? "99+" : String(count);
+  return `<span class="nav-circle-badge" aria-label="${esc(label)}">${esc(label)}</span>`;
 }
 
 async function refresh(){
@@ -2029,12 +2206,14 @@ function renderLogin(){
 }
 
 function mobileNavHTML() {
+  const calCount = getUnseenCalendarCount();
+  const usCount = getUnreadEnvelopeCount();
   const items = [
-    { id: "hoy", label: t("tabToday"), icon: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2m0 14v2M4.9 4.9l1.4 1.4m11.4 11.4l1.4 1.4M3 12h2m14 0h2M4.9 19.1l1.4-1.4m11.4-11.4l1.4-1.4"/>' },
-    { id: "diario", label: t("tabJournal"), icon: '<path d="M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4z"/><path d="M9 8h6M9 12h4"/>' },
-    { id: "semanal", label: t("tabWeekly"), icon: '<rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M8 10h8M8 14h5"/>' },
-    { id: "calendario", label: t("tabCalendar"), icon: '<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v3m8-3v3M3.5 10h17"/>' },
-    { id: "nosotras", label: t("tabUs"), icon: '<path d="M12 19.5s-7-4.4-7-9.6A3.8 3.8 0 0 1 12 7.2a3.8 3.8 0 0 1 7 2.7c0 5.2-7 9.6-7 9.6z"/>' }
+    { id: "hoy", label: t("tabToday"), badge: 0, icon: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2m0 14v2M4.9 4.9l1.4 1.4m11.4 11.4l1.4 1.4M3 12h2m14 0h2M4.9 19.1l1.4-1.4m11.4-11.4l1.4-1.4"/>' },
+    { id: "diario", label: t("tabJournal"), badge: 0, icon: '<path d="M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4z"/><path d="M9 8h6M9 12h4"/>' },
+    { id: "semanal", label: t("tabWeekly"), badge: 0, icon: '<rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M8 10h8M8 14h5"/>' },
+    { id: "calendario", label: t("tabCalendar"), badge: calCount, icon: '<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v3m8-3v3M3.5 10h17"/>' },
+    { id: "nosotras", label: t("tabUs"), badge: usCount, icon: '<path d="M12 19.5s-7-4.4-7-9.6A3.8 3.8 0 0 1 12 7.2a3.8 3.8 0 0 1 7 2.7c0 5.2-7 9.6-7 9.6z"/>' }
   ];
   return `
     <nav class="m-bottom-nav" aria-label="Mobile navigation">
@@ -2042,11 +2221,14 @@ function mobileNavHTML() {
         <button type="button" class="m-nav-btn" data-tab="${it.id}" aria-selected="${state.tab === it.id}">
           <svg viewBox="0 0 24 24" aria-hidden="true">${it.icon}</svg>
           <span>${esc(it.label)}</span>
+          ${badgeHTML(it.badge)}
         </button>`).join("")}
     </nav>`;
 }
 
 function shell(inner){
+  const calCount = getUnseenCalendarCount();
+  const usCount = getUnreadEnvelopeCount();
   return `
     <header class="topbar">
       <div class="brand-stack">
@@ -2061,8 +2243,8 @@ function shell(inner){
       <button class="tab" role="tab" data-tab="hoy" aria-selected="${state.tab==="hoy"}">${esc(t("tabToday"))}</button>
       <button class="tab" role="tab" data-tab="diario" aria-selected="${state.tab==="diario"}">${esc(t("tabJournal"))}</button>
       <button class="tab" role="tab" data-tab="semanal" aria-selected="${state.tab==="semanal"}">${esc(t("tabWeekly"))}</button>
-      <button class="tab" role="tab" data-tab="calendario" aria-selected="${state.tab==="calendario"}">${esc(t("tabCalendar"))}</button>
-      <button class="tab" role="tab" data-tab="nosotras" aria-selected="${state.tab==="nosotras"}">${esc(t("tabUs"))}</button>
+      <button class="tab" role="tab" data-tab="calendario" aria-selected="${state.tab==="calendario"}">${esc(t("tabCalendar"))}${badgeHTML(calCount)}</button>
+      <button class="tab" role="tab" data-tab="nosotras" aria-selected="${state.tab==="nosotras"}">${esc(t("tabUs"))}${badgeHTML(usCount)}</button>
     </nav>
     ${state.store.mode === "local" ? `<div class="banner">${esc(t("localBanner"))}</div>` : ""}
     ${state.degraded ? `<div class="banner">${esc(t("degradedBanner"))}</div>` : ""}
@@ -2128,7 +2310,7 @@ function viewHoy(){
 }
 
 function viewDiario(){
-  const key = todayKey(); 
+  const key = todayKey();
   const allDates = [...new Set(state.entries.map(e => e.date))].sort().reverse();
   if (!allDates.length) return `<div class="card"><p class="empty">${esc(t("emptyJournal"))}</p></div>`;
 
@@ -2205,8 +2387,8 @@ function viewDiario(){
 
     wkDates.forEach(d => {
       const mine = entryOf(d, state.me), hers = entryOf(d, other(state.me));
-      const locked = d === key && !mine; 
-      
+      const locked = d === key && !mine;
+
       let dotClass = "";
       if (mine && hers) dotClass = "both";
       else if (mine) dotClass = state.me;
@@ -2218,7 +2400,7 @@ function viewDiario(){
           <div class="tl-date">${esc(prettyDate(d))}</div>
           <div class="tl-entries">
       `;
-      
+
       const makeItem = (e, who, isLocked) => {
         const body = entryHTML(e, { reactable: !isLocked, thread: !isLocked, veiled: isLocked, veilMsg: t("veil", { name: nameOf(other(state.me)) }) });
         return `
@@ -2233,7 +2415,7 @@ function viewDiario(){
 
       if (mine) html += makeItem(mine, state.me, false);
       if (hers) html += makeItem(hers, other(state.me), locked);
-      
+
       html += `</div></div>`;
     });
 
@@ -2363,20 +2545,6 @@ function pickSessionUsPhotos() {
   state.usPhotoMobileIdx = pick(CONFIG.usPhotos?.mobile, "ci_last_us_mob");
 }
 
-function getActiveEnvelopeNote() {
-  if (!state.me) return null;
-  const nowMs = Date.now();
-  const valid = (state.ephemeralNotes || [])
-    .filter(n => !isExpiredForUser(n, state.me, nowMs) && !areBothUsersExpired(n, nowMs))
-    .filter(n => {
-      if (n.author === state.me) return false;
-      if (n.to) return n.to === state.me;
-      return true;
-    })
-    .sort((a, b) => String(b.created_at || "").localeCompare(String(a.created_at || "")));
-  return valid[0] || null;
-}
-
 function hexToRgbaTuple(hex, alpha = 1) {
   const clean = String(hex || "#F02C8B").replace("#", "");
   const full = clean.length === 3 ? clean.split("").map(c => c + c).join("") : clean;
@@ -2456,7 +2624,7 @@ function floodFillCanvas(ctx, startX, startY, fillHex, alpha = 1) {
 }
 
 function viewNosotras(){
-  const since = new Date(CONFIG.since + "T00:00:00Z"); 
+  const since = new Date(CONFIG.since + "T00:00:00Z");
   const together = Math.max(0, Math.floor((Date.now() + getOffset() * 3600000 - since.getTime()) / 86400000));
   const herKey = other(state.me);
   const herLabel = nameOf(herKey);
@@ -2636,17 +2804,17 @@ function viewPerfil() {
 
 function viewPensando() {
   const notes = [...state.notes].sort((a,b) => b.created_at.localeCompare(a.created_at));
-  
+
   const renderRichNote = (n) => {
     const safeText = String(n.text || "");
     if (n.image && /^data:image\/(jpeg|png|webp|gif);base64,[a-z0-9+/=]+$/i.test(String(n.image))) return `<img src="${n.image}" alt="${esc(safeText || "Shared memory")}" class="note-img-embed"> ${safeText ? `<div style="margin-top:4px;">${esc(safeText)}</div>` : ""}`;
-    
+
     const yt = safeText.match(/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/i);
     if (yt) {
       const rest = safeText.replace(yt[0], '').trim();
       return `<div class="note-yt"><iframe src="https://www.youtube.com/embed/${yt[1]}" title="YouTube video" frameborder="0" allowfullscreen></iframe></div>${rest ? `<div style="margin-top:8px">${esc(rest)}</div>` : ""}`;
     }
-    
+
     const urlRegex = /(https?:\/\/[^\s]+)/g;
     return esc(safeText).replace(urlRegex, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
   };
@@ -2655,7 +2823,7 @@ function viewPensando() {
     <div class="card">
       <h3 style="font-size:1.25rem;margin-bottom:4px">${esc(t("thinking"))}</h3>
       <p class="hint" style="margin:0 0 12px">${esc(t("notesSub"))}</p>
-      
+
       <form id="noteForm" class="note-composer">
        <button type="button" id="imgBtn" class="btn btn-ghost" style="padding: 8px; display: flex; align-items: center; justify-content: center;" aria-label="Upload photo">
          <img src="https://i.ibb.co/BKBm119h/camara.png" alt="" style="width: 24px; height: 24px; object-fit: contain;">
@@ -2664,9 +2832,9 @@ function viewPensando() {
         <input type="text" id="noteText" aria-label="${esc(t("noteHere"))}" maxlength="240" placeholder="${esc(t("noteHere"))}">
         <button class="btn btn-sm" type="submit">${esc(t("leave"))}</button>
       </form>
-      
+
       <div id="imgPreview" style="display:none; margin-top:10px; margin-bottom: 10px; position:relative; width: max-content; max-width: 100%;">
-        <img id="previewEl" alt="Preview" style="max-height:100px; max-width:100%; border-radius:12px; border: 1px solid var(--line);"> 
+        <img id="previewEl" alt="Preview" style="max-height:100px; max-width:100%; border-radius:12px; border: 1px solid var(--line);">
         <button type="button" id="clearImg" aria-label="Remove photo" style="position:absolute; top:-10px; right:-10px; background:var(--accent); color:var(--accent-ink); border:none; border-radius:999px; width:24px; height:24px; cursor:pointer; font-weight:600;">x</button>
       </div>
 
@@ -2674,7 +2842,7 @@ function viewPensando() {
         ${notes.length ? notes.map(n => {
           const shown = state.tx["note:" + n.id] && state.txOn["note:" + n.id] && state.tx["note:" + n.id].lang === state.lang ? state.tx["note:" + n.id].text : renderRichNote(n);
           const can = CONFIG.translateApi && (n.lang || "es") !== state.lang && !n.image;
-          
+
           const noteComments = state.comments.filter(c => c.entry_id === n.id);
           const commentCount = noteComments.length;
           const isOpen = state.openNotes.has(n.id);
@@ -2703,16 +2871,334 @@ function viewPensando() {
     </div>`;
 }
 
+/* ============================================================================
+   TOP-LEVEL CALENDAR HELPERS (NO NESTED RENDER())
+   ============================================================================ */
+function dateKeyForWho(who) {
+  const tz = (who && CONFIG.people[who]?.tz !== undefined) ? CONFIG.people[who].tz : getOffset();
+  const d = new Date(Date.now() + tz * 3600000);
+  return `${d.getUTCFullYear()}-${pad(d.getUTCMonth()+1)}-${pad(d.getUTCDate())}`;
+}
+
+function tagLabelFor(tag) {
+  const map = {
+    "date": t("calTagDate"),
+    "movie": t("calTagMovie"),
+    "play": t("calTagPlay"),
+    "call": t("calTagCall"),
+    "milestone": t("calTagMilestone"),
+    "personal": t("calTagPersonal")
+  };
+  return map[tag] || t("calTagDate");
+}
+
+function whoLabelFor(who) {
+  if (who === "mica") return nameOf("mica");
+  if (who === "tati") return nameOf("tati");
+  return t("calWhoBoth");
+}
+
+function resolveEventAuthor(ev) {
+  if (ev?.author && CONFIG.people[ev.author]) return ev.author;
+  if (ev?.who === "mica" || ev?.who === "tati") return ev.who;
+  return state.me || "mica";
+}
+
+function getEventUtcMs(ev) {
+  if (!ev || !ev.date) return null;
+  if (typeof ev.utc_ms === "number" && !Number.isNaN(ev.utc_ms)) return ev.utc_ms;
+  const [y, m, d] = String(ev.date).split("-").map(Number);
+  if (Number.isNaN(y) || Number.isNaN(m) || Number.isNaN(d)) return null;
+  const authorKey = resolveEventAuthor(ev);
+  const authorTz = CONFIG.people[authorKey]?.tz ?? -3;
+  if (!ev.time) {
+    return Date.UTC(y, m - 1, d, 23 - authorTz, 59, 59);
+  }
+  const [hh, mm] = String(ev.time).split(":").map(Number);
+  if (Number.isNaN(hh) || Number.isNaN(mm)) return null;
+  return Date.UTC(y, m - 1, d, hh - authorTz, mm);
+}
+
+function isEventUpcoming(ev, nowMs = Date.now()) {
+  const targetMs = getEventUtcMs(ev);
+  if (targetMs === null) return false;
+  return targetMs > nowMs;
+}
+
+function formatDualEventTime(ev) {
+  if (!ev || !ev.time) return t("calAllDay");
+  const [hh, mm] = String(ev.time).split(":").map(Number);
+  if (Number.isNaN(hh) || Number.isNaN(mm)) return ev.time;
+  const authorKey = resolveEventAuthor(ev);
+  const authorTz = CONFIG.people[authorKey]?.tz ?? -3;
+  const myKey = state.me || "mica";
+  const herKey = other(myKey);
+  const myTz = CONFIG.people[myKey]?.tz ?? -3;
+  const herTz = CONFIG.people[herKey]?.tz ?? 8;
+
+  const [y, m, d] = String(ev.date || todayKey()).split("-").map(Number);
+  const utcMs = (typeof ev.utc_ms === "number" && !Number.isNaN(ev.utc_ms))
+    ? ev.utc_ms
+    : Date.UTC(y, m - 1, d, hh - authorTz, mm);
+
+  const fmtInTz = (tz) => {
+    const dt = new Date(utcMs + tz * 3600000);
+    const tStr = `${pad(dt.getUTCHours())}:${pad(dt.getUTCMinutes())}`;
+    const kStr = `${dt.getUTCFullYear()}-${pad(dt.getUTCMonth() + 1)}-${pad(dt.getUTCDate())}`;
+    let dayShift = "";
+    if (kStr > ev.date) dayShift = " (+1d)";
+    else if (kStr < ev.date) dayShift = " (-1d)";
+    return `${tStr}${dayShift}`;
+  };
+
+  const myTime = fmtInTz(myTz);
+  const herTime = fmtInTz(herTz);
+  return `${t("me")} ${myTime} · ${nameOf(herKey)} ${herTime}`;
+}
+
+function daysBetweenKeys(fromKey, toKey) {
+  const [fy, fm, fd] = fromKey.split("-").map(Number);
+  const [ty, tm, td] = toKey.split("-").map(Number);
+  return Math.round((Date.UTC(ty, tm - 1, td) - Date.UTC(fy, fm - 1, fd)) / 86400000);
+}
+
+function formatLiveCountdownLabel(ev, myTodayKey, nowMs) {
+  const targetMs = getEventUtcMs(ev);
+  if (ev.time && targetMs !== null && targetMs > nowMs) {
+    const diffMs = targetMs - nowMs;
+    const totalMins = Math.max(1, Math.ceil(diffMs / 60000));
+    const days = Math.floor(totalMins / 1440);
+    const hours = Math.floor((totalMins % 1440) / 60);
+    const mins = totalMins % 60;
+    if (days >= 1) {
+      if (state.lang === "es") return hours > 0 ? `En ${days}d ${hours}h` : (days === 1 ? "En 1 día" : `En ${days} días`);
+      if (state.lang === "ru") return hours > 0 ? `Через ${days}д ${hours}ч` : (days === 1 ? "Через 1 день" : `Через ${days} дн.`);
+      return hours > 0 ? `In ${days}d ${hours}h` : (days === 1 ? "In 1 day" : `In ${days} days`);
+    }
+    if (hours >= 1) {
+      if (state.lang === "es") return mins > 0 ? `En ${hours}h ${mins}m` : `En ${hours}h`;
+      if (state.lang === "ru") return mins > 0 ? `Через ${hours}ч ${mins}м` : `Через ${hours}ч`;
+      return mins > 0 ? `In ${hours}h ${mins}m` : `In ${hours}h`;
+    }
+    if (state.lang === "es") return `En ${mins}m`;
+    if (state.lang === "ru") return `Через ${mins}м`;
+    return `In ${mins}m`;
+  }
+  const diff = daysBetweenKeys(myTodayKey, ev.date);
+  if (diff === 0) return t("calTodayBadge");
+  if (diff === 1) return state.lang === "es" ? "En 1 día" : state.lang === "ru" ? "Через 1 день" : "In 1 day";
+  return state.lang === "es" ? `En ${diff} días` : state.lang === "ru" ? `Через ${diff} дн.` : `In ${diff} days`;
+}
+
+function viewCalendario() {
+  const nowMs = Date.now();
+  const myTodayKey = todayKey();
+  const herKey = other(state.me);
+  const herTodayKey = dateKeyForWho(herKey);
+
+  if (!state.calSelectedDate) {
+    state.calSelectedDate = myTodayKey;
+  }
+
+  const now = localNow();
+  const viewMonthDate = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + (state.calMonthOffset || 0), 1));
+  const vy = viewMonthDate.getUTCFullYear();
+  const vm = viewMonthDate.getUTCMonth();
+  const daysInMonth = new Date(Date.UTC(vy, vm + 1, 0)).getUTCDate();
+  const monthHeading = viewMonthDate.toLocaleDateString(LOCALE[state.lang], { month: "long", year: "numeric", timeZone: "UTC" });
+  const capMonthHeading = monthHeading.charAt(0).toUpperCase() + monthHeading.slice(1);
+
+  const countdownEligibleTags = new Set(["date", "movie", "play", "milestone", "call"]);
+  const upcomingEvents = [...state.calEvents]
+    .filter(ev => isEventUpcoming(ev, nowMs) && ev.tag !== "personal" && countdownEligibleTags.has(ev.tag || "date"))
+    .sort((a, b) => (getEventUtcMs(a) ?? 0) - (getEventUtcMs(b) ?? 0));
+
+  const showSecondCd = Boolean(state.calShowSecondCd || upcomingEvents.length >= 2 || state.calCountSlotEditing === 2);
+
+  const renderCountdownSlot = (slotNum, slotLabel) => {
+    const ev = upcomingEvents[slotNum - 1] || null;
+    const isEditingSlot = state.calCountSlotEditing === slotNum;
+    let bodyHTML = "";
+    if (!ev) {
+      bodyHTML = `
+        <div class="cal-cd-num sad">${esc(t("calNoComing"))}</div>
+        <div class="cal-cd-date">${esc(slotLabel)}</div>`;
+    } else {
+      const countText = formatLiveCountdownLabel(ev, myTodayKey, nowMs);
+      bodyHTML = `
+        <div class="cal-cd-num">${esc(countText)}</div>
+        <div class="cal-cd-title">${esc(ev.title)}</div>
+        <div class="cal-cd-date">${esc(prettyDate(ev.date))}${ev.time ? " · " + esc(formatDualEventTime(ev)) : ""}</div>`;
+    }
+
+    const pickerHTML = isEditingSlot ? `
+      <div style="margin-top:8px;display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+        <input type="date" id="cdDateInput_${slotNum}" class="cal-input" style="flex:1;min-width:130px;padding:6px 10px;font-size:0.82rem" value="${ev ? esc(ev.date) : esc(myTodayKey)}" min="${esc(myTodayKey)}">
+        <input type="text" id="cdTitleInput_${slotNum}" class="cal-input" style="flex:1.4;min-width:140px;padding:6px 10px;font-size:0.82rem" placeholder="${esc(t("calTitlePh"))}" value="${ev ? esc(ev.title) : ""}">
+        <button type="button" class="btn btn-sm" data-save-cd="${slotNum}">${esc(t("save"))}</button>
+      </div>` : "";
+
+    const addSecondBtn = (slotNum === 1 && !showSecondCd)
+      ? `<button type="button" class="cal-cd-add-pill" id="calAddSecondCdBtn">${esc(t("calAddSecondCd"))}</button>`
+      : "";
+
+    return `
+      <div class="cal-cd-card">
+        <div class="cal-cd-top">
+          <span class="cal-cd-slot">${esc(slotLabel)}</span>
+          <div class="cal-cd-actions">
+            ${addSecondBtn}
+            <button type="button" class="cal-cd-edit" data-edit-cd="${slotNum}">${esc(t("calPickCount"))}</button>
+          </div>
+        </div>
+        ${bodyHTML}
+        ${pickerHTML}
+      </div>`;
+  };
+
+  const dayPills = [];
+  for (let d = 1; d <= daysInMonth; d++) {
+    const k = `${vy}-${pad(vm + 1)}-${pad(d)}`;
+    const dt = new Date(Date.UTC(vy, vm, d));
+    const wkd = dt.toLocaleDateString(LOCALE[state.lang], { weekday: "short", timeZone: "UTC" }).replace(/\.$/, "");
+    const dayEvs = state.calEvents.filter(e => e.date === k);
+    const dots = dayEvs.slice(0, 3).map(e => `<span class="dot-mini ${e.who === "mica" ? "mica" : e.who === "tati" ? "tati" : ""}"></span>`).join("");
+    const pressed = state.calSelectedDate === k;
+    const isMyToday = k === myTodayKey;
+    dayPills.push(`
+      <button type="button" class="cal-day-pill ${isMyToday ? "is-my-today" : ""}" data-cal-day="${k}" aria-pressed="${pressed}">
+        <span class="wkd">${esc(wkd)}</span>
+        <span class="num">${d}</span>
+        <span class="dots">${dots}</span>
+      </button>`);
+  }
+
+  const selectedDayEvents = state.calEvents
+    .filter(e => e.date === state.calSelectedDate)
+    .sort((a, b) => (getEventUtcMs(a) ?? 0) - (getEventUtcMs(b) ?? 0));
+
+  const showEmptyDayMsg = state.calDayTapped && selectedDayEvents.length === 0;
+  const streamSource = selectedDayEvents.length
+    ? selectedDayEvents
+    : (state.calDayTapped ? [] : upcomingEvents.slice(0, 4));
+
+  const streamTitle = state.calDayTapped
+    ? (state.calSelectedDate === myTodayKey ? `${t("calTitle")} · ${t("today")}` : prettyDate(state.calSelectedDate))
+    : `${t("calTitle")} · ${t("today")}`;
+
+  const renderEventCard = (ev) => {
+    const expanded = state.calExpandedIds.has(ev.id);
+    const diff = daysBetweenKeys(myTodayKey, ev.date);
+    const relBadge = diff === 0 ? t("calTodayBadge") : diff > 0 ? `+${diff}d` : "";
+    return `
+      <div class="cal-ev ${expanded ? "expanded" : ""}" data-cal-ev="${esc(ev.id)}">
+        <div class="cal-ev-main">
+          <div>
+            <div class="cal-ev-title">${esc(ev.title)}</div>
+            <div class="cal-ev-meta">
+              <span>${esc(prettyDate(ev.date))}</span>
+              ${relBadge ? `<span class="cal-chip">${esc(relBadge)}</span>` : ""}
+              <span>· ${esc(formatDualEventTime(ev))}</span>
+              <span class="cal-chip who-${esc(ev.who || "both")}">${esc(whoLabelFor(ev.who || "both"))}</span>
+              <span class="cal-chip soft-tag">${esc(tagLabelFor(ev.tag || "date"))}</span>
+            </div>
+          </div>
+          <span class="icon">${expanded ? "−" : "+"}</span>
+        </div>
+        <div class="cal-ev-detail">
+          ${ev.note ? `<p style="margin-bottom:6px;font-family:Newsreader,serif;font-size:1.02rem">${esc(ev.note)}</p>` : ""}
+          <div class="cal-ev-actions">
+            <button type="button" class="btn btn-ghost btn-sm" data-del-ev="${esc(ev.id)}">${esc(t("calDelete"))}</button>
+          </div>
+        </div>
+      </div>`;
+  };
+
+  return `
+    <div class="card cal-section">
+      <div class="cal-month-nav">
+        <button type="button" class="btn btn-ghost btn-sm" id="calPrevMonth" aria-label="Previous month">‹</button>
+        <span class="cal-month-label">${esc(capMonthHeading)}</span>
+        <div style="display:flex;gap:6px">
+          <button type="button" class="btn btn-ghost btn-sm" id="calJumpToday">${esc(t("today"))}</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="calNextMonth" aria-label="Next month">›</button>
+        </div>
+      </div>
+
+      <div class="cal-today-legend">
+        <span><button type="button" class="cal-today-pill-btn" data-jump-date="${myTodayKey}">${esc(t("calMyToday"))} (${Number(myTodayKey.slice(8, 10))})</button></span>
+        ${herTodayKey !== myTodayKey ? `<span>· <button type="button" class="cal-today-pill-btn" data-jump-date="${herTodayKey}">${esc(t("calHerToday", { name: nameOf(herKey) }))} (${Number(herTodayKey.slice(8, 10))})</button></span>` : ""}
+      </div>
+
+      <div class="cal-strip-wrap">
+        <button type="button" class="cal-scroll-btn" id="calStripLeft" aria-label="Scroll days left">‹</button>
+        <div class="cal-strip" id="calStrip" role="group" aria-label="Month days">
+          ${dayPills.join("")}
+        </div>
+        <button type="button" class="cal-scroll-btn" id="calStripRight" aria-label="Scroll days right">›</button>
+      </div>
+
+      <div class="cal-sec-head" style="margin-top:6px">
+        <span class="cal-sec-title">${esc(streamTitle)}</span>
+        <span class="cal-sec-sub">${esc(t("calSub"))}</span>
+      </div>
+
+      ${(streamSource.length || showEmptyDayMsg) ? `
+        <div class="cal-stream">
+          ${streamSource.length
+            ? streamSource.map(renderEventCard).join("")
+            : `<p class="empty">${esc(t("calNoEvents"))}</p>`}
+        </div>` : ""}
+    </div>
+
+    <div class="cal-countdowns ${showSecondCd ? "has-two" : ""}">
+      ${renderCountdownSlot(1, t("calCountSlot1"))}
+      ${showSecondCd ? renderCountdownSlot(2, t("calCountSlot2")) : ""}
+    </div>
+
+    <div class="card cal-section">
+      <h3 style="font-size:1.22rem;margin-bottom:10px">${esc(t("calAddTitle"))}</h3>
+      <form id="calEventForm" class="cal-form-grid">
+        <input type="text" id="calEvTitle" class="cal-input" placeholder="${esc(t("calTitlePh"))}" value="${esc(state.calDraftTitle)}" maxlength="120">
+        <div class="cal-form-2">
+          <div class="cal-field-box">
+            <label class="cal-field-lbl" for="calEvDate">${esc(t("calDateLbl"))}</label>
+            <input type="date" id="calEvDate" class="cal-input" value="${esc(state.calSelectedDate)}">
+          </div>
+          <div class="cal-field-box">
+            <label class="cal-field-lbl" for="calEvTime">${esc(t("calTimeLbl"))}</label>
+            <input type="time" id="calEvTime" class="cal-input ${state.calDraftTime ? "" : "is-empty"}" data-placeholder="${esc(t("calTimePh"))}" value="${esc(state.calDraftTime)}">
+          </div>
+        </div>
+        <div class="cal-seg-row" role="group" aria-label="Who">
+          ${["both", "mica", "tati"].map(w => `
+            <button type="button" class="cal-seg" data-cal-who="${w}" aria-pressed="${state.calWho === w}">${esc(whoLabelFor(w))}</button>
+          `).join("")}
+        </div>
+        <div class="cal-seg-row" role="group" aria-label="Category">
+          ${["date", "movie", "play", "call", "milestone", "personal"].map(tg => `
+            <button type="button" class="cal-seg" data-cal-tag="${tg}" aria-pressed="${state.calTag === tg}">${esc(tagLabelFor(tg))}</button>
+          `).join("")}
+        </div>
+        <input type="text" id="calEvNote" class="cal-input" placeholder="${esc(t("calNotePh"))}" value="${esc(state.calDraftNote)}" maxlength="280">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+          <span class="hint" style="margin:0">${esc(t("calTzNote"))}</span>
+          <button type="submit" class="btn btn-sm">${esc(t("calSaveEvent"))}</button>
+        </div>
+      </form>
+    </div>`;
+}
+
 function wireUI(rerender){
   $("#langBtn")?.addEventListener("click", ev => { ev.stopPropagation(); state.langOpen = !state.langOpen; rerender(); });
-  
+
   $("#themeBtn")?.addEventListener("click", (e) => {
     let current = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", current);
     ls.set("ci_theme", current);
     e.target.textContent = current === "dark" ? t("lightMode") : t("darkMode");
   });
-  
+
   root.querySelectorAll(".lang-menu button").forEach(b => b.addEventListener("click", () => { state.lang = b.dataset.lang; document.documentElement.lang = state.lang; ls.set("ci_lang", state.lang); state.langOpen = false; rerender(); }));
   if (state.langOpen) document.addEventListener("click", () => { state.langOpen = false; rerender(); }, { once: true });
 }
@@ -2723,319 +3209,8 @@ function render(){
     activeCanvasPointerUp = null;
   }
 
-  function dateKeyForWho(who) {
-    const tz = (who && CONFIG.people[who]?.tz !== undefined) ? CONFIG.people[who].tz : getOffset();
-    const d = new Date(Date.now() + tz * 3600000);
-    return `${d.getUTCFullYear()}-${pad(d.getUTCMonth()+1)}-${pad(d.getUTCDate())}`;
-  }
-
-  function tagLabelFor(tag) {
-    const map = {
-      "date": t("calTagDate"),
-      "movie": t("calTagMovie"),
-      "play": t("calTagPlay"),
-      "call": t("calTagCall"),
-      "milestone": t("calTagMilestone"),
-      "personal": t("calTagPersonal")
-    };
-    return map[tag] || t("calTagDate");
-  }
-
-  function whoLabelFor(who) {
-    if (who === "mica") return nameOf("mica");
-    if (who === "tati") return nameOf("tati");
-    return t("calWhoBoth");
-  }
-
-  function resolveEventAuthor(ev) {
-    if (ev?.author && CONFIG.people[ev.author]) return ev.author;
-    if (ev?.who === "mica" || ev?.who === "tati") return ev.who;
-    return state.me || "mica";
-  }
-
-  function getEventUtcMs(ev) {
-    if (!ev || !ev.date) return null;
-    if (typeof ev.utc_ms === "number" && !Number.isNaN(ev.utc_ms)) return ev.utc_ms;
-    const [y, m, d] = String(ev.date).split("-").map(Number);
-    if (Number.isNaN(y) || Number.isNaN(m) || Number.isNaN(d)) return null;
-    const authorKey = resolveEventAuthor(ev);
-    const authorTz = CONFIG.people[authorKey]?.tz ?? -3;
-    if (!ev.time) {
-      return Date.UTC(y, m - 1, d, 23 - authorTz, 59, 59);
-    }
-    const [hh, mm] = String(ev.time).split(":").map(Number);
-    if (Number.isNaN(hh) || Number.isNaN(mm)) return null;
-    return Date.UTC(y, m - 1, d, hh - authorTz, mm);
-  }
-
-  function isEventUpcoming(ev, nowMs = Date.now()) {
-    const targetMs = getEventUtcMs(ev);
-    if (targetMs === null) return false;
-    return targetMs > nowMs;
-  }
-
-  function formatDualEventTime(ev) {
-    if (!ev || !ev.time) return t("calAllDay");
-    const [hh, mm] = String(ev.time).split(":").map(Number);
-    if (Number.isNaN(hh) || Number.isNaN(mm)) return ev.time;
-    const authorKey = resolveEventAuthor(ev);
-    const authorTz = CONFIG.people[authorKey]?.tz ?? -3;
-    const myKey = state.me || "mica";
-    const herKey = other(myKey);
-    const myTz = CONFIG.people[myKey]?.tz ?? -3;
-    const herTz = CONFIG.people[herKey]?.tz ?? 8;
-
-    const [y, m, d] = String(ev.date || todayKey()).split("-").map(Number);
-    const utcMs = (typeof ev.utc_ms === "number" && !Number.isNaN(ev.utc_ms))
-      ? ev.utc_ms
-      : Date.UTC(y, m - 1, d, hh - authorTz, mm);
-
-    const fmtInTz = (tz) => {
-      const dt = new Date(utcMs + tz * 3600000);
-      const tStr = `${pad(dt.getUTCHours())}:${pad(dt.getUTCMinutes())}`;
-      const kStr = `${dt.getUTCFullYear()}-${pad(dt.getUTCMonth() + 1)}-${pad(dt.getUTCDate())}`;
-      let dayShift = "";
-      if (kStr > ev.date) dayShift = " (+1d)";
-      else if (kStr < ev.date) dayShift = " (-1d)";
-      return `${tStr}${dayShift}`;
-    };
-
-    const myTime = fmtInTz(myTz);
-    const herTime = fmtInTz(herTz);
-    return `${t("me")} ${myTime} · ${nameOf(herKey)} ${herTime}`;
-  }
-
-  function daysBetweenKeys(fromKey, toKey) {
-    const [fy, fm, fd] = fromKey.split("-").map(Number);
-    const [ty, tm, td] = toKey.split("-").map(Number);
-    return Math.round((Date.UTC(ty, tm - 1, td) - Date.UTC(fy, fm - 1, fd)) / 86400000);
-  }
-
-  function formatLiveCountdownLabel(ev, myTodayKey, nowMs) {
-    const targetMs = getEventUtcMs(ev);
-    if (ev.time && targetMs !== null && targetMs > nowMs) {
-      const diffMs = targetMs - nowMs;
-      const totalMins = Math.max(1, Math.ceil(diffMs / 60000));
-      const days = Math.floor(totalMins / 1440);
-      const hours = Math.floor((totalMins % 1440) / 60);
-      const mins = totalMins % 60;
-      if (days >= 1) {
-        if (state.lang === "es") return hours > 0 ? `En ${days}d ${hours}h` : (days === 1 ? "En 1 día" : `En ${days} días`);
-        if (state.lang === "ru") return hours > 0 ? `Через ${days}д ${hours}ч` : (days === 1 ? "Через 1 день" : `Через ${days} дн.`);
-        return hours > 0 ? `In ${days}d ${hours}h` : (days === 1 ? "In 1 day" : `In ${days} days`);
-      }
-      if (hours >= 1) {
-        if (state.lang === "es") return mins > 0 ? `En ${hours}h ${mins}m` : `En ${hours}h`;
-        if (state.lang === "ru") return mins > 0 ? `Через ${hours}ч ${mins}м` : `Через ${hours}ч`;
-        return mins > 0 ? `In ${hours}h ${mins}m` : `In ${hours}h`;
-      }
-      if (state.lang === "es") return `En ${mins}m`;
-      if (state.lang === "ru") return `Через ${mins}м`;
-      return `In ${mins}m`;
-    }
-    const diff = daysBetweenKeys(myTodayKey, ev.date);
-    if (diff === 0) return t("calTodayBadge");
-    if (diff === 1) return state.lang === "es" ? "En 1 día" : state.lang === "ru" ? "Через 1 день" : "In 1 day";
-    return state.lang === "es" ? `En ${diff} días` : state.lang === "ru" ? `Через ${diff} дн.` : `In ${diff} days`;
-  }
-
-  function viewCalendario() {
-    const nowMs = Date.now();
-    const myTodayKey = todayKey();
-    const herKey = other(state.me);
-    const herTodayKey = dateKeyForWho(herKey);
-
-    if (!state.calSelectedDate) {
-      state.calSelectedDate = myTodayKey;
-    }
-
-    const now = localNow();
-    const viewMonthDate = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + (state.calMonthOffset || 0), 1));
-    const vy = viewMonthDate.getUTCFullYear();
-    const vm = viewMonthDate.getUTCMonth();
-    const daysInMonth = new Date(Date.UTC(vy, vm + 1, 0)).getUTCDate();
-    const monthHeading = viewMonthDate.toLocaleDateString(LOCALE[state.lang], { month: "long", year: "numeric", timeZone: "UTC" });
-    const capMonthHeading = monthHeading.charAt(0).toUpperCase() + monthHeading.slice(1);
-
-    const countdownEligibleTags = new Set(["date", "movie", "play", "milestone", "call"]);
-    const upcomingEvents = [...state.calEvents]
-      .filter(ev => isEventUpcoming(ev, nowMs) && ev.tag !== "personal" && countdownEligibleTags.has(ev.tag || "date"))
-      .sort((a, b) => (getEventUtcMs(a) ?? 0) - (getEventUtcMs(b) ?? 0));
-
-    const showSecondCd = Boolean(state.calShowSecondCd || upcomingEvents.length >= 2 || state.calCountSlotEditing === 2);
-
-    const renderCountdownSlot = (slotNum, slotLabel) => {
-      const ev = upcomingEvents[slotNum - 1] || null;
-      const isEditingSlot = state.calCountSlotEditing === slotNum;
-      let bodyHTML = "";
-      if (!ev) {
-        bodyHTML = `
-          <div class="cal-cd-num sad">${esc(t("calNoComing"))}</div>
-          <div class="cal-cd-date">${esc(slotLabel)}</div>`;
-      } else {
-        const countText = formatLiveCountdownLabel(ev, myTodayKey, nowMs);
-        bodyHTML = `
-          <div class="cal-cd-num">${esc(countText)}</div>
-          <div class="cal-cd-title">${esc(ev.title)}</div>
-          <div class="cal-cd-date">${esc(prettyDate(ev.date))}${ev.time ? " · " + esc(formatDualEventTime(ev)) : ""}</div>`;
-      }
-
-      const pickerHTML = isEditingSlot ? `
-        <div style="margin-top:8px;display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-          <input type="date" id="cdDateInput_${slotNum}" class="cal-input" style="flex:1;min-width:130px;padding:6px 10px;font-size:0.82rem" value="${ev ? esc(ev.date) : esc(myTodayKey)}" min="${esc(myTodayKey)}">
-          <input type="text" id="cdTitleInput_${slotNum}" class="cal-input" style="flex:1.4;min-width:140px;padding:6px 10px;font-size:0.82rem" placeholder="${esc(t("calTitlePh"))}" value="${ev ? esc(ev.title) : ""}">
-          <button type="button" class="btn btn-sm" data-save-cd="${slotNum}">${esc(t("save"))}</button>
-        </div>` : "";
-
-      const addSecondBtn = (slotNum === 1 && !showSecondCd)
-        ? `<button type="button" class="cal-cd-add-pill" id="calAddSecondCdBtn">${esc(t("calAddSecondCd"))}</button>`
-        : "";
-
-      return `
-        <div class="cal-cd-card">
-          <div class="cal-cd-top">
-            <span class="cal-cd-slot">${esc(slotLabel)}</span>
-            <div class="cal-cd-actions">
-              ${addSecondBtn}
-              <button type="button" class="cal-cd-edit" data-edit-cd="${slotNum}">${esc(t("calPickCount"))}</button>
-            </div>
-          </div>
-          ${bodyHTML}
-          ${pickerHTML}
-        </div>`;
-    };
-
-    const dayPills = [];
-    for (let d = 1; d <= daysInMonth; d++) {
-      const k = `${vy}-${pad(vm + 1)}-${pad(d)}`;
-      const dt = new Date(Date.UTC(vy, vm, d));
-      const wkd = dt.toLocaleDateString(LOCALE[state.lang], { weekday: "short", timeZone: "UTC" }).replace(/\.$/, "");
-      const dayEvs = state.calEvents.filter(e => e.date === k);
-      const dots = dayEvs.slice(0, 3).map(e => `<span class="dot-mini ${e.who === "mica" ? "mica" : e.who === "tati" ? "tati" : ""}"></span>`).join("");
-      const pressed = state.calSelectedDate === k;
-      const isMyToday = k === myTodayKey;
-      dayPills.push(`
-        <button type="button" class="cal-day-pill ${isMyToday ? "is-my-today" : ""}" data-cal-day="${k}" aria-pressed="${pressed}">
-          <span class="wkd">${esc(wkd)}</span>
-          <span class="num">${d}</span>
-          <span class="dots">${dots}</span>
-        </button>`);
-    }
-
-    const selectedDayEvents = state.calEvents
-      .filter(e => e.date === state.calSelectedDate)
-      .sort((a, b) => (getEventUtcMs(a) ?? 0) - (getEventUtcMs(b) ?? 0));
-
-    const showEmptyDayMsg = state.calDayTapped && selectedDayEvents.length === 0;
-    const streamSource = selectedDayEvents.length
-      ? selectedDayEvents
-      : (state.calDayTapped ? [] : upcomingEvents.slice(0, 4));
-
-    const streamTitle = state.calDayTapped
-      ? (state.calSelectedDate === myTodayKey ? `${t("calTitle")} · ${t("today")}` : prettyDate(state.calSelectedDate))
-      : `${t("calTitle")} · ${t("today")}`;
-
-    const renderEventCard = (ev) => {
-      const expanded = state.calExpandedIds.has(ev.id);
-      const diff = daysBetweenKeys(myTodayKey, ev.date);
-      const relBadge = diff === 0 ? t("calTodayBadge") : diff > 0 ? `+${diff}d` : "";
-      return `
-        <div class="cal-ev ${expanded ? "expanded" : ""}" data-cal-ev="${esc(ev.id)}">
-          <div class="cal-ev-main">
-            <div>
-              <div class="cal-ev-title">${esc(ev.title)}</div>
-              <div class="cal-ev-meta">
-                <span>${esc(prettyDate(ev.date))}</span>
-                ${relBadge ? `<span class="cal-chip">${esc(relBadge)}</span>` : ""}
-                <span>· ${esc(formatDualEventTime(ev))}</span>
-                <span class="cal-chip who-${esc(ev.who || "both")}">${esc(whoLabelFor(ev.who || "both"))}</span>
-                <span class="cal-chip soft-tag">${esc(tagLabelFor(ev.tag || "date"))}</span>
-              </div>
-            </div>
-            <span class="icon">${expanded ? "−" : "+"}</span>
-          </div>
-          <div class="cal-ev-detail">
-            ${ev.note ? `<p style="margin-bottom:6px;font-family:Newsreader,serif;font-size:1.02rem">${esc(ev.note)}</p>` : ""}
-            <div class="cal-ev-actions">
-              <button type="button" class="btn btn-ghost btn-sm" data-del-ev="${esc(ev.id)}">${esc(t("calDelete"))}</button>
-            </div>
-          </div>
-        </div>`;
-    };
-
-    return `
-      <div class="card cal-section">
-        <div class="cal-month-nav">
-          <button type="button" class="btn btn-ghost btn-sm" id="calPrevMonth" aria-label="Previous month">‹</button>
-          <span class="cal-month-label">${esc(capMonthHeading)}</span>
-          <div style="display:flex;gap:6px">
-            <button type="button" class="btn btn-ghost btn-sm" id="calJumpToday">${esc(t("today"))}</button>
-            <button type="button" class="btn btn-ghost btn-sm" id="calNextMonth" aria-label="Next month">›</button>
-          </div>
-        </div>
-
-        <div class="cal-today-legend">
-          <span><button type="button" class="cal-today-pill-btn" data-jump-date="${myTodayKey}">${esc(t("calMyToday"))} (${Number(myTodayKey.slice(8, 10))})</button></span>
-          ${herTodayKey !== myTodayKey ? `<span>· <button type="button" class="cal-today-pill-btn" data-jump-date="${herTodayKey}">${esc(t("calHerToday", { name: nameOf(herKey) }))} (${Number(herTodayKey.slice(8, 10))})</button></span>` : ""}
-        </div>
-
-        <div class="cal-strip-wrap">
-          <button type="button" class="cal-scroll-btn" id="calStripLeft" aria-label="Scroll days left">‹</button>
-          <div class="cal-strip" id="calStrip" role="group" aria-label="Month days">
-            ${dayPills.join("")}
-          </div>
-          <button type="button" class="cal-scroll-btn" id="calStripRight" aria-label="Scroll days right">›</button>
-        </div>
-
-        <div class="cal-sec-head" style="margin-top:6px">
-          <span class="cal-sec-title">${esc(streamTitle)}</span>
-          <span class="cal-sec-sub">${esc(t("calSub"))}</span>
-        </div>
-
-        ${(streamSource.length || showEmptyDayMsg) ? `
-          <div class="cal-stream">
-            ${streamSource.length
-              ? streamSource.map(renderEventCard).join("")
-              : `<p class="empty">${esc(t("calNoEvents"))}</p>`}
-          </div>` : ""}
-      </div>
-
-      <div class="cal-countdowns ${showSecondCd ? "has-two" : ""}">
-        ${renderCountdownSlot(1, t("calCountSlot1"))}
-        ${showSecondCd ? renderCountdownSlot(2, t("calCountSlot2")) : ""}
-      </div>
-
-      <div class="card cal-section">
-        <h3 style="font-size:1.22rem;margin-bottom:10px">${esc(t("calAddTitle"))}</h3>
-        <form id="calEventForm" class="cal-form-grid">
-          <input type="text" id="calEvTitle" class="cal-input" placeholder="${esc(t("calTitlePh"))}" value="${esc(state.calDraftTitle)}" maxlength="120">
-          <div class="cal-form-2">
-            <div class="cal-field-box">
-              <label class="cal-field-lbl" for="calEvDate">${esc(t("calDateLbl"))}</label>
-              <input type="date" id="calEvDate" class="cal-input" value="${esc(state.calSelectedDate)}">
-            </div>
-            <div class="cal-field-box">
-              <label class="cal-field-lbl" for="calEvTime">${esc(t("calTimeLbl"))}</label>
-              <input type="time" id="calEvTime" class="cal-input ${state.calDraftTime ? "" : "is-empty"}" data-placeholder="${esc(t("calTimePh"))}" value="${esc(state.calDraftTime)}">
-            </div>
-          </div>
-          <div class="cal-seg-row" role="group" aria-label="Who">
-            ${["both", "mica", "tati"].map(w => `
-              <button type="button" class="cal-seg" data-cal-who="${w}" aria-pressed="${state.calWho === w}">${esc(whoLabelFor(w))}</button>
-            `).join("")}
-          </div>
-          <div class="cal-seg-row" role="group" aria-label="Category">
-            ${["date", "movie", "play", "call", "milestone", "personal"].map(tg => `
-              <button type="button" class="cal-seg" data-cal-tag="${tg}" aria-pressed="${state.calTag === tg}">${esc(tagLabelFor(tg))}</button>
-            `).join("")}
-          </div>
-          <input type="text" id="calEvNote" class="cal-input" placeholder="${esc(t("calNotePh"))}" value="${esc(state.calDraftNote)}" maxlength="280">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
-            <span class="hint" style="margin:0">${esc(t("calTzNote"))}</span>
-            <button type="submit" class="btn btn-sm">${esc(t("calSaveEvent"))}</button>
-          </div>
-        </form>
-      </div>`;
+  if (state.tab === "calendario" && state.me) {
+    markCalendarSeen(state.me);
   }
 
   const resetMobileScrollTop = () => {
@@ -3073,10 +3248,12 @@ function render(){
     if (stage && !stage.classList.contains("is-opening")) {
       stage.classList.add("is-opening");
     }
-    if (!getUserOpenedMs(activeNote, state.me)) {
+    const existingOpenedMs = getUserOpenedMs(activeNote, state.me);
+    if (existingOpenedMs === null) {
+      const openedStamp = Date.now();
       const updated = {
         ...activeNote,
-        opened_at: { ...(activeNote.opened_at || {}), [state.me]: Date.now() }
+        opened_at: { ...(activeNote.opened_at || {}), [state.me]: openedStamp }
       };
       if (state.store?.saveEphemeralNote) {
         try { await state.store.saveEphemeralNote(updated); } catch {}
@@ -3346,6 +3523,7 @@ function render(){
     state.editingWeekly = false;
     pendingImage = null;
     if (state.tab === "calendario") {
+      markCalendarSeen(state.me);
       state.calMonthOffset = 0;
       state.calSelectedDate = todayKey();
       state.calDayTapped = false;
@@ -3564,6 +3742,7 @@ function render(){
       });
       try {
         if (state.store.saveCalEvent) await state.store.saveCalEvent(item);
+        markCalendarSeen(state.me);
         state.calDraftTitle = "";
         state.calDraftNote = "";
         state.calDraftTime = "";
@@ -3571,6 +3750,7 @@ function render(){
         state.calDayTapped = true;
         state.calStripScrollLeft = null;
         await refresh();
+        markCalendarSeen(state.me);
         render();
         toast(t("calAdded"));
       } catch { toast(t("saveFailed")); }
@@ -3581,7 +3761,7 @@ function render(){
     state.selectedMonth = (state.selectedMonth === b.dataset.month) ? null : b.dataset.month;
     render();
   }));
-  
+
   const form = $("#checkin");
   if (form){
     let mood = entryOf(todayKey(), state.me)?.mood ?? null;
@@ -3680,16 +3860,16 @@ function render(){
   });
   $("#clearImg")?.addEventListener("click", () => { pendingImage = null; $("#imgPreview").style.display = "none"; $("#noteImg").value = ""; });
 
-  $("#noteForm")?.addEventListener("submit", async ev => { 
-    ev.preventDefault(); 
-    const text = $("#noteText").value.trim(); 
-    if (!text && !pendingImage) return; 
-    try { await state.store.addNote(withAuthor({ id: uid(), author: state.me, text, image: pendingImage, lang: state.lang, created_at: new Date().toISOString() })); } 
-    catch { toast(t("saveFailed")); return; } 
+  $("#noteForm")?.addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const text = $("#noteText").value.trim();
+    if (!text && !pendingImage) return;
+    try { await state.store.addNote(withAuthor({ id: uid(), author: state.me, text, image: pendingImage, lang: state.lang, created_at: new Date().toISOString() })); }
+    catch { toast(t("saveFailed")); return; }
     pendingImage = null;
-    await refresh(); render(); toast(t("noteSent")); 
+    await refresh(); render(); toast(t("noteSent"));
   });
-  
+
   root.querySelectorAll(".thread-form[data-entry]").forEach(f => f.addEventListener("submit", async ev => {
     ev.preventDefault();
     if (f.dataset.sending === "1") return;
@@ -3738,8 +3918,12 @@ async function start(){
   state.calStripScrollLeft = null;
   pickSessionUsPhotos();
   await refresh();
+  if (!getCalLastSeenMs(state.me)) {
+    markCalendarSeen(state.me);
+  }
   render();
 }
+
 (async function boot(){
   const savedLang = ls.get("ci_lang"); if (savedLang && LANGS[savedLang]) state.lang = savedLang; document.documentElement.lang = state.lang;
   state.store = local;
