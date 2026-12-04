@@ -1043,6 +1043,40 @@ input:focus,textarea:focus{border-color:var(--accent);outline:none}
   color: var(--ink);
   border-color: var(--accent);
 }
+@media (max-width: 679px) {
+  .fullscreen-draw-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .fullscreen-draw-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+  }
+  .fullscreen-draw-tools-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    width: 100%;
+  }
+  .fullscreen-draw-send-row {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: 100%;
+  }
+}
+@media (min-width: 680px) {
+  .fullscreen-draw-top-row,
+  .fullscreen-draw-tools-row,
+  .fullscreen-draw-send-row {
+    display: contents;
+  }
+}
 
 /* Write / Draw & Paint Studio inside 24h Note */
 .studio-tabs {
@@ -3043,14 +3077,15 @@ function viewNosotras(){
       <div class="gift-backdrop" id="giftBackdrop">
         <div class="gift-sheet" role="dialog" aria-modal="true" aria-label="${esc(t("envTitle"))}">
           <div class="gift-sheet-top">
-            <div style="display:flex;align-items:center;gap:8px;min-width:0;">
-              ${hasValidDrawing ? `<button type="button" class="gift-download-btn" id="envDownloadDrawingBtn" aria-label="Download drawing" title="Download drawing">${downloadIconSvg}</button>` : ""}
-              <span class="gift-sheet-from">${esc(t("envFrom", { name: senderLabel }))}</span>
-            </div>
+            <span class="gift-sheet-from">${esc(t("envFrom", { name: senderLabel }))}</span>
             <button type="button" class="gift-close-btn" id="giftCloseBtn" aria-label="Close">×</button>
           </div>
           ${hasValidDrawing ? `<img src="${esc(rawDrawing)}" alt="${esc(t("envDrawingForYou"))}" class="gift-drawing-img" id="giftDrawingImg" crossorigin="anonymous">` : ""}
           ${activeNote.text ? `<div class="gift-letter-body">${esc(activeNote.text)}</div>` : ""}
+          ${hasValidDrawing ? `
+            <div class="gift-sheet-footer">
+              <button type="button" class="gift-download-btn" id="envDownloadDrawingBtn" aria-label="Download drawing" title="Download drawing">${downloadIconSvg}</button>
+            </div>` : ""}
         </div>
       </div>`;
   } else if (state.envModalMode === "compose" && state.envComposeTab === "draw") {
@@ -3062,20 +3097,26 @@ function viewNosotras(){
           <canvas id="envDrawCanvas"></canvas>
         </div>
         <div class="fullscreen-draw-bar">
-          <button type="button" class="fullscreen-draw-exit-btn" id="envDrawBackToNoteBtn" aria-label="Back to note">×</button>
-          <div class="swatch-row">
-            ${swatches.map(hex => `
-              <button type="button" class="swatch-btn" data-swatch="${hex}" aria-pressed="${state.envBrushTool !== "eraser" && state.envBrushColor === hex}" style="background:${hex};" aria-label="${hex}"></button>
-            `).join("")}
+          <div class="fullscreen-draw-top-row">
+            <button type="button" class="fullscreen-draw-exit-btn" id="envDrawBackToNoteBtn" aria-label="Back to note">×</button>
+            <div class="swatch-row">
+              ${swatches.map(hex => `
+                <button type="button" class="swatch-btn" data-swatch="${hex}" aria-pressed="${state.envBrushTool !== "eraser" && state.envBrushColor === hex}" style="background:${hex};" aria-label="${hex}"></button>
+              `).join("")}
+            </div>
           </div>
-          <div class="tool-row">
-            <button type="button" class="tool-chip" data-brush-tool="pen" aria-pressed="${state.envBrushTool === "pen"}">${esc(t("envPen"))}</button>
-            <button type="button" class="tool-chip" data-brush-tool="paint" aria-pressed="${state.envBrushTool === "paint"}">${esc(t("envPaint"))}</button>
-            <button type="button" class="tool-chip" data-brush-tool="fill" aria-pressed="${state.envBrushTool === "fill"}" aria-label="Fill">${bucketIcon}</button>
-            <button type="button" class="tool-chip" data-brush-tool="eraser" aria-pressed="${state.envBrushTool === "eraser"}">${esc(t("envClear"))}</button>
-            <button type="button" class="tool-chip" id="envCanvasUndo">${esc(t("envUndo"))}</button>
+          <div class="fullscreen-draw-tools-row">
+            <div class="tool-row" style="width:100%;justify-content:space-between;">
+              <button type="button" class="tool-chip" data-brush-tool="pen" aria-pressed="${state.envBrushTool === "pen"}">${esc(t("envPen"))}</button>
+              <button type="button" class="tool-chip" data-brush-tool="paint" aria-pressed="${state.envBrushTool === "paint"}">${esc(t("envPaint"))}</button>
+              <button type="button" class="tool-chip" data-brush-tool="fill" aria-pressed="${state.envBrushTool === "fill"}" aria-label="Fill">${bucketIcon}</button>
+              <button type="button" class="tool-chip" data-brush-tool="eraser" aria-pressed="${state.envBrushTool === "eraser"}">${esc(t("envClear"))}</button>
+              <button type="button" class="tool-chip" id="envCanvasUndo">${esc(t("envUndo"))}</button>
+            </div>
           </div>
-          <button type="button" class="btn btn-sm env-pink-btn" id="envSendBtn">${esc(t("envSealSend"))}</button>
+          <div class="fullscreen-draw-send-row">
+            <button type="button" class="btn btn-sm env-pink-btn" id="envSendBtn">${esc(t("envSealSend"))}</button>
+          </div>
         </div>
       </div>`;
   } else if (state.envModalMode === "compose") {
