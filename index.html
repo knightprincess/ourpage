@@ -979,6 +979,71 @@ input:focus,textarea:focus{border-color:var(--accent);outline:none}
   display: block;
 }
 
+/* Full-screen drawing studio (100vw x 100dvh) with bottom toolbar */
+.fullscreen-draw-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  z-index: 75;
+  background: #FFFDF9;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.fullscreen-draw-surface {
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  touch-action: none;
+  background: #FFFDF9;
+}
+.fullscreen-draw-surface canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+.fullscreen-draw-bar {
+  flex: 0 0 auto;
+  width: 100%;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+  background: var(--paper-2);
+  border-top: 1px solid var(--env-pink-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  z-index: 3;
+}
+:root[data-theme="dark"] .fullscreen-draw-bar {
+  background: #2C1E1B;
+  color: var(--ink);
+}
+.fullscreen-draw-exit-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid var(--env-pink-line);
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 1.15rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.fullscreen-draw-exit-btn:hover {
+  color: var(--ink);
+  border-color: var(--accent);
+}
+
 /* Write / Draw & Paint Studio inside 24h Note */
 .studio-tabs {
   display: flex;
@@ -1839,7 +1904,7 @@ const UI = {
     weeklyTitle: "Weekend Reflection", weeklySub: "Open for 48 hours on your local Saturday & Sunday.", weeklyLocked: "Weekly check-in opens on your weekend (Saturday 00:00).", weeklyOpensIn: "Your weekend window opens in {t}.", weeklyClosesIn: "Closes at your Sunday midnight ({t} left).", weeklyEmpty: "No weekly reports yet.",
     weeklyShowCards: "Show cards", storyStepHint: "Tap right for next · Tap left to go back", storyFinish: "Finish",
     commentHere: "Say something…", send: "Send", daysTogether: "days together",
-    envTitle: "A 24h note", envDrawingForYou: "A drawing for you", envTapOpen: "Tap the envelope to open", envTapEmpty: "Leave a little note or drawing for {name}", envSealedForHer: "Sealed for {name} · waiting to be opened", envWriteNew: "Leave a note", envWriteMode: "Write", envDrawMode: "Draw & paint", envPen: "Pen", envPaint: "Paint", envUndo: "Undo", envClear: "Clear", envPlaceholder: "Write something warm for {name}...", envSealSend: "Seal & send for 24h", envFadesIn: "Fades in {t}", envFrom: "From {name}", envSentToast: "Sealed in the envelope",
+    envTitle: "A 24h note", envDrawingForYou: "A drawing for you", envTapOpen: "Tap the envelope to open", envTapEmpty: "Leave a little note or drawing for {name}", envSealedForHer: "Sealed for {name} · waiting to be opened", envWriteNew: "Leave a note", envWriteMode: "Write", envDrawMode: "Draw", envPen: "Pen", envPaint: "Paint", envUndo: "Undo", envClear: "Clear", envPlaceholder: "Write something warm for {name}...", envSealSend: "Seal & send for 24h", envFadesIn: "Fades in {t}", envFrom: "From {name}", envSentToast: "Sealed in the envelope",
     thinking: "This made me think of you", notesSub: "Upload an image, paste a YouTube link, or write a thought. Tap a card to expand.", noteHere: "A song, a verse, a thought...", leave: "Save memory", noNotes: "No notes yet.", tagPhoto: "Photo", tagYoutube: "YouTube", tagLink: "Link", tagNote: "Note", today: "Today", yesterday: "Yesterday", edited: "edited", saved: "Saved", changed: "Changes saved", noteSent: "Sent", writeSomething: "Write something.", saveFailed: "Failed.", translate: "Translate", original: "Show original", translating: "Translating…", trFailed: "Error", trNote: "Machine translation", language: "Language", themeLabel: "Theme", lightMode: "Light", darkMode: "Dark"
   },
   es: {
@@ -1863,7 +1928,7 @@ const UI = {
     weeklyTitle: "Reporte Semanal", weeklySub: "Disponible durante 48 horas tu sábado y domingo locales.", weeklyLocked: "El reporte semanal se abre tu fin de semana (sábado 00:00).", weeklyOpensIn: "Tu ventana de fin de semana abre en {t}.", weeklyClosesIn: "Cierra el domingo a tu medianoche (quedan {t}).", weeklyEmpty: "Todavía no hay reportes semanales.",
     weeklyShowCards: "Ver tarjetas", storyStepHint: "Tocá a la derecha para avanzar · Izquierda para volver", storyFinish: "Terminar",
     commentHere: "Comentar algo…", send: "Enviar", daysTogether: "días juntas",
-    envTitle: "Una nota de 24h", envDrawingForYou: "Un dibujo para vos", envTapOpen: "Tocá el sobre para abrir", envTapEmpty: "Dejá una notita o un dibujo para {name}", envSealedForHer: "Sellada para {name} · esperando a ser abierta", envWriteNew: "Dejar una nota", envWriteMode: "Escribir", envDrawMode: "Dibujar y pintar", envPen: "Lápiz", envPaint: "Pintura", envUndo: "Deshacer", envClear: "Borrar", envPlaceholder: "Escribí algo lindo para {name}...", envSealSend: "Sellar y enviar por 24h", envFadesIn: "Se borra en {t}", envFrom: "De {name}", envSentToast: "Guardada en el sobre",
+    envTitle: "Una nota de 24h", envDrawingForYou: "Un dibujo para vos", envTapOpen: "Tocá el sobre para abrir", envTapEmpty: "Dejá una notita o un dibujo para {name}", envSealedForHer: "Sellada para {name} · esperando a ser abierta", envWriteNew: "Dejar una nota", envWriteMode: "Escribir", envDrawMode: "Dibujar", envPen: "Lápiz", envPaint: "Pintura", envUndo: "Deshacer", envClear: "Borrar", envPlaceholder: "Escribí algo lindo para {name}...", envSealSend: "Sellar y enviar por 24h", envFadesIn: "Se borra en {t}", envFrom: "De {name}", envSentToast: "Guardada en el sobre",
     thinking: "Esto me hizo acordar a vos", notesSub: "Subí una foto, pegá un link de YouTube, o dejá un pensamiento. Tocá una tarjeta para expandir.", noteHere: "Una canción, un verso, un pensamiento...", leave: "Guardar", noNotes: "Todavía no hay nada.", tagPhoto: "Foto", tagYoutube: "YouTube", tagLink: "Link", tagNote: "Nota", today: "Hoy", yesterday: "Ayer", edited: "editado", saved: "Guardado", changed: "Cambios guardados", noteSent: "Enviado", writeSomething: "Escribí algo.", saveFailed: "Error al guardar.", translate: "Traducir", original: "Original", translating: "Traduciendo…", trFailed: "Error", trNote: "Traducción automática", language: "Idioma", themeLabel: "Tema", lightMode: "Claro", darkMode: "Oscuro"
   },
   ru: {
@@ -1933,6 +1998,7 @@ const state = {
   envModalMode: null,
   envComposeTab: "write",
   envDraftText: "",
+  envDraftDrawing: null,
   envBrushColor: "#F02C8B",
   envBrushTool: "pen"
 };
@@ -2977,20 +3043,42 @@ function viewNosotras(){
       <div class="gift-backdrop" id="giftBackdrop">
         <div class="gift-sheet" role="dialog" aria-modal="true" aria-label="${esc(t("envTitle"))}">
           <div class="gift-sheet-top">
-            <span class="gift-sheet-from">${esc(t("envFrom", { name: senderLabel }))}</span>
+            <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+              ${hasValidDrawing ? `<button type="button" class="gift-download-btn" id="envDownloadDrawingBtn" aria-label="Download drawing" title="Download drawing">${downloadIconSvg}</button>` : ""}
+              <span class="gift-sheet-from">${esc(t("envFrom", { name: senderLabel }))}</span>
+            </div>
             <button type="button" class="gift-close-btn" id="giftCloseBtn" aria-label="Close">×</button>
           </div>
           ${hasValidDrawing ? `<img src="${esc(rawDrawing)}" alt="${esc(t("envDrawingForYou"))}" class="gift-drawing-img" id="giftDrawingImg" crossorigin="anonymous">` : ""}
           ${activeNote.text ? `<div class="gift-letter-body">${esc(activeNote.text)}</div>` : ""}
-          <div class="gift-sheet-footer">
-            ${hasValidDrawing ? `<button type="button" class="gift-download-btn" id="envDownloadDrawingBtn" aria-label="Download drawing" title="Download drawing">${downloadIconSvg}</button>` : ""}
-            <button type="button" class="btn btn-sm env-pink-btn" id="envReplyComposeBtn">${esc(t("envWriteNew"))}</button>
+        </div>
+      </div>`;
+  } else if (state.envModalMode === "compose" && state.envComposeTab === "draw") {
+    const swatches = ["#F02C8B", "#FF85B8", "#C87D4B", "#6B8E6E", "#4A6FA5", "#2B211E"];
+    const bucketIcon = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 11l-7-7-6.5 6.5a2 2 0 0 0 0 2.83l4.17 4.17a2 2 0 0 0 2.83 0L19 11z"/><path d="M5 11h14"/><path d="M19.5 14.5s-2 2.4-2 3.7a2 2 0 0 0 4 0c0-1.3-2-3.7-2-3.7z"/></svg>`;
+    modalHTML = `
+      <div class="fullscreen-draw-overlay" id="fullscreenDrawOverlay" role="dialog" aria-modal="true" aria-label="${esc(t("envDrawMode"))}">
+        <div class="fullscreen-draw-surface" id="fullscreenDrawSurface">
+          <canvas id="envDrawCanvas"></canvas>
+        </div>
+        <div class="fullscreen-draw-bar">
+          <button type="button" class="fullscreen-draw-exit-btn" id="envDrawBackToNoteBtn" aria-label="Back to note">×</button>
+          <div class="swatch-row">
+            ${swatches.map(hex => `
+              <button type="button" class="swatch-btn" data-swatch="${hex}" aria-pressed="${state.envBrushTool !== "eraser" && state.envBrushColor === hex}" style="background:${hex};" aria-label="${hex}"></button>
+            `).join("")}
           </div>
+          <div class="tool-row">
+            <button type="button" class="tool-chip" data-brush-tool="pen" aria-pressed="${state.envBrushTool === "pen"}">${esc(t("envPen"))}</button>
+            <button type="button" class="tool-chip" data-brush-tool="paint" aria-pressed="${state.envBrushTool === "paint"}">${esc(t("envPaint"))}</button>
+            <button type="button" class="tool-chip" data-brush-tool="fill" aria-pressed="${state.envBrushTool === "fill"}" aria-label="Fill">${bucketIcon}</button>
+            <button type="button" class="tool-chip" data-brush-tool="eraser" aria-pressed="${state.envBrushTool === "eraser"}">${esc(t("envClear"))}</button>
+            <button type="button" class="tool-chip" id="envCanvasUndo">${esc(t("envUndo"))}</button>
+          </div>
+          <button type="button" class="btn btn-sm env-pink-btn" id="envSendBtn">${esc(t("envSealSend"))}</button>
         </div>
       </div>`;
   } else if (state.envModalMode === "compose") {
-    const swatches = ["#F02C8B", "#FF85B8", "#C87D4B", "#6B8E6E", "#4A6FA5", "#2B211E"];
-    const bucketIcon = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 11l-7-7-6.5 6.5a2 2 0 0 0 0 2.83l4.17 4.17a2 2 0 0 0 2.83 0L19 11z"/><path d="M5 11h14"/><path d="M19.5 14.5s-2 2.4-2 3.7a2 2 0 0 0 4 0c0-1.3-2-3.7-2-3.7z"/></svg>`;
     modalHTML = `
       <div class="gift-backdrop" id="giftBackdrop">
         <div class="gift-sheet" role="dialog" aria-modal="true" aria-label="${esc(t("envWriteNew"))}">
@@ -3004,28 +3092,8 @@ function viewNosotras(){
             <button type="button" class="studio-tab" data-studio-tab="draw" aria-pressed="${state.envComposeTab === "draw"}">${esc(t("envDrawMode"))}</button>
           </div>
 
-          <div id="studioWritePane" class="${state.envComposeTab === "write" ? "" : "hidden"}">
+          <div id="studioWritePane">
             <textarea id="envComposeTextarea" rows="4" maxlength="500" placeholder="${esc(t("envPlaceholder", { name: herLabel }))}">${esc(state.envDraftText)}</textarea>
-          </div>
-
-          <div id="studioDrawPane" class="${state.envComposeTab === "draw" ? "" : "hidden"}" style="display:flex;flex-direction:column;gap:10px;">
-            <div class="draw-toolbar">
-              <div class="swatch-row">
-                ${swatches.map(hex => `
-                  <button type="button" class="swatch-btn" data-swatch="${hex}" aria-pressed="${state.envBrushTool !== "eraser" && state.envBrushColor === hex}" style="background:${hex};" aria-label="${hex}"></button>
-                `).join("")}
-              </div>
-              <div class="tool-row">
-                <button type="button" class="tool-chip" data-brush-tool="pen" aria-pressed="${state.envBrushTool === "pen"}">${esc(t("envPen"))}</button>
-                <button type="button" class="tool-chip" data-brush-tool="paint" aria-pressed="${state.envBrushTool === "paint"}">${esc(t("envPaint"))}</button>
-                <button type="button" class="tool-chip" data-brush-tool="fill" aria-pressed="${state.envBrushTool === "fill"}" aria-label="Fill">${bucketIcon}</button>
-                <button type="button" class="tool-chip" data-brush-tool="eraser" aria-pressed="${state.envBrushTool === "eraser"}">${esc(t("envClear"))}</button>
-                <button type="button" class="tool-chip" id="envCanvasUndo">${esc(t("envUndo"))}</button>
-              </div>
-            </div>
-            <div class="draw-canvas-wrap">
-              <canvas id="envDrawCanvas" width="680" height="460"></canvas>
-            </div>
           </div>
 
           <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px;">
@@ -3658,12 +3726,6 @@ function render(){
     render();
   });
 
-  $("#envReplyComposeBtn")?.addEventListener("click", () => {
-    state.envModalMode = "compose";
-    state.envComposeTab = "write";
-    render();
-  });
-
   $("#envDownloadDrawingBtn")?.addEventListener("click", async () => {
     const activeNote = getActiveEnvelopeNote();
     const rawSrc = String(activeNote?.drawing || $("#giftDrawingImg")?.getAttribute("src") || "").trim();
@@ -3683,7 +3745,6 @@ function render(){
     };
 
     const renderSourceToJpegBlob = async (src) => {
-      // Load via an HTMLImageElement so both data URLs and CORS-enabled URLs work consistently
       const img = new Image();
       if (!src.startsWith("data:")) {
         img.crossOrigin = "anonymous";
@@ -3718,73 +3779,103 @@ function render(){
     };
 
     try {
-      let blobSource = rawSrc;
+      let sourceForCanvas = rawSrc;
+      let tempSrcUrl = null;
       if (!rawSrc.startsWith("data:")) {
-        // Fetch blob first when possible so CORS headers are verified cleanly
-        const response = await fetch(rawSrc, { mode: "cors" });
-        if (!response.ok) throw new Error("fetch failed");
-        const fetchedBlob = await response.blob();
-        blobSource = URL.createObjectURL(fetchedBlob);
+        const res = await fetch(rawSrc);
+        const fetchedBlob = await res.blob();
+        tempSrcUrl = URL.createObjectURL(fetchedBlob);
+        sourceForCanvas = tempSrcUrl;
       }
 
-      try {
-        const jpegBlob = await renderSourceToJpegBlob(blobSource);
-        const objUrl = URL.createObjectURL(jpegBlob);
-        triggerAnchorDownload(objUrl);
-        setTimeout(() => URL.revokeObjectURL(objUrl), 2500);
-      } finally {
-        if (blobSource !== rawSrc) {
-          URL.revokeObjectURL(blobSource);
-        }
-      }
+      const jpegBlob = await renderSourceToJpegBlob(sourceForCanvas);
+      if (tempSrcUrl) URL.revokeObjectURL(tempSrcUrl);
+
+      const jpegUrl = URL.createObjectURL(jpegBlob);
+      triggerAnchorDownload(jpegUrl);
+      setTimeout(() => URL.revokeObjectURL(jpegUrl), 4000);
     } catch {
-      triggerAnchorDownload(rawSrc);
+      try {
+        const jpegBlob = await renderSourceToJpegBlob(rawSrc);
+        const jpegUrl = URL.createObjectURL(jpegBlob);
+        triggerAnchorDownload(jpegUrl);
+        setTimeout(() => URL.revokeObjectURL(jpegUrl), 4000);
+      } catch {
+        triggerAnchorDownload(rawSrc);
+      }
     }
   });
 
-  $("#giftCloseBtn")?.addEventListener("click", () => {
+  const closeGiftModal = () => {
+    const ta = $("#envComposeTextarea");
+    if (ta) state.envDraftText = ta.value;
     state.envModalMode = null;
     render();
-  });
+  };
+
+  $("#giftCloseBtn")?.addEventListener("click", closeGiftModal);
   $("#giftBackdrop")?.addEventListener("click", (ev) => {
-    if (ev.target.id === "giftBackdrop") {
-      state.envModalMode = null;
-      render();
-    }
+    if (ev.target.id === "giftBackdrop") closeGiftModal();
   });
 
-  // Drawing & Painting & Bucket Fill studio inside modal
+  // Drawing & Painting & Bucket Fill studio (full-screen when Draw mode is active)
   let canvasHistory = [];
-  let hasDrawnStrokes = false;
+  let hasDrawnStrokes = Boolean(state.envDraftDrawing);
   const setupDrawCanvas = () => {
     if (activeCanvasPointerUp) {
       window.removeEventListener("pointerup", activeCanvasPointerUp);
       activeCanvasPointerUp = null;
     }
     const canvas = $("#envDrawCanvas");
-    if (!canvas) return;
+    const surface = $("#fullscreenDrawSurface");
+    if (!canvas || !surface) return;
+
+    const rect = surface.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const targetW = Math.max(300, Math.round((rect.width || window.innerWidth) * dpr));
+    const targetH = Math.max(300, Math.round((rect.height || window.innerHeight) * dpr));
+
+    canvas.width = targetW;
+    canvas.height = targetH;
+
     const ctx = canvas.getContext("2d");
     ctx.fillStyle = "#FFFDF9";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
-    canvasHistory = [canvas.toDataURL("image/png")];
+
+    const finalizeHistoryBase = () => {
+      canvasHistory = [canvas.toDataURL("image/png")];
+      hasDrawnStrokes = Boolean(state.envDraftDrawing);
+    };
+
+    if (state.envDraftDrawing) {
+      const restoredImg = new Image();
+      restoredImg.onload = () => {
+        ctx.drawImage(restoredImg, 0, 0, canvas.width, canvas.height);
+        finalizeHistoryBase();
+      };
+      restoredImg.src = state.envDraftDrawing;
+    } else {
+      finalizeHistoryBase();
+    }
 
     let drawing = false;
     const getCoords = (ev) => {
-      const rect = canvas.getBoundingClientRect();
+      const bRect = canvas.getBoundingClientRect();
       const clientX = ev.touches ? ev.touches[0].clientX : ev.clientX;
       const clientY = ev.touches ? ev.touches[0].clientY : ev.clientY;
       return {
-        x: ((clientX - rect.left) / rect.width) * canvas.width,
-        y: ((clientY - rect.top) / rect.height) * canvas.height
+        x: ((clientX - bRect.left) / bRect.width) * canvas.width,
+        y: ((clientY - bRect.top) / bRect.height) * canvas.height
       };
     };
 
     const pushHistory = () => {
       canvasHistory.push(canvas.toDataURL("image/png"));
       if (canvasHistory.length > 20) canvasHistory.shift();
-      hasDrawnStrokes = canvasHistory.length > 1;
+      hasDrawnStrokes = canvasHistory.length > 1 || Boolean(state.envDraftDrawing);
+      state.envDraftDrawing = canvas.toDataURL("image/png");
     };
 
     const startStroke = (ev) => {
@@ -3801,15 +3892,15 @@ function render(){
       if (state.envBrushTool === "eraser") {
         ctx.globalAlpha = 1;
         ctx.strokeStyle = "#FFFDF9";
-        ctx.lineWidth = 26;
+        ctx.lineWidth = 28 * dpr;
       } else if (state.envBrushTool === "paint") {
         ctx.globalAlpha = 0.28;
         ctx.strokeStyle = state.envBrushColor;
-        ctx.lineWidth = 22;
+        ctx.lineWidth = 24 * dpr;
       } else {
         ctx.globalAlpha = 1;
         ctx.strokeStyle = state.envBrushColor;
-        ctx.lineWidth = 5;
+        ctx.lineWidth = 5 * dpr;
       }
       ctx.lineTo(x + 0.1, y + 0.1);
       ctx.stroke();
@@ -3844,16 +3935,27 @@ function render(){
       img.onload = () => {
         ctx.globalAlpha = 1;
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.drawImage(img, 0, 0);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        hasDrawnStrokes = canvasHistory.length > 1;
+        state.envDraftDrawing = hasDrawnStrokes ? prevUrl : null;
       };
       img.src = prevUrl;
-      hasDrawnStrokes = canvasHistory.length > 1;
     });
   };
 
-  if (state.envModalMode === "compose") {
+  if (state.envModalMode === "compose" && state.envComposeTab === "draw") {
     setupDrawCanvas();
   }
+
+  $("#envDrawBackToNoteBtn")?.addEventListener("click", () => {
+    const canvas = $("#envDrawCanvas");
+    if (canvas && hasDrawnStrokes) {
+      state.envDraftDrawing = canvas.toDataURL("image/png");
+    }
+    state.envModalMode = "compose";
+    state.envComposeTab = "write";
+    render();
+  });
 
   root.querySelectorAll("[data-studio-tab]").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -3861,9 +3963,7 @@ function render(){
       if (ta) state.envDraftText = ta.value;
       const nextTab = btn.dataset.studioTab;
       state.envComposeTab = nextTab;
-      root.querySelectorAll("[data-studio-tab]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
-      $("#studioWritePane")?.classList.toggle("hidden", nextTab !== "write");
-      $("#studioDrawPane")?.classList.toggle("hidden", nextTab !== "draw");
+      render();
     });
   });
 
@@ -3887,7 +3987,7 @@ function render(){
   $("#envSendBtn")?.addEventListener("click", async () => {
     const textVal = ($("#envComposeTextarea")?.value ?? state.envDraftText ?? "").trim();
     const canvas = $("#envDrawCanvas");
-    let drawingData = null;
+    let drawingData = state.envDraftDrawing || null;
     if (canvas && hasDrawnStrokes) {
       drawingData = canvas.toDataURL("image/png");
     }
@@ -3909,6 +4009,7 @@ function render(){
         await state.store.saveEphemeralNote(newNote);
       }
       state.envDraftText = "";
+      state.envDraftDrawing = null;
       state.envModalMode = null;
       await refresh();
       render();
@@ -4179,20 +4280,10 @@ function render(){
       const timeVal = ($("#calEvTime")?.value || "").trim();
       const noteVal = ($("#calEvNote")?.value || "").trim();
       if (!title) { toast(t("writeSomething")); return; }
-      const authorTz = CONFIG.people[state.me]?.tz ?? -3;
-      const [evY, evM, evD] = dateVal.split("-").map(Number);
-      let exactUtcMs = Date.UTC(evY, evM - 1, evD, 23 - authorTz, 59, 59);
-      if (timeVal) {
-        const [evH, evMin] = timeVal.split(":").map(Number);
-        if (!Number.isNaN(evH) && !Number.isNaN(evMin)) {
-          exactUtcMs = Date.UTC(evY, evM - 1, evD, evH - authorTz, evMin);
-        }
-      }
-      const item = withAuthor({
+      const evObj = withAuthor({
         id: uid(),
         date: dateVal,
         time: timeVal,
-        utc_ms: exactUtcMs,
         title,
         note: noteVal,
         who: state.calWho || "both",
@@ -4201,8 +4292,7 @@ function render(){
         created_at: new Date().toISOString()
       });
       try {
-        if (state.store.saveCalEvent) await state.store.saveCalEvent(item);
-        markCalendarSeen(state.me);
+        if (state.store.saveCalEvent) await state.store.saveCalEvent(evObj);
         state.calDraftTitle = "";
         state.calDraftNote = "";
         state.calDraftTime = "";
@@ -4210,10 +4300,48 @@ function render(){
         state.calDayTapped = true;
         state.calStripScrollLeft = null;
         await refresh();
-        markCalendarSeen(state.me);
         render();
         toast(t("calAdded"));
       } catch { toast(t("saveFailed")); }
+    });
+  }
+
+  const form = $("#checkin");
+  if (form){
+    const key = todayKey();
+    const existing = entryOf(key, state.me);
+    let mood = existing?.mood ?? null;
+    form.querySelectorAll(".mood").forEach(b => b.addEventListener("click", () => { mood = Number(b.dataset.m); form.querySelectorAll(".mood").forEach(x => x.setAttribute("aria-pressed", String(x === b))); }));
+    form.addEventListener("submit", async ev => {
+      ev.preventDefault(); const fd = new FormData(form); const answers = questions().map((_,i) => String(fd.get("q" + i) || "").trim()); const bonus = String(fd.get("bonus") || "").trim();
+      if (mood === null && answers.every(a => !a) && !bonus){ toast(t("writeSomething")); return; }
+      const btn = form.querySelector('button[type="submit"]'); btn.disabled = true;
+      const doc = withAuthor({ id: `${key}_${state.me}`, date: key, author: state.me, mood, answers, bonus, lang: state.lang, reactions: existing?.reactions || {}, created_at: existing?.created_at || new Date().toISOString(), edited: Boolean(existing) });
+      try { await state.store.saveEntry(doc); delete state.tx[doc.id]; delete state.txOn[doc.id]; state.editing = false; await refresh(); render(); toast(existing ? t("changed") : t("saved")); } catch { btn.disabled = false; toast(t("saveFailed")); }
+    });
+  }
+
+  const wForm = $("#weeklyForm");
+  if (wForm) {
+    const wk = getWeekendStatus();
+    const existing = weeklyOf(wk.weekId)?.[state.me];
+    wForm.addEventListener("submit", async ev => {
+      ev.preventDefault();
+      const fd = new FormData(wForm);
+      const answers = weeklyQuestions().map((_, i) => String(fd.get("wq" + i) || "").trim());
+      if (answers.every(a => !a)) { toast(t("writeSomething")); return; }
+      const btn = wForm.querySelector('button[type="submit"]'); btn.disabled = true;
+      const data = { answers, lang: state.lang, created_at: existing?.created_at || new Date().toISOString(), edited: Boolean(existing) };
+      try {
+        await state.store.saveWeekly(wk.weekId, state.me, data);
+        state.editingWeekly = false;
+        await refresh();
+        render();
+        toast(existing ? t("changed") : t("saved"));
+      } catch {
+        btn.disabled = false;
+        toast(t("saveFailed"));
+      }
     });
   }
 
@@ -4222,187 +4350,150 @@ function render(){
     render();
   }));
 
-  const form = $("#checkin");
-  if (form){
-    let mood = entryOf(todayKey(), state.me)?.mood ?? null;
-    root.querySelectorAll(".mood").forEach(b => b.addEventListener("click", () => { mood = Number(b.dataset.m); root.querySelectorAll(".mood").forEach(x => x.setAttribute("aria-pressed", x === b)); }));
-    form.addEventListener("submit", async ev => {
-      ev.preventDefault(); const answers = questions().map((_, i) => form[`q${i}`].value.trim()); const bonus = form.bonus.value.trim();
-      if (mood === null && !answers.some(Boolean) && !bonus){ toast(t("writeSomething")); return; }
-      const key = todayKey(), prev = entryOf(key, state.me);
-      const entry = { id: `${key}__${state.me}`, date: key, author: state.me, mood, answers, bonus, lang: state.lang, reactions: prev?.reactions || {}, created_at: prev?.created_at || new Date().toISOString(), edited: !!prev };
-      try { await state.store.saveEntry(withAuthor(entry)); } catch { toast(t("saveFailed")); return; }
-      state.editing = false; delete state.tx[entry.id]; await refresh(); render(); toast(prev ? t("changed") : t("saved"));
-    });
-  }
+  root.querySelectorAll("[data-tr]").forEach(b => b.addEventListener("click", async () => {
+    const id = b.dataset.tr; const e = state.entries.find(x => x.id === id); if (!e) return;
+    if (state.txOn[id]){ state.txOn[id] = false; render(); return; }
+    if (state.tx[id] && state.tx[id].lang === state.lang){ state.txOn[id] = true; render(); return; }
+    b.disabled = true; b.textContent = t("translating");
+    try { await translateEntry(e); state.txOn[id] = true; render(); } catch { b.disabled = false; b.textContent = t("translate"); toast(t("trFailed")); }
+  }));
 
-  const wForm = $("#weeklyForm");
-  if (wForm) {
-    wForm.addEventListener("submit", async ev => {
-      ev.preventDefault();
-      const wk = getWeekendStatus();
-      if (!wk.isWeekend) return;
-      const answers = weeklyQuestions().map((_, i) => wForm[`wq${i}`].value.trim());
-      if (!answers.some(Boolean)) { toast(t("writeSomething")); return; }
-      const prev = weeklyOf(wk.weekId)?.[state.me];
-      const payload = withAuthor({
-        answers,
-        lang: state.lang,
-        created_at: prev?.created_at || new Date().toISOString(),
-        edited: !!prev
-      });
-      try { await state.store.saveWeekly(wk.weekId, state.me, payload); } catch { toast(t("saveFailed")); return; }
-      state.editingWeekly = false;
-      await refresh();
-      render();
-      toast(prev ? t("changed") : t("saved"));
-    });
-  }
+  root.querySelectorAll("[data-trnote]").forEach(b => b.addEventListener("click", async () => {
+    const id = b.dataset.trnote; const n = state.notes.find(x => x.id === id); if (!n) return; const k = "note:" + id;
+    if (state.txOn[k]){ state.txOn[k] = false; render(); return; }
+    if (state.tx[k] && state.tx[k].lang === state.lang){ state.txOn[k] = true; render(); return; }
+    b.disabled = true; b.textContent = t("translating");
+    try { const text = await translate(n.text, n.lang || "es", state.lang); state.tx[k] = { lang: state.lang, text }; state.txOn[k] = true; render(); } catch { b.disabled = false; b.textContent = t("translate"); toast(t("trFailed")); }
+  }));
 
-  root.querySelectorAll(".note[data-note-card]").forEach(card => {
-    card.addEventListener("click", (ev) => {
-      if (ev.target.closest("button, a, input, form, iframe")) return;
-      if (window.matchMedia("(min-width: 680px)").matches) return;
-      const id = card.dataset.noteCard;
-      if (!state.openNotes.has(id)) {
-        state.openNotes.add(id);
-        card.classList.add("expanded");
-        card.classList.remove("wiggle");
-        void card.offsetWidth;
-        card.classList.add("wiggle");
-      }
-    });
-  });
-
-  root.querySelectorAll("[data-toggle]").forEach(btn => btn.addEventListener("click", (ev) => {
-    ev.stopPropagation();
-    const id = btn.dataset.toggle;
-    const card = btn.closest(".note");
-    const isMobile = window.matchMedia("(max-width: 679px)").matches;
-    if (state.openNotes.has(id)) {
-      state.openNotes.delete(id);
-      if (card) card.classList.remove("expanded");
-    } else {
-      state.openNotes.add(id);
-      if (card) {
-        card.classList.add("expanded");
-        card.classList.remove("wiggle");
-        void card.offsetWidth;
-        card.classList.add("wiggle");
-      }
-      if (!isMobile) {
-        const el = $("#comments-" + id);
-        if (el) el.style.display = "block";
-      }
-    }
+  root.querySelectorAll(".thread-form").forEach(f => f.addEventListener("submit", async ev => {
+    ev.preventDefault(); const input = f.querySelector("input"); const text = input.value.trim(); if (!text) return; const entryId = f.dataset.entry; const btn = f.querySelector("button"); btn.disabled = true;
+    try { await state.store.addComment(withAuthor({ id: uid(), entry_id: entryId, author: state.me, text, lang: state.lang, created_at: new Date().toISOString() })); delete state.tx[entryId]; await refresh(); render(); } catch { btn.disabled = false; toast(t("saveFailed")); }
   }));
 
   const imgBtn = $("#imgBtn");
-  const fileIn = $("#noteImg");
-  const prevBox = $("#imgPreview");
-  const prevEl = $("#previewEl");
-  const clearBtn = $("#clearImg");
-
-  if (imgBtn && fileIn) {
-    imgBtn.addEventListener("click", () => fileIn.click());
-    fileIn.addEventListener("change", (ev) => {
+  const noteImg = $("#noteImg");
+  if (imgBtn && noteImg) {
+    imgBtn.addEventListener("click", () => noteImg.click());
+    noteImg.addEventListener("change", (ev) => {
       const file = ev.target.files[0];
       if (!file) return;
-      if (file.size > 4 * 1024 * 1024) { toast("Image must be under 4MB."); fileIn.value = ""; return; }
       const reader = new FileReader();
       reader.onload = (e) => {
         const img = new Image();
         img.onload = () => {
           const canvas = document.createElement("canvas");
-          let w = img.width, h = img.height;
-          const MAX_SIDE = 900;
-          if (w > h && w > MAX_SIDE) { h *= MAX_SIDE / w; w = MAX_SIDE; }
-          else if (h >= w && h > MAX_SIDE) { w *= MAX_SIDE / h; h = MAX_SIDE; }
-          canvas.width = w; canvas.height = h;
+          const MAX_WIDTH = 700;
+          const scaleSize = MAX_WIDTH / img.width;
+          canvas.width = img.width > MAX_WIDTH ? MAX_WIDTH : img.width;
+          canvas.height = img.width > MAX_WIDTH ? img.height * scaleSize : img.height;
           const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, w, h);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
           pendingImage = canvas.toDataURL("image/jpeg", 0.72);
-          prevEl.src = pendingImage;
-          prevBox.style.display = "block";
+          $("#previewEl").src = pendingImage;
+          $("#imgPreview").style.display = "block";
         };
         img.src = e.target.result;
       };
       reader.readAsDataURL(file);
     });
-  }
-
-  if (clearBtn) {
-    clearBtn.addEventListener("click", () => {
+    $("#clearImg")?.addEventListener("click", () => {
       pendingImage = null;
-      fileIn.value = "";
-      prevBox.style.display = "none";
+      noteImg.value = "";
+      $("#imgPreview").style.display = "none";
     });
   }
 
-  root.querySelectorAll(".thread-form").forEach(f => f.addEventListener("submit", async ev => {
-    ev.preventDefault(); const input = $("input", f); const text = input.value.trim(); if (!text) return; const entryId = f.dataset.entry;
-    const c = { id: uid(), entry_id: entryId, author: state.me, text, lang: state.lang, created_at: new Date().toISOString() };
-    try { await state.store.addComment(withAuthor(c)); } catch { toast(t("saveFailed")); return; }
-    if (entryId.startsWith("note_")) state.openNotes.add(entryId);
-    input.value = ""; delete state.tx[entryId]; await refresh(); render(); toast(t("noteSent"));
-  }));
+  root.querySelectorAll("[data-note-card]").forEach(card => {
+    card.addEventListener("click", (ev) => {
+      if (ev.target.closest("a, button, input, form, iframe")) return;
+      const id = card.dataset.noteCard;
+      card.classList.remove("wiggle");
+      void card.offsetWidth;
+      card.classList.add("wiggle");
+      if (window.matchMedia("(max-width: 679px)").matches) {
+        if (state.openNotes.has(id)) state.openNotes.delete(id);
+        else state.openNotes.add(id);
+        setTimeout(() => render(), 180);
+      }
+    });
+  });
 
-  root.querySelectorAll("[data-tr]").forEach(b => b.addEventListener("click", async () => {
-    const id = b.dataset.tr;
-    if (state.txOn[id]){ state.txOn[id] = false; render(); return; }
-    const e = state.entries.find(x => x.id === id); if (!e) return;
-    if (!state.tx[id] || state.tx[id].lang !== state.lang){ b.textContent = t("translating"); try { await translateEntry(e); } catch { toast(t("trFailed")); b.textContent = t("translate"); return; } }
-    state.txOn[id] = true; render();
-  }));
+  root.querySelectorAll(".note-comment-btn").forEach(btn => {
+    btn.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      const id = btn.dataset.toggle;
+      const card = btn.closest(".note");
+      if (card) {
+        card.classList.remove("wiggle");
+        void card.offsetWidth;
+        card.classList.add("wiggle");
+      }
+      if (state.openNotes.has(id)) {
+        state.openNotes.delete(id);
+      } else {
+        state.openNotes.add(id);
+      }
+      setTimeout(() => {
+        render();
+        if (state.openNotes.has(id)) {
+          const inp = document.querySelector(`#comments-${id} input`);
+          if (inp) inp.focus();
+        }
+      }, 170);
+    });
+  });
 
   const noteForm = $("#noteForm");
   if (noteForm) noteForm.addEventListener("submit", async ev => {
     ev.preventDefault(); const input = $("#noteText"); const text = input.value.trim();
-    if (!text && !pendingImage){ toast(t("writeSomething")); return; }
-    const n = { id: "note_" + uid(), author: state.me, text, image: pendingImage, lang: state.lang, created_at: new Date().toISOString() };
-    try { await state.store.addNote(withAuthor(n)); } catch { toast(t("saveFailed")); return; }
-    input.value = ""; pendingImage = null; if (prevBox) prevBox.style.display = "none"; if (fileIn) fileIn.value = "";
-    await refresh(); render(); toast(t("noteSent"));
+    if (!text && !pendingImage) return;
+    const btn = noteForm.querySelector("button[type='submit']"); btn.disabled = true;
+    try {
+      await state.store.addNote(withAuthor({ id: uid(), author: state.me, text, image: pendingImage, lang: state.lang, created_at: new Date().toISOString() }));
+      pendingImage = null;
+      await refresh(); render(); toast(t("noteSent"));
+    } catch { btn.disabled = false; toast(t("saveFailed")); }
   });
-
-  root.querySelectorAll("[data-trnote]").forEach(b => b.addEventListener("click", async () => {
-    const id = b.dataset.trnote, key = "note:" + id;
-    if (state.txOn[key]){ state.txOn[key] = false; render(); return; }
-    const n = state.notes.find(x => x.id === id); if (!n) return;
-    if (!state.tx[key] || state.tx[key].lang !== state.lang){ b.textContent = t("translating"); try { const tr = await translate(n.text, n.lang || "es", state.lang); state.tx[key] = { lang: state.lang, text: tr }; } catch { toast(t("trFailed")); b.textContent = t("translate"); return; } }
-    state.txOn[key] = true; render();
-  }));
 }
 
 async function start(){
   try { await refresh(); } catch { state.degraded = true; }
-  if (!getCalLastSeenMs(state.me)) {
+  applyUserSessionPrefs(state.me);
+  if (state.me && !getCalLastSeenMs(state.me)) {
     markCalendarSeen(state.me);
   }
   pickSessionUsPhotos();
   render();
+  setInterval(async () => {
+    if (!state.me || state.editing || state.editingWeekly || state.calCountSlotEditing !== null || state.envModalMode !== null || state.storyWeekId !== null) return;
+    if (document.activeElement && ["TEXTAREA","INPUT"].includes(document.activeElement.tagName)) return;
+    const before = JSON.stringify([state.entries, state.weekly, state.comments, state.notes, state.calEvents, state.ephemeralNotes]);
+    try {
+      await refresh();
+      if (JSON.stringify([state.entries, state.weekly, state.comments, state.notes, state.calEvents, state.ephemeralNotes]) !== before) render();
+    } catch {}
+  }, 60000);
 }
 
 (async function boot(){
-  const hasConfig = CONFIG.firebase && CONFIG.firebase.apiKey && CONFIG.firebase.projectId;
-  let useRemote = Boolean(hasConfig);
-  if (useRemote){
-    try { await remote.init(); state.store = remote; }
-    catch { useRemote = false; state.degraded = true; }
+  const savedLang = ls.get("ci_lang");
+  if (savedLang && LANGS[savedLang]) state.lang = savedLang;
+  document.documentElement.lang = state.lang;
+
+  try {
+    await remote.init();
+    state.store = remote;
+  } catch {
+    state.store = local;
+    state.degraded = true;
   }
-  if (!useRemote) state.store = local;
-  if (CONFIG.useAuth && state.store.mode === "remote"){
-    try {
-      const session = await remote.getSession();
-      if (session){
-        const matched = Object.keys(CONFIG.people).find(k => CONFIG.people[k].email.toLowerCase() === (session.email || "").toLowerCase());
-        if (matched){ state.me = matched; state.userId = session.uid; applyUserSessionPrefs(matched); await start(); return; }
-      }
-    } catch {}
-    renderLanding(); return;
-  }
-  const saved = ls.get("ci_me");
-  if (saved && CONFIG.people[saved]){ state.me = saved; applyUserSessionPrefs(saved); await start(); return; }
+
+  state.me = null;
+  state.userId = null;
+  state.landingPassed = false;
+  ls.del("ci_me");
+
   renderLanding();
 })();
 </script>
