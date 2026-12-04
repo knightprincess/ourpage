@@ -940,6 +940,44 @@ input:focus,textarea:focus{border-color:var(--accent);outline:none}
   background: #FFFDF9;
   display: block;
 }
+.gift-sheet-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+.gift-download-btn {
+  background: transparent;
+  border: none;
+  padding: 6px;
+  border-radius: 999px;
+  color: var(--ink-soft);
+  opacity: 0.78;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity .15s ease, color .15s ease, background .15s ease, transform .15s ease;
+}
+.gift-download-btn:hover {
+  opacity: 1;
+  color: var(--ink);
+  background: rgba(110, 75, 69, 0.08);
+}
+:root[data-theme="dark"] .gift-download-btn:hover {
+  background: rgba(241, 200, 210, 0.1);
+}
+.gift-download-btn svg {
+  width: 17px;
+  height: 17px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  display: block;
+}
 
 /* Write / Draw & Paint Studio inside 24h Note */
 .studio-tabs {
@@ -2929,7 +2967,11 @@ function viewNosotras(){
   let modalHTML = "";
   if (state.envModalMode === "read" && activeNote) {
     const senderLabel = nameOf(activeNote.author);
-    const hasValidDrawing = activeNote.drawing && /^data:image\/(png|jpeg|webp);base64,[a-z0-9+/=]+$/i.test(String(activeNote.drawing));
+    const rawDrawing = String(activeNote.drawing || "").trim();
+    const isDataDrawing = /^data:image\/(png|jpeg|webp|gif);base64,[a-z0-9+/=]+$/i.test(rawDrawing);
+    const isUrlDrawing = /^https?:\/\/[^\s"'<>]+$/i.test(rawDrawing);
+    const hasValidDrawing = isDataDrawing || isUrlDrawing;
+    const downloadIconSvg = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 11l4.5 4.5 4.5-4.5"/><path d="M4 19.5h16"/></svg>`;
 
     modalHTML = `
       <div class="gift-backdrop" id="giftBackdrop">
@@ -2938,9 +2980,10 @@ function viewNosotras(){
             <span class="gift-sheet-from">${esc(t("envFrom", { name: senderLabel }))}</span>
             <button type="button" class="gift-close-btn" id="giftCloseBtn" aria-label="Close">×</button>
           </div>
-          ${hasValidDrawing ? `<img src="${activeNote.drawing}" alt="Hand-drawn note" class="gift-drawing-img">` : ""}
+          ${hasValidDrawing ? `<img src="${esc(rawDrawing)}" alt="${esc(t("envDrawingForYou"))}" class="gift-drawing-img" id="giftDrawingImg" crossorigin="anonymous">` : ""}
           ${activeNote.text ? `<div class="gift-letter-body">${esc(activeNote.text)}</div>` : ""}
-          <div style="display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:4px">
+          <div class="gift-sheet-footer">
+            ${hasValidDrawing ? `<button type="button" class="gift-download-btn" id="envDownloadDrawingBtn" aria-label="Download drawing" title="Download drawing">${downloadIconSvg}</button>` : ""}
             <button type="button" class="btn btn-sm env-pink-btn" id="envReplyComposeBtn">${esc(t("envWriteNew"))}</button>
           </div>
         </div>
@@ -3619,6 +3662,84 @@ function render(){
     state.envModalMode = "compose";
     state.envComposeTab = "write";
     render();
+  });
+
+  $("#envDownloadDrawingBtn")?.addEventListener("click", async () => {
+    const activeNote = getActiveEnvelopeNote();
+    const rawSrc = String(activeNote?.drawing || $("#giftDrawingImg")?.getAttribute("src") || "").trim();
+    if (!rawSrc) return;
+
+    const whoSlug = (activeNote?.author || "drawing").toLowerCase().replace(/[^a-z0-9_-]/g, "");
+    const dateSlug = (activeNote?.created_at || new Date().toISOString()).slice(0, 10).replace(/[^0-9-]/g, "");
+    const filename = `24h-drawing-${whoSlug}-${dateSlug || "note"}.jpg`;
+
+    const triggerAnchorDownload = (href) => {
+      const link = document.createElement("a");
+      link.href = href;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    };
+
+    const renderSourceToJpegBlob = async (src) => {
+      // Load via an HTMLImageElement so both data URLs and CORS-enabled URLs work consistently
+      const img = new Image();
+      if (!src.startsWith("data:")) {
+        img.crossOrigin = "anonymous";
+      }
+      await new Promise((resolve, reject) => {
+        img.onload = () => resolve();
+        img.onerror = () => reject(new Error("image load failed"));
+        img.src = src;
+      });
+
+      const width = img.naturalWidth || img.width || 680;
+      const height = img.naturalHeight || img.height || 460;
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+
+      const ctx = canvas.getContext("2d");
+      // Fill solid pure white first so transparent pixels never export as black in JPEG
+      ctx.save();
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, width, height);
+      ctx.drawImage(img, 0, 0, width, height);
+      ctx.restore();
+
+      return await new Promise((resolve, reject) => {
+        canvas.toBlob(
+          (blob) => (blob ? resolve(blob) : reject(new Error("toBlob failed"))),
+          "image/jpeg",
+          0.95
+        );
+      });
+    };
+
+    try {
+      let blobSource = rawSrc;
+      if (!rawSrc.startsWith("data:")) {
+        // Fetch blob first when possible so CORS headers are verified cleanly
+        const response = await fetch(rawSrc, { mode: "cors" });
+        if (!response.ok) throw new Error("fetch failed");
+        const fetchedBlob = await response.blob();
+        blobSource = URL.createObjectURL(fetchedBlob);
+      }
+
+      try {
+        const jpegBlob = await renderSourceToJpegBlob(blobSource);
+        const objUrl = URL.createObjectURL(jpegBlob);
+        triggerAnchorDownload(objUrl);
+        setTimeout(() => URL.revokeObjectURL(objUrl), 2500);
+      } finally {
+        if (blobSource !== rawSrc) {
+          URL.revokeObjectURL(blobSource);
+        }
+      }
+    } catch {
+      triggerAnchorDownload(rawSrc);
+    }
   });
 
   $("#giftCloseBtn")?.addEventListener("click", () => {
