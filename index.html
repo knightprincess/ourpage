@@ -491,26 +491,7 @@ input:focus,textarea:focus{border-color:var(--accent);outline:none}
 :root[data-theme="dark"] .wk-prompt-q{
   color:var(--accent);
 }
-.wk-block{margin-bottom:20px}
-.wk-block:last-child{margin-bottom:0}
-.wk-q{
-  font-family:Newsreader,serif;
-  font-style:italic;
-  font-weight:600;
-  font-size:1.15rem;
-  line-height:1.35;
-  color:var(--ink);
-  margin-bottom:8px;
-}
-:root[data-theme="dark"] .wk-q{
-  color:var(--accent);
-}
-.wk-pair{display:flex;flex-direction:column;gap:8px}
-.wk-ans{padding:12px 14px;background:var(--surface-3);border:1px solid var(--line);border-radius:12px;font-family:Newsreader,serif;font-size:1.04rem;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
-:root:not([data-theme="dark"]) .wk-ans{background:var(--paper)}
-.wk-who{font-family:Newsreader,serif;font-size:1.04rem;font-weight:500;display:block;margin-bottom:4px;color:var(--ink)}
 .wk-empty{font-style:italic;color:var(--ink-soft);font-size:.94rem}
-.wk-replay-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px;padding-bottom:10px;border-bottom:1px dashed var(--line)}
 
 /* FULL-SCREEN STOIC STORY OVERLAY */
 .story-overlay{
@@ -604,15 +585,6 @@ input:focus,textarea:focus{border-color:var(--accent);outline:none}
   text-align:center;
   max-width:24ch;
   margin:0 auto;
-}
-.story-q-num{
-  display:block;
-  font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  font-size:0.78rem;
-  letter-spacing:0.08em;
-  text-transform:uppercase;
-  color:var(--ink-soft);
-  margin-bottom:14px;
 }
 .story-q-text{
   font-family:Newsreader,Georgia,serif;
@@ -1167,6 +1139,27 @@ input:focus,textarea:focus{border-color:var(--accent);outline:none}
 :root[data-theme="dark"] .wk-group[open] > .wk-group-sum .wk-group-chev{color:var(--accent)}
 .wk-group-body{padding:14px 14px 4px 14px;background:var(--paper)}
 .wk-group-body .timeline{margin:4px 0 8px}
+
+/* WEEKLY ARCHIVE TIMELINE (CLEAN SHOW CARDS ROW) */
+.wk-archive-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:13px 16px;
+  background:var(--paper-2);
+  border:1px solid var(--line);
+  border-radius:14px;
+  box-shadow:var(--shadow);
+  min-width:0;
+}
+.wk-archive-info{
+  display:flex;
+  align-items:baseline;
+  gap:8px;
+  flex-wrap:wrap;
+  min-width:0;
+}
 
 /* JOURNAL TIMELINE */
 .timeline { position: relative; padding-left: 26px; margin: 10px 0 30px; min-width:0;max-width:100% }
@@ -1805,8 +1798,8 @@ const UI = {
 
     tabToday: "Today", tabJournal: "Journal", tabWeekly: "Weekly", tabUs: "Us", tabPensando: "Thinking of you", thinkingShortcut: "Thinking of you", profileTitle: "About me", profileSub: "Your preferences stay saved for your account.",
     localBanner: "Test mode.", degradedBanner: "Offline.", todayTitle: "Your check-in today", howFeel: "How are you feeling?", writeHere: "...", bonusHere: "Today's extra question.", save: "Save", saveChanges: "Save changes", editHint: "Edit until your midnight.", yours: "Me", hersLabel: "{name}", editToday: "Edit today", nextIn: "Next opens in {t}.", notYet: "{name} hasn't checked in.", veil: "Write your check-in to read {name}'s.", emptyJournal: "Nothing written yet.",
-    weeklyTitle: "Weekend Reflection", weeklySub: "Open for 48 hours on your local Saturday & Sunday.", weeklyLocked: "Weekly check-in opens on your weekend (Saturday 00:00).", weeklyOpensIn: "Your weekend window opens in {t}.", weeklyClosesIn: "Closes at your Sunday midnight ({t} left).", weeklyEmpty: "No weekly reports yet.", weeklyWaiting: "Waiting for {name}...",
-    weeklyReplayStory: "Story cards", storyStepHint: "Tap right for next · Tap left to go back", storyFinish: "Finish", storyPromptTag: "Prompt {n} of 3", storyAnswersTag: "Answers · {q}",
+    weeklyTitle: "Weekend Reflection", weeklySub: "Open for 48 hours on your local Saturday & Sunday.", weeklyLocked: "Weekly check-in opens on your weekend (Saturday 00:00).", weeklyOpensIn: "Your weekend window opens in {t}.", weeklyClosesIn: "Closes at your Sunday midnight ({t} left).", weeklyEmpty: "No weekly reports yet.",
+    weeklyShowCards: "Show cards", storyStepHint: "Tap right for next · Tap left to go back", storyFinish: "Finish",
     commentHere: "Say something…", send: "Send", daysTogether: "days together",
     envTitle: "A 24h note", envDrawingForYou: "A drawing for you", envTapOpen: "Tap the envelope to open", envTapEmpty: "Leave a little note or drawing for {name}", envSealedForHer: "Sealed for {name} · waiting to be opened", envWriteNew: "Leave a note", envWriteMode: "Write", envDrawMode: "Draw & paint", envPen: "Pen", envPaint: "Paint", envUndo: "Undo", envClear: "Clear", envPlaceholder: "Write something warm for {name}...", envSealSend: "Seal & send for 24h", envFadesIn: "Fades in {t}", envFrom: "From {name}", envSentToast: "Sealed in the envelope",
     thinking: "This made me think of you", notesSub: "Upload an image, paste a YouTube link, or write a thought. Tap a card to expand.", noteHere: "A song, a verse, a thought...", leave: "Save memory", noNotes: "No notes yet.", tagPhoto: "Photo", tagYoutube: "YouTube", tagLink: "Link", tagNote: "Note", today: "Today", yesterday: "Yesterday", edited: "edited", saved: "Saved", changed: "Changes saved", noteSent: "Sent", writeSomething: "Write something.", saveFailed: "Failed.", translate: "Translate", original: "Show original", translating: "Translating…", trFailed: "Error", trNote: "Machine translation", language: "Language", themeLabel: "Theme", lightMode: "Light", darkMode: "Dark"
@@ -1829,8 +1822,8 @@ const UI = {
 
     tabToday: "Hoy", tabJournal: "Diario", tabWeekly: "Semanal", tabUs: "Nosotras", tabPensando: "Thinking of you", thinkingShortcut: "Thinking of you", profileTitle: "Sobre mí", profileSub: "Tus preferencias quedan guardadas para tu cuenta.",
     localBanner: "Modo prueba.", degradedBanner: "Sin conexión.", todayTitle: "Tu check-in de hoy", howFeel: "¿Cómo te sentís?", writeHere: "...", bonusHere: "Pregunta extra de hoy.", save: "Guardar", saveChanges: "Guardar cambios", editHint: "Se puede editar hasta tu medianoche.", yours: "Yo", hersLabel: "{name}", editToday: "Editar", nextIn: "Mañana se abre en {t}.", notYet: "{name} todavía no hizo el check-in.", veil: "Respondé para leer a {name}.", emptyJournal: "Sin registros.",
-    weeklyTitle: "Reporte Semanal", weeklySub: "Disponible durante 48 horas tu sábado y domingo locales.", weeklyLocked: "El reporte semanal se abre tu fin de semana (sábado 00:00).", weeklyOpensIn: "Tu ventana de fin de semana abre en {t}.", weeklyClosesIn: "Cierra el domingo a tu medianoche (quedan {t}).", weeklyEmpty: "Todavía no hay reportes semanales.", weeklyWaiting: "Esperando a {name}...",
-    weeklyReplayStory: "Tarjetas", storyStepHint: "Tocá a la derecha para avanzar · Izquierda para volver", storyFinish: "Terminar", storyPromptTag: "Pregunta {n} de 3", storyAnswersTag: "Respuestas · {q}",
+    weeklyTitle: "Reporte Semanal", weeklySub: "Disponible durante 48 horas tu sábado y domingo locales.", weeklyLocked: "El reporte semanal se abre tu fin de semana (sábado 00:00).", weeklyOpensIn: "Tu ventana de fin de semana abre en {t}.", weeklyClosesIn: "Cierra el domingo a tu medianoche (quedan {t}).", weeklyEmpty: "Todavía no hay reportes semanales.",
+    weeklyShowCards: "Ver tarjetas", storyStepHint: "Tocá a la derecha para avanzar · Izquierda para volver", storyFinish: "Terminar",
     commentHere: "Comentar algo…", send: "Enviar", daysTogether: "días juntas",
     envTitle: "Una nota de 24h", envDrawingForYou: "Un dibujo para vos", envTapOpen: "Tocá el sobre para abrir", envTapEmpty: "Dejá una notita o un dibujo para {name}", envSealedForHer: "Sellada para {name} · esperando a ser abierta", envWriteNew: "Dejar una nota", envWriteMode: "Escribir", envDrawMode: "Dibujar y pintar", envPen: "Lápiz", envPaint: "Pintura", envUndo: "Deshacer", envClear: "Borrar", envPlaceholder: "Escribí algo lindo para {name}...", envSealSend: "Sellar y enviar por 24h", envFadesIn: "Se borra en {t}", envFrom: "De {name}", envSentToast: "Guardada en el sobre",
     thinking: "Esto me hizo acordar a vos", notesSub: "Subí una foto, pegá un link de YouTube, o dejá un pensamiento. Tocá una tarjeta para expandir.", noteHere: "Una canción, un verso, un pensamiento...", leave: "Guardar", noNotes: "Todavía no hay nada.", tagPhoto: "Foto", tagYoutube: "YouTube", tagLink: "Link", tagNote: "Nota", today: "Hoy", yesterday: "Ayer", edited: "editado", saved: "Guardado", changed: "Cambios guardados", noteSent: "Enviado", writeSomething: "Escribí algo.", saveFailed: "Error al guardar.", translate: "Traducir", original: "Original", translating: "Traduciendo…", trFailed: "Error", trNote: "Traducción automática", language: "Idioma", themeLabel: "Tema", lightMode: "Claro", darkMode: "Oscuro"
@@ -1853,8 +1846,8 @@ const UI = {
 
     tabToday: "Сегодня", tabJournal: "Дневник", tabWeekly: "Неделя", tabUs: "Мы", tabPensando: "Thinking of you", thinkingShortcut: "Thinking of you", profileTitle: "О себе", profileSub: "Настройки сохраняются для твоего аккаунта.",
     localBanner: "Тестовый режим.", degradedBanner: "Офлайн.", todayTitle: "Твой чек-ин", howFeel: "Как ты себя чувствуешь?", writeHere: "...", bonusHere: "Дополнительный вопрос.", save: "Сохранить", saveChanges: "Изменить", editHint: "Можно редактировать до твоей полуночи.", yours: "Я", hersLabel: "{name}", editToday: "Изменить", nextIn: "Завтра откроется через {t}.", notYet: "{name} ещё не сделала чек-ин.", veil: "Напиши чтобы прочитать.", emptyJournal: "Пусто.",
-    weeklyTitle: "Итоги недели", weeklySub: "Доступно 48 часов в твои субботу и воскресенье.", weeklyLocked: "Еженедельный отчёт откроется в твои выходные (суббота 00:00).", weeklyOpensIn: "Откроется через {t}.", weeklyClosesIn: "Закроется в полночь воскресенья (осталось {t}).", weeklyEmpty: "Пока нет недельных отчётов.", weeklyWaiting: "Ждём {name}...",
-    weeklyReplayStory: "Карточки", storyStepHint: "Справа — далее · Слева — назад", storyFinish: "Завершить", storyPromptTag: "Вопрос {n} из 3", storyAnswersTag: "Ответы · {q}",
+    weeklyTitle: "Итоги недели", weeklySub: "Доступно 48 часов в твои субботу и воскресенье.", weeklyLocked: "Еженедельный отчёт откроется в твои выходные (суббота 00:00).", weeklyOpensIn: "Откроется через {t}.", weeklyClosesIn: "Закроется в полночь воскресенья (осталось {t}).", weeklyEmpty: "Пока нет недельных отчётов.",
+    weeklyShowCards: "Карточки", storyStepHint: "Справа — далее · Слева — назад", storyFinish: "Завершить",
     commentHere: "Написать…", send: "Отправить", daysTogether: "дней вместе",
     envTitle: "Записка на 24ч", envDrawingForYou: "Рисунок для тебя", envTapOpen: "Нажми на конверт, чтобы открыть", envTapEmpty: "Оставь записку или рисунок для {name}", envSealedForHer: "Запечатано для {name} · ждёт открытия", envWriteNew: "Оставить записку", envWriteMode: "Написать", envDrawMode: "Рисовать", envPen: "Ручка", envPaint: "Краски", envUndo: "Назад", envClear: "Очистить", envPlaceholder: "Напиши что-нибудь тёплое для {name}...", envSealSend: "Запечатать на 24ч", envFadesIn: "Исчезнет через {t}", envFrom: "От {name}", envSentToast: "Запечатано в конверт",
     thinking: "Это напомнило мне о тебе", notesSub: "Загрузи фото, вставь ссылку на YouTube или напиши мысль. Нажми на карточку, чтобы развернуть.", noteHere: "Песня, стих, мысль...", leave: "Сохранить", noNotes: "Пока нет.", tagPhoto: "Фото", tagYoutube: "YouTube", tagLink: "Ссылка", tagNote: "Заметка", today: "Сегодня", yesterday: "Вчера", edited: "изменено", saved: "Guardado", changed: "Изменено", noteSent: "Отправлено", writeSomething: "Напиши что-то.", saveFailed: "Ошибка.", translate: "Перевести", original: "Оригинал", translating: "Перевожу…", trFailed: "Ошибка", trNote: "Машинный перевод", language: "Язык", themeLabel: "Тема", lightMode: "Светлая", darkMode: "Тёмная"
@@ -2061,14 +2054,6 @@ async function translateEntry(e){
   state.tx[e.id] = { lang: to, answers, bonus, comments: cmts };
 }
 
-async function translateWeekly(wDoc, who) {
-  const part = wDoc[who];
-  if (!part) return;
-  const from = part.lang || "es", to = state.lang;
-  const answers = await Promise.all((part.answers || []).map(a => translate(a, from, to)));
-  state.tx[`wk:${wDoc.id}:${who}`] = { lang: to, answers };
-}
-
 const local = {
   mode: "local", read(k){ try { return JSON.parse(ls.get(k) || "[]"); } catch { return []; } }, write(k, v){ ls.set(k, JSON.stringify(v)); },
   async init(){ return true; },
@@ -2109,7 +2094,7 @@ const remote = {
   async signOut(){ await this.authRef.signOut(); },
   async entries(){ const s = await this.db.collection("entries").get(); return s.docs.map(d => d.data()); },
   async saveEntry(e){ await this.db.collection("entries").doc(e.id).set(e, { merge: true }); },
-  async weekly(){ const s = await this.db.collection("weekly").get(); return s.docs.map(d => d.data()); },
+  async weekly(){ const s = await this.db.collection("weekly").get(); return s.docs.map(d => ({ ...d.data(), id: d.id })); },
   async saveWeekly(weekId, who, data){ await this.db.collection("weekly").doc(weekId).set({ id: weekId, [who]: data }, { merge: true }); },
   async comments(){ const s = await this.db.collection("comments").get(); return s.docs.map(d => d.data()); },
   async addComment(c){ await this.db.collection("comments").doc(c.id).set(c); },
@@ -2294,6 +2279,29 @@ function badgeHTML(count) {
   return `<span class="nav-circle-badge" aria-label="${esc(label)}">${esc(label)}</span>`;
 }
 
+function normalizeWeeklyDocs(rawList) {
+  const byId = new Map();
+  for (const item of rawList || []) {
+    if (!item || !item.id) continue;
+    const existing = byId.get(item.id) || { id: item.id };
+    for (const who of ["mica", "tati"]) {
+      const part = item[who];
+      if (!part || typeof part !== "object") continue;
+      const ans = Array.isArray(part.answers) ? part.answers.map(a => String(a ?? "").trim()) : [];
+      const hasAnyAnswer = ans.some(Boolean);
+      if (!hasAnyAnswer) continue;
+      const prevPart = existing[who];
+      const prevTime = parseIsoTimestampMs(prevPart?.created_at) ?? 0;
+      const nextTime = parseIsoTimestampMs(part.created_at) ?? 0;
+      if (!prevPart || nextTime >= prevTime) {
+        existing[who] = { ...part, answers: ans };
+      }
+    }
+    byId.set(item.id, existing);
+  }
+  return [...byId.values()].filter(doc => Boolean(doc.mica || doc.tati));
+}
+
 async function refresh(){
   const [e, w, c, n, ce, en] = await Promise.all([
     state.store.entries(),
@@ -2304,7 +2312,7 @@ async function refresh(){
     state.store.ephemeralNotes ? state.store.ephemeralNotes() : []
   ]);
   state.entries = e;
-  state.weekly = w;
+  state.weekly = normalizeWeeklyDocs(w);
   state.comments = c;
   state.notes = n;
   state.calEvents = ce || [];
@@ -2619,14 +2627,16 @@ function viewDiario(){
   return html;
 }
 
+function hasAnyWeeklyAnswer(doc, who) {
+  const part = doc?.[who];
+  if (!part || !Array.isArray(part.answers)) return false;
+  return part.answers.some(a => String(a ?? "").trim().length > 0);
+}
+
 function getWeeklyAnsText(doc, who, idx) {
   const part = doc?.[who];
-  if (!part) return null;
-  const txKey = `wk:${doc.id}:${who}`;
-  if (state.txOn[txKey] && state.tx[txKey]?.lang === state.lang) {
-    return state.tx[txKey].answers?.[idx] || "";
-  }
-  return part.answers?.[idx] || "";
+  if (!part) return "";
+  return String(part.answers?.[idx] ?? "").trim();
 }
 
 function storyOverlayHTML() {
@@ -2640,8 +2650,8 @@ function storyOverlayHTML() {
   const qIdx = Math.floor(step / 2);
   const isAnswersStep = step % 2 === 1;
   const currentQ = wqs[qIdx] || "";
-  const herKey = other(state.me);
   const myKey = state.me;
+  const herKey = other(myKey);
 
   const barsHTML = Array.from({ length: 6 }, (_, i) => {
     const cls = i < step ? "story-bar is-done" : (i === step ? "story-bar is-active" : "story-bar");
@@ -2652,26 +2662,26 @@ function storyOverlayHTML() {
   if (!isAnswersStep) {
     stageContent = `
       <div class="story-q-card">
-        <span class="story-q-num">${esc(t("storyPromptTag", { n: qIdx + 1 }))}</span>
         <p class="story-q-text">${esc(currentQ)}</p>
       </div>`;
   } else {
-    const tatiAns = getWeeklyAnsText(doc, "tati", qIdx);
-    const mineAns = getWeeklyAnsText(doc, myKey, qIdx);
-    const hasTati = Boolean(doc.tati);
-    const hasMine = Boolean(doc[myKey]);
+    const answerBoxes = [myKey, herKey]
+      .filter((who, idx, arr) => arr.indexOf(who) === idx && who !== "undefined")
+      .map(who => {
+        const ans = getWeeklyAnsText(doc, who, qIdx);
+        if (!ans) return "";
+        return `
+          <div class="story-ans-box">
+            <span class="story-ans-who">${esc(nameOf(who))}</span>
+            <div class="story-ans-text">${esc(ans)}</div>
+          </div>`;
+      })
+      .filter(Boolean);
 
     stageContent = `
       <div class="story-pair-wrap">
         <p class="story-pair-q">${esc(currentQ)}</p>
-        <div class="story-ans-box">
-          <span class="story-ans-who">${esc(nameOf("tati"))}</span>
-          <div class="story-ans-text">${hasTati ? esc(tatiAns || "—") : `<span class="wk-empty">${esc(t("weeklyWaiting", { name: nameOf("tati") }))}</span>`}</div>
-        </div>
-        <div class="story-ans-box">
-          <span class="story-ans-who">${esc(nameOf(myKey))}</span>
-          <div class="story-ans-text">${hasMine ? esc(mineAns || "—") : `<span class="wk-empty">${esc(t("weeklyWaiting", { name: nameOf(myKey) }))}</span>`}</div>
-        </div>
+        ${answerBoxes.length ? answerBoxes.join("") : `<div class="story-ans-box"><span class="wk-empty">—</span></div>`}
       </div>`;
   }
 
@@ -2737,14 +2747,17 @@ function viewSemanal(){
       </div>`;
   }
 
-  const allWeeks = [...state.weekly].sort((a, b) => b.id.localeCompare(a.id));
+  const answeredWeeks = [...state.weekly]
+    .filter(doc => hasAnyWeeklyAnswer(doc, state.me) || hasAnyWeeklyAnswer(doc, herKey))
+    .sort((a, b) => b.id.localeCompare(a.id));
+
   const footerHTML = `<div class="page-footer weekly-footer"><img src="IMAGES/duduandbubuweekly.png" alt="Dudu and Bubu Weekly" data-srcs="images/duduandbubuweekly.png,duduandbubuweekly.png,IMAGES/duduandbubuweekly.jpg,images/duduandbubuweekly.jpg,IMAGES/duduandbubuweekly.jpeg,images/duduandbubuweekly.webp" onerror="const list=(this.dataset.srcs||'').split(',').filter(Boolean);if(list.length){this.src=list.shift();this.dataset.srcs=list.join(',');}else{this.style.display='none';}"></div>`;
 
-  if (!allWeeks.length) {
+  if (!answeredWeeks.length) {
     return `${topHTML}<div class="card"><p class="empty">${esc(t("weeklyEmpty"))}</p></div>${footerHTML}${storyOverlayHTML()}`;
   }
 
-  const weekMonths = [...new Set(allWeeks.map(doc => formatWeekMeta(doc.id).monthKey))];
+  const weekMonths = [...new Set(answeredWeeks.map(doc => formatWeekMeta(doc.id).monthKey))];
   if (state.weeklyMonth === undefined || (state.weeklyMonth !== null && !weekMonths.includes(state.weeklyMonth))) {
     state.weeklyMonth = weekMonths[0];
   }
@@ -2767,70 +2780,32 @@ function viewSemanal(){
     return `${topHTML}${monthBar}${footerHTML}${storyOverlayHTML()}`;
   }
 
-  const filteredWeeks = allWeeks.filter(doc => formatWeekMeta(doc.id).monthKey === state.weeklyMonth);
+  const filteredWeeks = answeredWeeks.filter(doc => formatWeekMeta(doc.id).monthKey === state.weeklyMonth);
 
-  const listHTML = filteredWeeks.map((doc, pos) => {
+  const listHTML = filteredWeeks.map(doc => {
     const wMeta = formatWeekMeta(doc.id);
-    const mine = doc[state.me];
-    const hers = doc[herKey];
-    const canTxHer = hers && CONFIG.translateApi && (hers.lang || "es") !== state.lang;
-    const herTxKey = `wk:${doc.id}:${herKey}`;
-    const showingHerTx = state.txOn[herTxKey] && state.tx[herTxKey]?.lang === state.lang;
+    const mineAnswered = hasAnyWeeklyAnswer(doc, state.me);
+    const hersAnswered = hasAnyWeeklyAnswer(doc, herKey);
 
-    const dotsHTML = [
-      hers ? `<span class="wk-group-dot ${herKey}" title="${esc(nameOf(herKey))}"></span>` : "",
-      mine ? `<span class="wk-group-dot ${state.me}" title="${esc(nameOf(state.me))}"></span>` : ""
-    ].join("");
+    let dotClass = "";
+    if (mineAnswered && hersAnswered) dotClass = "both";
+    else if (mineAnswered) dotClass = state.me;
+    else if (hersAnswered) dotClass = herKey;
 
     return `
-      <details class="wk-group" data-wk-id="${esc(doc.id)}" ${pos === 0 ? "open" : ""}>
-        <summary class="wk-group-sum">
-          <span class="wk-group-left">
+      <div class="tl-day">
+        <div class="tl-dot ${dotClass}"></div>
+        <div class="wk-archive-row">
+          <div class="wk-archive-info">
             <span class="wk-group-name">${esc(wMeta.shortTitle)}</span>
             <span class="wk-group-dates">· ${esc(wMeta.range)}</span>
-          </span>
-          <span class="wk-group-right">
-            <span class="wk-group-dots" aria-hidden="true">${dotsHTML}</span>
-            <span class="wk-group-chev">+</span>
-          </span>
-        </summary>
-        <div class="wk-group-body">
-          <div class="wk-replay-row">
-            <span class="wk-range">${esc(wMeta.title)}</span>
-            <button type="button" class="btn btn-ghost btn-sm" data-open-story="${esc(doc.id)}">${esc(t("weeklyReplayStory"))}</button>
           </div>
-
-          ${wqs.map((q, i) => {
-            const herAns = getWeeklyAnsText(doc, herKey, i);
-            const myAns = getWeeklyAnsText(doc, state.me, i);
-            return `
-              <div class="wk-block">
-                <div class="wk-q">${esc(q)}</div>
-                <div class="wk-pair">
-                  <div class="wk-ans">
-                    <span class="wk-who ${herKey}">${esc(nameOf(herKey))}</span>
-                    ${hers ? esc(herAns || "—") : `<span class="wk-empty">${esc(t("weeklyWaiting", { name: nameOf(herKey) }))}</span>`}
-                  </div>
-                  <div class="wk-ans">
-                    <span class="wk-who ${state.me}">${esc(nameOf(state.me))}</span>
-                    ${mine ? esc(myAns || "—") : `<span class="wk-empty">${esc(t("weeklyWaiting", { name: nameOf(state.me) }))}</span>`}
-                  </div>
-                </div>
-              </div>`;
-          }).join("")}
-
-          ${canTxHer ? `
-            <div class="trbar">
-              <button class="tr" data-trwk="${doc.id}" data-who="${herKey}">${esc(showingHerTx ? t("original") : t("translate"))}</button>
-              ${showingHerTx ? `<div class="trnote">${esc(t("trNote"))}</div>` : ""}
-            </div>` : ""}
-
-          ${threadHTML(`wk_${doc.id}`, null)}
+          <button type="button" class="btn btn-ghost btn-sm" data-open-story="${esc(doc.id)}">${esc(t("weeklyShowCards"))}</button>
         </div>
-      </details>`;
+      </div>`;
   }).join("");
 
-  return `${topHTML}${monthBar}${listHTML}${footerHTML}${storyOverlayHTML()}`;
+  return `${topHTML}${monthBar}<div class="timeline">${listHTML}</div>${footerHTML}${storyOverlayHTML()}`;
 }
 
 function pickSessionUsPhotos() {
@@ -3579,7 +3554,7 @@ function render(){
     }
   });
 
-  // Launching story cards from a retracted/collapsible week row or replay button
+  // Launching story cards from a weekly archive row
   root.querySelectorAll("[data-open-story]").forEach(btn => {
     btn.addEventListener("click", (ev) => {
       ev.preventDefault();
@@ -4157,7 +4132,6 @@ function render(){
       });
       try { await state.store.saveWeekly(wk.weekId, state.me, payload); } catch { toast(t("saveFailed")); return; }
       state.editingWeekly = false;
-      delete state.tx[`wk:${wk.weekId}:${state.me}`];
       await refresh();
       render();
       toast(prev ? t("changed") : t("saved"));
@@ -4256,84 +4230,58 @@ function render(){
     const id = b.dataset.tr;
     if (state.txOn[id]){ state.txOn[id] = false; render(); return; }
     const e = state.entries.find(x => x.id === id); if (!e) return;
-    if (!state.tx[id] || state.tx[id].lang !== state.lang){ b.textContent = t("translating"); try { await translateEntry(e); } catch { b.textContent = t("translate"); toast(t("trFailed")); return; } }
+    if (!state.tx[id] || state.tx[id].lang !== state.lang){ b.textContent = t("translating"); try { await translateEntry(e); } catch { toast(t("trFailed")); b.textContent = t("translate"); return; } }
     state.txOn[id] = true; render();
-  }));
-
-  root.querySelectorAll("[data-trwk]").forEach(b => b.addEventListener("click", async () => {
-    const weekId = b.dataset.trwk;
-    const who = b.dataset.who;
-    const key = `wk:${weekId}:${who}`;
-    if (state.txOn[key]) { state.txOn[key] = false; render(); return; }
-    const wDoc = weeklyOf(weekId);
-    if (!wDoc || !wDoc[who]) return;
-    if (!state.tx[key] || state.tx[key].lang !== state.lang) {
-      b.textContent = t("translating");
-      try { await translateWeekly(wDoc, who); } catch { b.textContent = t("translate"); toast(t("trFailed")); return; }
-    }
-    state.txOn[key] = true;
-    render();
   }));
 
   const noteForm = $("#noteForm");
   if (noteForm) noteForm.addEventListener("submit", async ev => {
-    ev.preventDefault();
-    const text = $("#noteText").value.trim();
+    ev.preventDefault(); const input = $("#noteText"); const text = input.value.trim();
     if (!text && !pendingImage){ toast(t("writeSomething")); return; }
-    try {
-      await state.store.addNote(withAuthor({
-        id: "note_" + uid(),
-        author: state.me,
-        text: text || "",
-        image: pendingImage || null,
-        lang: state.lang,
-        created_at: new Date().toISOString()
-      }));
-    } catch { toast(t("saveFailed")); return; }
-    $("#noteText").value = "";
-    pendingImage = null;
-    if (fileIn) fileIn.value = "";
-    if (prevBox) prevBox.style.display = "none";
+    const n = { id: "note_" + uid(), author: state.me, text, image: pendingImage, lang: state.lang, created_at: new Date().toISOString() };
+    try { await state.store.addNote(withAuthor(n)); } catch { toast(t("saveFailed")); return; }
+    input.value = ""; pendingImage = null; if (prevBox) prevBox.style.display = "none"; if (fileIn) fileIn.value = "";
     await refresh(); render(); toast(t("noteSent"));
   });
 
   root.querySelectorAll("[data-trnote]").forEach(b => b.addEventListener("click", async () => {
-    const id = b.dataset.trnote; const key = "note:" + id;
+    const id = b.dataset.trnote, key = "note:" + id;
     if (state.txOn[key]){ state.txOn[key] = false; render(); return; }
     const n = state.notes.find(x => x.id === id); if (!n) return;
-    if (!state.tx[key] || state.tx[key].lang !== state.lang){ b.textContent = t("translating"); try { state.tx[key] = { lang: state.lang, text: await translate(n.text, n.lang || "es", state.lang) }; } catch { b.textContent = t("translate"); toast(t("trFailed")); return; } }
+    if (!state.tx[key] || state.tx[key].lang !== state.lang){ b.textContent = t("translating"); try { const tr = await translate(n.text, n.lang || "es", state.lang); state.tx[key] = { lang: state.lang, text: tr }; } catch { toast(t("trFailed")); b.textContent = t("translate"); return; } }
     state.txOn[key] = true; render();
   }));
 }
 
 async function start(){
-  state.editing = false;
-  state.editingWeekly = false;
-  state.storyWeekId = null;
-  state.selectedMonth = undefined;
-  state.weeklyMonth = undefined;
-  pickSessionUsPhotos();
   try { await refresh(); } catch { state.degraded = true; }
+  if (!getCalLastSeenMs(state.me)) {
+    markCalendarSeen(state.me);
+  }
+  pickSessionUsPhotos();
   render();
 }
 
-function whoFromEmail(email){ const e = (email || "").toLowerCase(); for (const k in CONFIG.people) if ((CONFIG.people[k].email || "").toLowerCase() === e) return k; return null; }
-
 (async function boot(){
-  if (CONFIG.firebase && CONFIG.firebase.projectId){
-    try { await remote.init(); state.store = remote; } catch { state.store = local; state.degraded = true; }
-  } else { state.store = local; }
-  const useAuth = CONFIG.useAuth && state.store.mode === "remote";
-  if (useAuth){
-    try {
-      const user = await state.store.getSession();
-      const who = user ? whoFromEmail(user.email) : null;
-      if (who){ state.me = who; state.userId = user.uid; applyUserSessionPrefs(who); await start(); return; }
-    } catch { state.degraded = true; }
-  } else {
-    const saved = ls.get("ci_me");
-    if (saved && CONFIG.people[saved]){ state.me = saved; applyUserSessionPrefs(saved); await start(); return; }
+  const hasConfig = CONFIG.firebase && CONFIG.firebase.apiKey && CONFIG.firebase.projectId;
+  let useRemote = Boolean(hasConfig);
+  if (useRemote){
+    try { await remote.init(); state.store = remote; }
+    catch { useRemote = false; state.degraded = true; }
   }
+  if (!useRemote) state.store = local;
+  if (CONFIG.useAuth && state.store.mode === "remote"){
+    try {
+      const session = await remote.getSession();
+      if (session){
+        const matched = Object.keys(CONFIG.people).find(k => CONFIG.people[k].email.toLowerCase() === (session.email || "").toLowerCase());
+        if (matched){ state.me = matched; state.userId = session.uid; applyUserSessionPrefs(matched); await start(); return; }
+      }
+    } catch {}
+    renderLanding(); return;
+  }
+  const saved = ls.get("ci_me");
+  if (saved && CONFIG.people[saved]){ state.me = saved; applyUserSessionPrefs(saved); await start(); return; }
   renderLanding();
 })();
 </script>
