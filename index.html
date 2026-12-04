@@ -4195,168 +4195,146 @@ function render(){
         void card.offsetWidth;
         card.classList.add("wiggle");
       }
+      if (!isMobile) {
+        const el = $("#comments-" + id);
+        if (el) el.style.display = "block";
+      }
     }
-    if (!isMobile) {
-      const box = $("#comments-" + id);
-      if (box) box.style.display = state.openNotes.has(id) ? "block" : "none";
-    }
-    const badge = btn.querySelector(".note-badge");
-    if (badge) {
-      const count = state.comments.filter(c => c.entry_id === id).length;
-      badge.textContent = count > 0 ? count : "";
-      badge.style.display = count > 0 ? "inline-block" : "none";
-    }
-  }));
-
-  root.querySelectorAll("[data-tr]").forEach(b => b.addEventListener("click", async () => {
-    const id = b.dataset.tr; if (state.txOn[id]){ state.txOn[id] = false; render(); return; }
-    const e = state.entries.find(x => x.id === id); if (!e) return;
-    b.textContent = t("translating"); b.disabled = true;
-    try { if (!state.tx[id] || state.tx[id].lang !== state.lang) await translateEntry(e); state.txOn[id] = true; render(); }
-    catch { b.textContent = t("trFailed"); b.disabled = false; }
-  }));
-
-  root.querySelectorAll("[data-trwk]").forEach(b => b.addEventListener("click", async () => {
-    const id = b.dataset.trwk, who = b.dataset.who;
-    const key = `wk:${id}:${who}`;
-    if (state.txOn[key]){ state.txOn[key] = false; render(); return; }
-    const doc = weeklyOf(id); if (!doc) return;
-    b.textContent = t("translating"); b.disabled = true;
-    try { if (!state.tx[key] || state.tx[key].lang !== state.lang) await translateWeekly(doc, who); state.txOn[key] = true; render(); }
-    catch { b.textContent = t("trFailed"); b.disabled = false; }
-  }));
-
-  root.querySelectorAll(".thread-form").forEach(f => f.addEventListener("submit", async ev => {
-    ev.preventDefault(); const input = $("input", f); const text = input.value.trim(); if (!text) return;
-    const entryId = f.dataset.entry;
-    const comment = { id: uid(), entry_id: entryId, author: state.me, text, lang: state.lang, created_at: new Date().toISOString() };
-    try { await state.store.addComment(withAuthor(comment)); } catch { toast(t("saveFailed")); return; }
-    state.openNotes.add(entryId);
-    await refresh(); render(); toast(t("noteSent"));
   }));
 
   const imgBtn = $("#imgBtn");
-  const noteImg = $("#noteImg");
-  const imgPreview = $("#imgPreview");
-  const previewEl = $("#previewEl");
-  const clearImg = $("#clearImg");
+  const fileIn = $("#noteImg");
+  const prevBox = $("#imgPreview");
+  const prevEl = $("#previewEl");
+  const clearBtn = $("#clearImg");
 
-  if (imgBtn && noteImg) {
-    imgBtn.addEventListener("click", () => noteImg.click());
-
-    noteImg.addEventListener("change", (ev) => {
+  if (imgBtn && fileIn) {
+    imgBtn.addEventListener("click", () => fileIn.click());
+    fileIn.addEventListener("change", (ev) => {
       const file = ev.target.files[0];
       if (!file) return;
-
-      if (file.size > 4 * 1024 * 1024) {
-        toast("Photo too big (max 4MB)");
-        return;
-      }
-
+      if (file.size > 4 * 1024 * 1024) { toast("Image must be under 4MB."); fileIn.value = ""; return; }
       const reader = new FileReader();
       reader.onload = (e) => {
         const img = new Image();
         img.onload = () => {
           const canvas = document.createElement("canvas");
-          const MAX_DIM = 800;
-          let width = img.width;
-          let height = img.height;
-          if (width > height) {
-            if (width > MAX_DIM) { height *= MAX_DIM / width; width = MAX_DIM; }
-          } else {
-            if (height > MAX_DIM) { width *= MAX_DIM / height; height = MAX_DIM; }
-          }
-          canvas.width = width;
-          canvas.height = height;
+          let w = img.width, h = img.height;
+          const MAX_SIDE = 900;
+          if (w > h && w > MAX_SIDE) { h *= MAX_SIDE / w; w = MAX_SIDE; }
+          else if (h >= w && h > MAX_SIDE) { w *= MAX_SIDE / h; h = MAX_SIDE; }
+          canvas.width = w; canvas.height = h;
           const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, width, height);
+          ctx.drawImage(img, 0, 0, w, h);
           pendingImage = canvas.toDataURL("image/jpeg", 0.72);
-          previewEl.src = pendingImage;
-          imgPreview.style.display = "block";
+          prevEl.src = pendingImage;
+          prevBox.style.display = "block";
         };
         img.src = e.target.result;
       };
       reader.readAsDataURL(file);
     });
-
-    if (clearImg) {
-      clearImg.addEventListener("click", () => {
-        pendingImage = null;
-        noteImg.value = "";
-        imgPreview.style.display = "none";
-      });
-    }
   }
 
-  const nf = $("#noteForm");
-  if (nf) nf.addEventListener("submit", async ev => {
+  if (clearBtn) {
+    clearBtn.addEventListener("click", () => {
+      pendingImage = null;
+      fileIn.value = "";
+      prevBox.style.display = "none";
+    });
+  }
+
+  root.querySelectorAll(".thread-form").forEach(f => f.addEventListener("submit", async ev => {
+    ev.preventDefault(); const input = $("input", f); const text = input.value.trim(); if (!text) return; const entryId = f.dataset.entry;
+    const c = { id: uid(), entry_id: entryId, author: state.me, text, lang: state.lang, created_at: new Date().toISOString() };
+    try { await state.store.addComment(withAuthor(c)); } catch { toast(t("saveFailed")); return; }
+    if (entryId.startsWith("note_")) state.openNotes.add(entryId);
+    input.value = ""; delete state.tx[entryId]; await refresh(); render(); toast(t("noteSent"));
+  }));
+
+  root.querySelectorAll("[data-tr]").forEach(b => b.addEventListener("click", async () => {
+    const id = b.dataset.tr;
+    if (state.txOn[id]){ state.txOn[id] = false; render(); return; }
+    const e = state.entries.find(x => x.id === id); if (!e) return;
+    if (!state.tx[id] || state.tx[id].lang !== state.lang){ b.textContent = t("translating"); try { await translateEntry(e); } catch { b.textContent = t("translate"); toast(t("trFailed")); return; } }
+    state.txOn[id] = true; render();
+  }));
+
+  root.querySelectorAll("[data-trwk]").forEach(b => b.addEventListener("click", async () => {
+    const weekId = b.dataset.trwk;
+    const who = b.dataset.who;
+    const key = `wk:${weekId}:${who}`;
+    if (state.txOn[key]) { state.txOn[key] = false; render(); return; }
+    const wDoc = weeklyOf(weekId);
+    if (!wDoc || !wDoc[who]) return;
+    if (!state.tx[key] || state.tx[key].lang !== state.lang) {
+      b.textContent = t("translating");
+      try { await translateWeekly(wDoc, who); } catch { b.textContent = t("translate"); toast(t("trFailed")); return; }
+    }
+    state.txOn[key] = true;
+    render();
+  }));
+
+  const noteForm = $("#noteForm");
+  if (noteForm) noteForm.addEventListener("submit", async ev => {
     ev.preventDefault();
-    const input = $("#noteText");
-    const text = input.value.trim();
-    if (!text && !pendingImage) { toast(t("writeSomething")); return; }
-
-    const noteObj = { id: uid(), author: state.me, text, lang: state.lang, created_at: new Date().toISOString() };
-    if (pendingImage) noteObj.image = pendingImage;
-
-    try { await state.store.addNote(withAuthor(noteObj)); } catch { toast(t("saveFailed")); return; }
-    input.value = "";
+    const text = $("#noteText").value.trim();
+    if (!text && !pendingImage){ toast(t("writeSomething")); return; }
+    try {
+      await state.store.addNote(withAuthor({
+        id: "note_" + uid(),
+        author: state.me,
+        text: text || "",
+        image: pendingImage || null,
+        lang: state.lang,
+        created_at: new Date().toISOString()
+      }));
+    } catch { toast(t("saveFailed")); return; }
+    $("#noteText").value = "";
     pendingImage = null;
-    if (noteImg) noteImg.value = "";
-    if (imgPreview) imgPreview.style.display = "none";
+    if (fileIn) fileIn.value = "";
+    if (prevBox) prevBox.style.display = "none";
     await refresh(); render(); toast(t("noteSent"));
   });
 
   root.querySelectorAll("[data-trnote]").forEach(b => b.addEventListener("click", async () => {
-    const id = b.dataset.trnote, k = "note:" + id;
-    if (state.txOn[k]){ state.txOn[k] = false; render(); return; }
+    const id = b.dataset.trnote; const key = "note:" + id;
+    if (state.txOn[key]){ state.txOn[key] = false; render(); return; }
     const n = state.notes.find(x => x.id === id); if (!n) return;
-    b.textContent = t("translating"); b.disabled = true;
-    try { const txText = await translate(n.text, n.lang || "es", state.lang); state.tx[k] = { lang: state.lang, text: txText }; state.txOn[k] = true; render(); }
-    catch { b.textContent = t("trFailed"); b.disabled = false; }
+    if (!state.tx[key] || state.tx[key].lang !== state.lang){ b.textContent = t("translating"); try { state.tx[key] = { lang: state.lang, text: await translate(n.text, n.lang || "es", state.lang) }; } catch { b.textContent = t("translate"); toast(t("trFailed")); return; } }
+    state.txOn[key] = true; render();
   }));
 }
 
 async function start(){
-  try { await refresh(); } catch { state.degraded = true; state.entries = local.read("ci_entries"); state.weekly = local.read("ci_weekly"); state.comments = local.read("ci_comments"); state.notes = local.read("ci_notes"); }
+  state.editing = false;
+  state.editingWeekly = false;
+  state.storyWeekId = null;
+  state.selectedMonth = undefined;
+  state.weeklyMonth = undefined;
   pickSessionUsPhotos();
-  if (!state.calSelectedDate) state.calSelectedDate = todayKey();
+  try { await refresh(); } catch { state.degraded = true; }
   render();
 }
 
+function whoFromEmail(email){ const e = (email || "").toLowerCase(); for (const k in CONFIG.people) if ((CONFIG.people[k].email || "").toLowerCase() === e) return k; return null; }
+
 (async function boot(){
-  const hasConfig = CONFIG.firebase && CONFIG.firebase.apiKey && !CONFIG.firebase.apiKey.startsWith("REPLACE_");
-  if (hasConfig){ try { await remote.init(); state.store = remote; } catch { state.store = local; state.degraded = true; } }
-  else { state.store = local; }
-
-  const savedLang = ls.get("ci_lang");
-  if (savedLang && LANGS[savedLang]) {
-    state.lang = savedLang;
-    document.documentElement.lang = savedLang;
-  }
-
-  if (CONFIG.useAuth && state.store.mode === "remote"){
-    const session = await remote.getSession();
-    if (session){
-      const match = Object.keys(CONFIG.people).find(k => CONFIG.people[k].email.toLowerCase() === (session.email || "").toLowerCase());
-      if (match){
-        state.me = match;
-        state.userId = session.uid;
-        applyUserSessionPrefs(match);
-        return start();
-      }
-    }
-    renderLanding();
-    return;
-  }
-
-  const saved = ls.get("ci_me");
-  if (saved && CONFIG.people[saved]){
-    state.me = saved;
-    applyUserSessionPrefs(saved);
-    start();
+  if (CONFIG.firebase && CONFIG.firebase.projectId){
+    try { await remote.init(); state.store = remote; } catch { state.store = local; state.degraded = true; }
+  } else { state.store = local; }
+  const useAuth = CONFIG.useAuth && state.store.mode === "remote";
+  if (useAuth){
+    try {
+      const user = await state.store.getSession();
+      const who = user ? whoFromEmail(user.email) : null;
+      if (who){ state.me = who; state.userId = user.uid; applyUserSessionPrefs(who); await start(); return; }
+    } catch { state.degraded = true; }
   } else {
-    renderLanding();
+    const saved = ls.get("ci_me");
+    if (saved && CONFIG.people[saved]){ state.me = saved; applyUserSessionPrefs(saved); await start(); return; }
   }
+  renderLanding();
 })();
 </script>
 </body>
